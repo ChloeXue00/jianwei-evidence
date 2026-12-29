@@ -51,6 +51,6 @@ console.table(
 )
 if (process.argv.includes('--write'))
   await writeFile(
-    blind ? 'docs/holdout.json' : challenge ? 'docs/challenge.json' : 'docs/evaluation.json',
+    blind ? 'docs/holdout-retest.json' : challenge ? 'docs/challenge.json' : 'docs/evaluation.json',
     JSON.stringify({ summary, results }, null, 2) + '\n',
   )
