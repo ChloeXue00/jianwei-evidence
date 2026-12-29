@@ -2,7 +2,7 @@
 
 **三家媒体转发了同一笔大单的消息，算几份证据？**
 
-[打开见微](https://chloexue00.github.io/jianwei-evidence/)　·　[查看 26 份材料](docs/SOURCES.md)　·　[产品取舍](PRODUCT.md)　·　[设计规范](DESIGN.md)
+[打开见微](https://chloexue00.github.io/jianwei-evidence/)　·　[106 秒产品实录](https://chloexue00.github.io/jianwei-evidence/demo.html)　·　[查看 26 份材料](docs/SOURCES.md)　·　[产品取舍](PRODUCT.md)　·　[设计规范](DESIGN.md)
 
 见微面向收到自选股消息、想快速回到出处的投资者。用同一件事的不同版本回答三个问题。最早能查到哪一步？当时能确认什么？后来哪份材料改变了判断？
 
@@ -33,6 +33,8 @@
 | [国科微到期节点](https://chloexue00.github.io/jianwei-evidence/#s=guoke-buyback&t=2025-02-05+00%3A00%3A00) → 下一条 | 到期等待 → 披露实施完毕 | 2 月 5 日是根据期限生成的节点。2 月 6 日才收录结果公告，累计金额不重复相加 |
 
 ## 在本地启动
+
+网络不稳定可先[打开单文件版](https://chloexue00.github.io/jianwei-evidence/offline.html)。也可以在网页右上角「使用说明」中下载，保存为 HTML 后双击打开。它内置轻量模型、同一份公开档案和原件指纹，支持回放、添加线索和导出。外部原文链接需要网络。完整 BGE 和陌生 PDF 的文字提取请用普通网页版或下方本地服务。不同浏览器对单文件的本地存储支持有差异，关闭前可导出记录。
 
 建议 Node.js 22.13 以上。仓库包含量化模型与词表，不需要 Git LFS，也不需要在浏览器中配置 API。
 

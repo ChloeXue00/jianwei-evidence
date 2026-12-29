@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>见微 · 106 秒操作演示</title>
+    <link rel="icon" href="mark.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        color: #111c32;
+        background: #f4f7fb;
+        font:
+          16px/1.7 -apple-system,
+          BlinkMacSystemFont,
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      body,
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      a {
+        color: #1342cc;
+        text-decoration: none;
+      }
+      a:hover,
+      a:focus-visible {
+        text-decoration: underline;
+      }
+      :focus-visible {
+        outline: 3px solid #2356ff;
+        outline-offset: 3px;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid #dce2ec;
+      }
+      nav {
+        max-width: 1600px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: auto;
+        padding: 12px 4%;
+      }
+      nav > a:first-child {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 25px;
+        font-weight: 710;
+        color: #0c172e;
+      }
+      nav img {
+        width: 42px;
+        height: 32px;
+      }
+      nav span {
+        font-weight: 550;
+        color: #435067;
+        padding-left: 14px;
+        border-left: 1px solid #dce2ec;
+      }
+      nav > a:last-child {
+        margin-left: auto;
+        padding: 7px 16px;
+        background: #164af3;
+        color: white;
+        font-weight: 550;
+        border-radius: 8px;
+        font-size: 15px;
+      }
+      main {
+        max-width: 1600px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(302px, 24%);
+        gap: 3%;
+        padding: 2.5% 4% 4%;
+      }
+      article {
+        min-width: 0;
+      }
+      video {
+        display: block;
+        aspect-ratio: 16/11;
+        width: 100%;
+        background: #0a1732;
+        max-height: calc(100vh - 170px);
+        min-height: 0;
+        border: 1px solid #cdd8ea;
+        border-radius: 10px;
+        object-fit: contain;
+      }
+      article p {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+        margin-top: 15px;
+        font-size: 14px;
+        color: #526077;
+      }
+      article span {
+        margin-right: auto;
+      }
+      aside > p:first-child {
+        font-size: 14px;
+        color: #1342cc;
+        font-weight: 650;
+      }
+      h1 {
+        font-size: clamp(24px, 2.05vw, 34px);
+        line-height: 1.4;
+        font-weight: 720;
+        letter-spacing: -0.02em;
+        margin: 8px 0 14px;
+        text-wrap: balance;
+      }
+      aside > p {
+        font-size: 15px;
+        color: #41516a;
+        margin-bottom: 10px;
+      }
+      h2 {
+        font-size: 15px;
+        margin-top: 21px;
+      }
+      ol {
+        list-style: none;
+        padding: 0;
+        margin: 9px 0 22px;
+        border-top: 1px solid #dce2ec;
+      }
+      li {
+        border-bottom: 1px solid #dce2ec;
+      }
+      button {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        width: 100%;
+        padding: 12px 0;
+        font: inherit;
+        font-size: 15px;
+        color: inherit;
+        text-align: left;
+        font-weight: 500;
+      }
+      button time {
+        color: #526077;
+        font-size: 14px;
+        min-width: 39px;
+        letter-spacing: 0.03em;
+      }
+      button[aria-current],
+      button:hover,
+      button[aria-current] time {
+        color: #1342cc;
+      }
+      button[aria-current] {
+        font-weight: 700;
+      }
+      aside > a {
+        display: block;
+        font-size: 15px;
+        margin-top: 5px;
+      }
+      details {
+        margin-top: 16px;
+        max-width: 48em;
+        font-size: 15px;
+        color: #35455f;
+      }
+      summary {
+        cursor: pointer;
+      }
+      details p {
+        display: block;
+      }
+      @media (max-height: 740px) and (min-width: 941px) {
+        button {
+          padding: 8px 0;
+        }
+        main {
+          padding-top: 1.6%;
+        }
+        h2 {
+          margin-top: 14px;
+        }
+        aside p {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 940px) {
+        main {
+          display: block;
+          padding: 20px 4% 36px;
+        }
+        aside {
+          margin-top: 27px;
+        }
+        video {
+          max-height: none;
+        }
+        nav span {
+          font-size: 14px;
+        }
+        article p {
+          font-size: 13px;
+          gap: 8px 14px;
+        }
+        nav {
+          gap: 8px;
+        }
+        nav span {
+          padding-left: 10px;
+        }
+        nav > a:last-child {
+          font-size: 14px;
+          padding: 7px 11px;
+        }
+        nav > a:first-child {
+          font-size: 21px;
+        }
+      }
+    </style>
+    <script defer src="demo.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="./"><img src="./mark.svg" alt="" />见微</a><span>操作演示</span
+        ><a href="./">打开产品 ↗</a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="./poster.jpg"
+          src="./demo.mp4"
+          aria-label="从三花智控的订单传闻开始核对，带中文讲解和字幕"
+        >
+          <a href="./demo.mp4">下载演示视频</a>
+        </video>
+        <p>
+          <span>公开网页实录 · 中文讲解及字幕 · 01:46</span
+          ><a href="./demo.mp4" download="见微-产品演示.mp4">下载 MP4</a
+          ><a href="./offline.html" download="见微-离线体验.html">离线体验</a
+          ><a href="https://github.com/ChloeXue00/jianwei-evidence">源代码</a>
+        </p>
+        <details>
+          <summary>阅读讲解文字</summary>
+          <p>
+            三花智控接了特斯拉的机器人大单？你刷到了三条报道，这算几份证据？我打开见微，把群里转来的这句话贴到右上角的线索框里。模型在浏览器里找到了同一件事。它把这句话标成了传闻。我先把它存下来。留意这条本机记录，它不会盖掉公司公告。
+          </p>
+          <p>
+            点开「来源追溯」。财联社、天天基金、同花顺财经，这三篇都指向同一条采访。这就只能算一条线索。可最早是谁发的消息呢？后来有记者追到了一篇已删除的帖子。没拿到原帖，首发就还得打个问号。
+          </p>
+          <p>
+            回到 10 月 15 日下午 5
+            点，特斯拉方面当时没有可以公开的订单信息。这时还不能说订单被否认了。晚上 10 点 32
+            分，澎湃新闻报道了公司的澄清。这里先标成媒体转述。等回放到交易所文件的归档日，再看公司原件。原文写的是，机器人大额订单的传言不属实。公告没有列出客户，也没写金额。
+          </p>
+          <p>
+            「说法对照」里还有个容易看错的地方。记者打了电话，公司却说没接受采访。矛盾吗？报道里，记者是以投资者的身份致电的。只凭这两句话，还不能判定谁说了假话。
+          </p>
+          <p>
+            换一家公司试试。赛力斯拿到引望的股权时，钱就付清了吗？看过户公告，当时还有 34 亿 5
+            千万元没付。直到 9
+            月的公告，才确认尾款付清。我可以把这个时间点发给同事，也可以导出核对报告，点开原文链接一起复查。
+          </p>
+        </details>
+      </article>
+      <aside>
+        <p>历史案例 · 2025 年 10 月</p>
+        <h1>同一笔订单传闻，<br />三篇报道算几份证据？</h1>
+        <p>跟着一条群聊消息，找到最初能查到的出处，回到公司澄清前后，看看当时能确认什么。</p>
+        <h2>跳到视频中的一步</h2>
+        <ol>
+          <li>
+            <button data-t="0" aria-current="step"><time>00:00</time>核对一条群聊消息</button>
+          </li>
+          <li>
+            <button data-t="23.855"><time>00:24</time>找出三篇报道的共同出处</button>
+          </li>
+          <li>
+            <button data-t="42.605"><time>00:43</time>回放公司澄清前后</button>
+          </li>
+          <li>
+            <button data-t="68.233"><time>01:08</time>核对两段看似矛盾的原话</button>
+          </li>
+          <li>
+            <button data-t="83.81"><time>01:24</time>区分股权过户和付清尾款</button>
+          </li>
+          <li>
+            <button data-t="98.299"><time>01:38</time>分享时点，导出核对报告</button>
+          </li>
+        </ol>
+        <h2>亲手试试</h2>
+        <a href="./#s=sanhua-order&amp;t=2025-10-15+17%3A01%3A43&amp;r=yicai"
+          >三花智控 · 澄清前的消息 ↗</a
+        >
+        <a href="./#s=seres-yinwang&amp;t=2025-04-01&amp;r=se5">赛力斯 · 过户时还欠多少钱 ↗</a>
+      </aside>
+    </main>
+  </body>
+</html>

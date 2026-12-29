@@ -1,4 +1,5 @@
 import type { Kind, Story, Evidence, Ledger, Role } from './types.ts'
+import { portable } from './edition.ts'
 import { httpsLink, digest } from './data.ts'
 import { normalize, restricted, quoteKey } from './analyze.ts'
 import { parseWall, wall } from './time.ts'
@@ -143,6 +144,7 @@ export async function readPDF(file: File, records: Evidence[]) {
   const hash = await digest(bytes)
   const existing = records.find((r) => !r.local && r.format === 'PDF' && r.sha256 === hash)
   if (existing) return { existing }
+  if (portable) throw Error('离线版仅核对已收录原件指纹。请粘贴关键原句，或使用网页版提取新 PDF。')
   const [pdf, { default: worker }] = await Promise.all([
     import('pdfjs-dist'),
     import('pdfjs-dist/build/pdf.worker.min.mjs?url'),

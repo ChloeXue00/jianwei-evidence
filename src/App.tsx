@@ -28,7 +28,8 @@ import { stories as builtIn } from './data/stories'
 import type { Evidence, Ledger } from './core/types'
 import { empty, readLedger, STORAGE } from './core/data'
 import { decide, stepsFor, pairsFor, atTime, chronicle, opposes, rootGroups } from './core/engine'
-import { shortAt, wall } from './core/time'
+import { shortAt, wall, parseWall, visibleKey } from './core/time'
+import { portable, webHome } from './core/edition'
 import { report, saveText } from './core/export'
 import { Dialog, Help } from './components/Shared'
 import { Player, Timeline, Comparisons } from './components/Timeline'
@@ -70,8 +71,18 @@ function App({ archive }: { archive: Evidence[] }) {
   const story = stories.find((s) => s.id === storyKey) ?? builtIn[0]
   const rows = useMemo(() => all.filter((e) => e.story === story.id), [all, story])
   const points = useMemo(() => stepsFor(rows, date + ' 23:59:59'), [rows, date])
-  const pos = points.findIndex((p) => p.at === time)
-  const index = pos < 0 ? points.length - 1 : pos
+  const index = !time
+    ? points.length - 1
+    : parseWall(time)
+      ? points.findLastIndex((p) => visibleKey(p.at) <= visibleKey(time))
+      : -1
+  const invalid = !stories.some((s) => s.id === storyKey)
+    ? '该事件不在当前档案内。'
+    : time && !parseWall(time)
+      ? '链接中的回放时间无效。'
+      : index < 0
+        ? '该时点之前没有可用的披露。'
+        : ''
   const current = points[index]
   const at = current?.at ?? date
   const vis = atTime(rows, at)
@@ -94,7 +105,8 @@ function App({ archive }: { archive: Evidence[] }) {
       .toLowerCase()
       .includes(query.toLowerCase().trim()),
   )
-  const currentShare = new URL(window.location.href)
+  const currentShare = new URL(portable ? webHome : window.location.href)
+  currentShare.search = ''
   currentShare.hash = new URLSearchParams({
     s: story.id,
     t: at,
@@ -135,16 +147,18 @@ function App({ archive }: { archive: Evidence[] }) {
     if (panel) play(false)
   }, [panel])
   useEffect(() => {
-    if (story.own || localShare)
-      window.history.replaceState(null, '', window.location.pathname + window.location.search)
-    else if (!playing) window.history.replaceState(null, '', currentShare.href)
-  }, [story.id, at, chosen?.id, playing, localShare])
+    if (invalid) return
+    if (story.own || localShare || !playing) {
+      const local = new URL(window.location.href)
+      local.hash = story.own || localShare ? '' : currentShare.hash
+      if (local.href !== window.location.href) window.history.replaceState(null, '', local.href)
+    }
+  }, [story.id, at, chosen?.id, playing, localShare, invalid])
   useEffect(() => {
     function onHash() {
       const q = new URLSearchParams(window.location.hash.slice(1))
-      if (!builtIn.find((s) => s.id === q.get('s'))) return
       play(false)
-      setStory(q.get('s')!)
+      setStory(q.get('s') ?? builtIn[0].id)
       setTime(q.get('t') ?? '')
       setFocus(q.get('r') ?? '')
       tab(false)
@@ -388,7 +402,7 @@ function App({ archive }: { archive: Evidence[] }) {
           <ChevronRight />
         </button>
         <p>
-          历史案例 · 非实时资讯
+          {portable ? '离线案例 · 非实时资讯' : '历史案例 · 非实时资讯'}
           <br />
           仅供信息核对，不构成投资建议
         </p>
@@ -413,6 +427,24 @@ function App({ archive }: { archive: Evidence[] }) {
           : undefined,
       }
     : undefined
+  if (invalid)
+    return (
+      <main className="boot">
+        <section role="alert">
+          <AlertTriangle />
+          <h1>无法还原这次回放</h1>
+          <p>{invalid} 本次未使用末条材料代替。</p>
+          <button className="primary" onClick={() => change(builtIn[0].id)}>
+            打开事件库
+          </button>
+          {story.id === storyKey && points.length > 0 && (
+            <button className="secondary" onClick={() => go(0)}>
+              查看首条披露
+            </button>
+          )}
+        </section>
+      </main>
+    )
   return (
     <>
       <header className="mast">
@@ -623,7 +655,10 @@ function App({ archive }: { archive: Evidence[] }) {
           </p>
           {!localShare ? (
             <>
-              <p>链接会保留当前回放节点和所选证据，不含个人记录。</p>
+              <p>
+                链接会保留当前回放节点和所选证据，不含个人记录。
+                {portable && '链接指向网页版，需要联网打开。'}
+              </p>
               <input
                 aria-label="分享地址"
                 className="full"

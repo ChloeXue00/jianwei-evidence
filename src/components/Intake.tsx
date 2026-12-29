@@ -21,6 +21,7 @@ import { visibleKey } from '../core/time'
 import { chronicle, roleLabels } from '../core/engine'
 import { analyze, normalize, restricted, type Analysis } from '../core/analyze'
 import { loadEncoder } from '../core/model'
+import { portable } from '../core/edition'
 import { compact } from '../core/compact'
 import { addLocal, blankDraft, readPDF, confirmable, type Draft } from '../core/input'
 import { notices, type ImportedNotice } from '../core/notices'
@@ -240,7 +241,11 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
         </button>
       ) : (
         <>
-          <p className="intro">粘贴一条消息，核对它和已有事件的关系。文字和文件只在浏览器处理。</p>
+          <p className="intro">
+            {portable
+              ? '离线版 · 使用本机轻量模型。可粘贴消息、识别已收录的 PDF 原件。'
+              : '粘贴一条消息，核对它和已有事件的关系。文字和文件只在浏览器处理。'}
+          </p>
           <label className="text-box">
             <span>待核实的原话</span>
             <textarea
@@ -291,7 +296,9 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
       {help && !result && (
         <div className="how">
           <p>
-            可在本机读取文字 PDF（10 MB 内）。文件与收录原件指纹一致时直接定位原文，其他文件都标为待核。
+            {portable
+              ? '离线版可核对 10 MB 内的已收录 PDF。其他材料请粘贴文本。'
+              : '可在本机读取文字 PDF（10 MB 内）。文件与收录原件指纹一致时直接定位原文，其他文件都标为待核。'}
           </p>
           <p>
             扶摇需独立授权。克隆源码，在本机设置 FUYAO_API_KEY，运行{' '}
@@ -374,7 +381,7 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
                   onChange={(e) => setFull(e.target.value === 'bge')}
                 >
                   <option value="compact">轻量模型 · 本机运行</option>
-                  <option value="bge">BGE 中文模型 · 约 35 MB</option>
+                  {!portable && <option value="bge">BGE 中文模型 · 约 35 MB</option>}
                 </select>
               </span>
             )}
@@ -497,7 +504,7 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
                     ，取事件描述、检索短句和可用材料中的最高余弦相似度。它只用于找相关内容，不是真实概率。
                   </p>
                 )}
-                {result.method !== 'BGE' && !fallback && (
+                {!portable && result.method !== 'BGE' && !fallback && (
                   <button
                     className="mini"
                     onClick={() => {

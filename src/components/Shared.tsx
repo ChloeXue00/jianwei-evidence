@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import type { Evidence } from '../core/types'
 import { sources } from '../core/engine'
+import { portable, webHome } from '../core/edition'
 import { httpsLink } from '../core/data'
 
 export function Dialog({
@@ -119,6 +120,35 @@ export function Help({ archive }: { archive: Evidence[] }) {
   const n = archive.filter((r) => r.quarantined).length
   return (
     <div className="guide">
+      {portable ? (
+        <>
+          <h3>离线核对</h3>
+          <p>
+            内置材料、轻量模型和报告导出可直接使用。查看外站原文需要网络，分享链接指向公开网页。新 PDF
+            的文字提取和完整 BGE 模型见
+            <a className="outlink" href={webHome} target="_blank" rel="noreferrer">
+              网页版
+            </a>
+            。本机存储受浏览器设置影响，关闭前请导出记录。
+          </p>
+          <details>
+            <summary>开源许可</summary>
+            <pre style={{ whiteSpace: 'pre-wrap', fontSize: 12 }}>
+              {document.getElementById('license-text')?.textContent}
+            </pre>
+          </details>
+        </>
+      ) : (
+        <p>
+          <a className="outlink" href="./demo.html" target="_blank" rel="noreferrer">
+            观看 106 秒演示
+          </a>
+          　
+          <a className="outlink" href="./offline.html" download="见微-离线体验.html">
+            下载单文件离线版
+          </a>
+        </p>
+      )}
       <h3>
         <History /> 如何判断消息变了没有
       </h3>
@@ -164,9 +194,9 @@ export function Help({ archive }: { archive: Evidence[] }) {
         <CircleHelp /> AI 能做什么
       </h3>
       <p>
-        轻量模型随页面加载，在本机将字词组合映射到语义向量，再检查主体、事项、期间与措辞。也可切换到 BGE
-        中文模型，首次需下载约 35
-        MB。下载或推理失败时会提示回退，信息太少时只用关键词和规则。相似度只用于检索。示例原句和证据等级预先整理，结论由公开规则重算。
+        轻量模型随页面加载，在本机将字词组合映射到语义向量，再检查主体、事项、期间与措辞。
+        {!portable && '可切换到 BGE 中文模型，首次需下载约 35 MB。下载或推理失败时会提示回退。'}
+        信息太少时只用关键词和规则。相似度只用于检索。示例原句和证据等级预先整理，结论由公开规则重算。
       </p>
       <h3>
         <CloudOff /> 个人资料只保存在本机

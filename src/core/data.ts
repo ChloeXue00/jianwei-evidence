@@ -1,3 +1,4 @@
+import { packedCatalog } from './edition.ts'
 import { stories } from '../data/stories.ts'
 import { grades, kinds, roles, type SourceResult, type Evidence, type Ledger } from './types.ts'
 import { parseWall, wall } from './time.ts'
@@ -111,9 +112,14 @@ export function validateSet(content: unknown): SourceResult {
   return { records, issues: [...new Set(issues)] }
 }
 export async function fetchSet(url: string, expected: string, signal?: AbortSignal) {
-  const res = await fetch(url, { cache: 'no-cache', signal })
-  if (!res.ok) throw new Error('材料加载失败（HTTP ' + res.status + '）。')
-  const buf = await res.arrayBuffer()
+  let buf: ArrayBuffer
+  if (packedCatalog) {
+    buf = Uint8Array.from(atob(packedCatalog.textContent || ''), (s) => s.charCodeAt(0)).buffer
+  } else {
+    const res = await fetch(url, { cache: 'no-cache', signal })
+    if (!res.ok) throw new Error('材料加载失败（HTTP ' + res.status + '）。')
+    buf = await res.arrayBuffer()
+  }
   if ((await digest(buf)) !== expected)
     throw new Error('材料版本与应用不一致，已停止计算。请刷新后重试。')
   const values = validateSet(JSON.parse(new TextDecoder().decode(buf)))
