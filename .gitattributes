@@ -1,0 +1,9 @@
+* text=auto
+*.png binary
+*.onnx binary
+*.woff2 binary
+*.mp4 binary
+*.wasm binary
+public/evidence.json text eol=lf
+public/model/vocab.txt -text
+public/licenses/* -text

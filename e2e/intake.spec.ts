@@ -1,0 +1,144 @@
+import { test, expect, type Page } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+import { readFile } from 'node:fs/promises'
+
+const exact = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
+const workerPath = process.env.JIANWEI_NOTICE_PDF
+async function ready(p: Page, offline = true) {
+  if (offline) await p.route('**/model/**', (r) => r.abort('failed'))
+  await p.goto('./')
+  await expect(p.getByTestId('status')).toBeVisible()
+}
+async function enter(p: Page, txt: string) {
+  await p.locator('.add').click()
+  await p.locator('textarea').fill(txt)
+  await exact(p, 'AI 核对').click()
+  await expect(p.getByTestId('analysis')).toBeVisible()
+}
+async function verify(p: Page, published: string, path: string) {
+  await p.getByLabel('发布主体', { exact: true }).fill('测试企业')
+  await p.locator('input[type=datetime-local]').fill(published)
+  await p.locator('input[type=url]').fill('https://example.org/' + path)
+  await p.locator('dialog input[type=checkbox]').check()
+}
+test('09 新建自己的事件，再补一条更正，同一时间线保留旧版，关闭重开仍在', async ({ page: p }) => {
+  await ready(p)
+  await enter(p, '示例公司公告披露新厂房项目计划。')
+  await expect(p.locator('.match-title')).toContainText('建议另建事件')
+  await p.getByLabel('公司或主体').fill('示例公司')
+  await p.getByLabel('事件名称').fill('新厂房项目')
+  await verify(p, '2024-05-20T11:01', '1')
+  await exact(p, '新建并保存').click()
+  await expect(p.getByTestId('status')).toContainText('本机核对')
+  await enter(p, '示例公司新厂房项目更正公告，工期改为十二个月。')
+  await expect(p.locator('.match-title')).toContainText('建议归入已有事件')
+  await verify(p, '2024-06-20T10:11', '2')
+  await p.getByLabel('被更正的本人记录').selectOption({ index: 1 })
+  await exact(p, '保存到此事件').click()
+  await expect(p.getByTestId('status')).toContainText('更正记录')
+  await expect(p.locator('.replaced')).toHaveCount(1)
+  await exact(p, '上一条披露').click()
+  await expect(p.getByTestId('status')).toContainText('方案已披露')
+  await expect(p.locator('.dispatch-body')).toHaveCount(1)
+  await p.reload()
+  await expect(p.locator('.case-button')).toHaveCount(5)
+  await p.locator('.side-end button').click()
+  await expect(p.getByRole('dialog')).toContainText('保存 2 条线索')
+  await exact(p, '清空记录').click()
+  await exact(p, '确认清空线索和关注').click()
+  await expect(p.locator('.case-button')).toHaveCount(4)
+})
+test('10 伪 PDF、坏索引和符合约定的测试索引，对标题不冒充正文', async ({ page: p }) => {
+  await ready(p)
+  await p.locator('.add').click()
+  const input = p.locator('input[type=file]')
+  await input.setInputFiles({ name: 'bad.pdf', mimeType: 'application/pdf', buffer: Buffer.from('no') })
+  await expect(p.getByRole('alert')).toContainText('文件头')
+  await input.setInputFiles({
+    name: 'invalid.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{}'),
+  })
+  await expect(p.getByRole('alert')).toContainText('不支持')
+  const sample = {
+    provider: 'fuyao',
+    schema: 1,
+    thscode: '002050.SZ',
+    items: [
+      {
+        seq: '10001',
+        url: 'https://news.10jqka.com.cn/fixture',
+        date: '2025-10-16',
+        title: '三花智控机器人订单澄清公告',
+      },
+    ],
+  }
+  await input.setInputFiles({
+    name: 'fixture.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(sample)),
+  })
+  await p.getByLabel('选择一项公告').selectOption('0')
+  await expect(p.locator('textarea')).toHaveValue('002050.SZ 三花智控机器人订单澄清公告')
+  await expect(p.locator('.advice')).toContainText('目前只有标题')
+  await exact(p, 'AI 核对').click()
+  await expect(p.getByTestId('analysis')).toContainText('建议归入已有事件')
+  await expect(p.locator('dialog input[type=checkbox]')).not.toBeChecked()
+})
+test('11 明确截止时间不引用之后的材料，复核页无障碍扫描', async ({ page: p }) => {
+  await ready(p, false)
+  await enter(p, '截至2025年10月15日17:30，三花智控的机器人订单到底签了吗？')
+  await expect(p.locator('.match-proof')).toContainText('尚未证实')
+  await expect(p.locator('.match-proof')).not.toContainText('2025-093')
+  await expect(p.getByLabel('核对时点')).toHaveValue('2025-10-15 17:30')
+  const result = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+  expect(result.violations.map((v) => [v.id, v.nodes[0].target])).toEqual([])
+  await exact(p, '在时间线核对').click()
+  await expect(p.getByTestId('status')).toHaveText('尚未证实')
+  await expect(p.locator('.asof')).toContainText('2025-10-15 17:01')
+  await enter(p, '请帮我核对三花智控机器人大额订单')
+  await expect(p.locator('.match-proof')).toContainText('沿用当前回放时点')
+})
+test('12 预填案例可逐个切换，允许修改类别，自己的消息不能覆盖公开结论', async ({ page: p }) => {
+  await ready(p)
+  await p.locator('.add').click()
+  for (const [sample, result] of [
+    ['过户和付款', '过户已完成'],
+    ['业绩修正', '预告已修正'],
+    ['机器人订单', '公司已否认'],
+  ]) {
+    await exact(p, sample).click()
+    await exact(p, 'AI 核对').click()
+    await expect(p.locator('.match-proof')).toContainText(result)
+  }
+  await p.getByLabel('信息性质').selectOption('事实')
+  await p.getByLabel('事项变化').selectOption('confirm')
+  await verify(p, '2025-11-18T16:10', 'test')
+  await exact(p, '保存到此事件').click()
+  await expect(p.getByTestId('status')).toHaveText('公司已否认')
+  await expect(p.locator('.local-note')).toContainText('相反')
+})
+if (workerPath) {
+  test('13 指纹命中真实公告。字节改变后走本地 PDF 文本提取，不自动授予原件等级', async ({ page: p }) => {
+    const inputPath = workerPath!
+    await ready(p)
+    await p.locator('.add').click()
+    const input = p.locator('input[type=file]')
+    const raw = await readFile(inputPath)
+    await input.setInputFiles({ name: 'any.pdf', mimeType: 'application/pdf', buffer: raw })
+    await expect(p.locator('.match')).toContainText('2025-093')
+    await expect(p.locator('.advice')).toContainText('指纹')
+    await exact(p, '在时间线打开').click()
+    await expect(p.locator('.reader .quote')).toContainText('不属实')
+    await p.locator('.add').click()
+    await input.setInputFiles({
+      name: 'unseen.pdf',
+      mimeType: 'application/pdf',
+      buffer: Buffer.concat([raw, Buffer.from('\n% local-check\n')]),
+    })
+    await expect(p.locator('.advice')).toContainText('提取本机 PDF', { timeout: 25000 })
+    const txt = await p.locator('textarea').inputValue()
+    expect(txt.replace(/\s+/g, '')).toContain('以上关于三花智控获得机器人大额订单的传言不属实')
+    await expect(p.getByText('文件指纹与已核验的公开原件完全一致。', { exact: false })).toHaveCount(0)
+  })
+}

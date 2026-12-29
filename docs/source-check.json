@@ -1,0 +1,303 @@
+{
+  "startedAt": "2026-12-29T12:20:27+00:00",
+  "finishedAt": "2026-12-29T12:20:29+00:00",
+  "catalogSha256": "9a64eabcfa36b5ad2fcf162534eba1904d2f91b5481626a649f2bb55e0a94fb9",
+  "items": [
+    {
+      "id": "cls",
+      "http": 200,
+      "retrievedSha256": "0b5413a1d3f25d3525042c40c02657fa03960a63ef62af24c45b2c28f7268caa",
+      "sameBytes": true,
+      "checks": {
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "south",
+      "http": 200,
+      "retrievedSha256": "d2db730e081bbba75375300717519d702d4daa5516b6609487e01f3f7d501b05",
+      "sameBytes": false,
+      "checks": {
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ths",
+      "http": 200,
+      "retrievedSha256": "c13a650eac6599b8cb16bb0400965c6a422af2eb2c0771f378d38a2e4727ec7d",
+      "sameBytes": false,
+      "checks": {
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "daily",
+      "http": 200,
+      "retrievedSha256": "21bda73631b4f679437e35d8d98aed3ea906e290d0272a85772a5975055760cc",
+      "sameBytes": false,
+      "checks": {
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "yicai",
+      "http": 200,
+      "retrievedSha256": "2091e6a8b7a2c104b62f570d90ba18cb7002904ab4437438dccda143544e2a85",
+      "sameBytes": true,
+      "checks": {
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "tp2",
+      "http": 200,
+      "retrievedSha256": "3dc84d80312cb8201e6955eb5efde7d896a411b3f29b4464f60554e67b0f6e01",
+      "sameBytes": true,
+      "checks": {
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "sanhua",
+      "http": 200,
+      "retrievedSha256": "50d94d27b8e6c77cc009667ccaac7dd9a9856877964ed57060fd5166e4cfbcfb",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true,
+        "additional1": true
+      },
+      "ok": true
+    },
+    {
+      "id": "yi2",
+      "http": 200,
+      "retrievedSha256": "1e5c998f83884847c3e187945d9242346b73447ebf1c80f43dc4147109865ec9",
+      "sameBytes": true,
+      "checks": {
+        "quotedPage": true,
+        "additional1": true,
+        "additional2": true,
+        "additional3": true
+      },
+      "ok": true
+    },
+    {
+      "id": "stcn",
+      "http": 200,
+      "retrievedSha256": "789c3439d2b092aec0ae9debd9844500cd8b2660a407ea3e597a07c5d3981ee9",
+      "sameBytes": true,
+      "checks": {
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "jie",
+      "http": 200,
+      "retrievedSha256": "698392da7ab85a9149833887d775d066d4f69834c2e8a8a3c8d9a8dc9b04fee8",
+      "sameBytes": true,
+      "checks": {
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "tp1",
+      "http": 200,
+      "retrievedSha256": "157c1432be7060da5b42f27df7dfce75b0daa6e007d2bf8ab2108a55ae2196a2",
+      "sameBytes": true,
+      "checks": {
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "start",
+      "http": 200,
+      "retrievedSha256": "5ce1d1c5d70dc1f8022a9dafb8f2211d28ee55dd8f4465fa4d164c17e44c3031",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "se2",
+      "http": 200,
+      "retrievedSha256": "42e1b11ba125a1dbbaa9ce8467465f76d385eda434701f7b56cc8e81a177b6f8",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true,
+        "additional1": true
+      },
+      "ok": true
+    },
+    {
+      "id": "se3",
+      "http": 200,
+      "retrievedSha256": "7734e237b1072682c6704d20462db5f5d4ca4f195be4791e0422ca2f46a208f9",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "se4",
+      "http": 200,
+      "retrievedSha256": "cde02558d02e7d11b82e0636ffa3de15e88101529b516c16adf90e84668345c8",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true,
+        "additional1": true,
+        "additional2": true
+      },
+      "ok": true
+    },
+    {
+      "id": "se5",
+      "http": 200,
+      "retrievedSha256": "50834a45dfe494e4854718674e81c94e090600f4ce9800b7a0df69bd05f0f614",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true,
+        "additional1": true
+      },
+      "ok": true
+    },
+    {
+      "id": "finaldoc",
+      "http": 200,
+      "retrievedSha256": "fb20f31957110229719af816bf4d390b971ae681f0bbe8e9f786b3e1bfbcf00d",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true,
+        "additional1": true,
+        "additional2": true
+      },
+      "ok": true
+    },
+    {
+      "id": "lin1",
+      "http": 200,
+      "retrievedSha256": "cc89ea1b477b505f9e8e4722574a5a208e7ed006c639a2df99ff55d972694672",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "lin2",
+      "http": 200,
+      "retrievedSha256": "490eff8f5d9281120542ad890912c6abb2c785d8dfacb69cefb704dfbde17f9d",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "explanation": true,
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "lin3",
+      "http": 200,
+      "retrievedSha256": "9afb2c73a0c83681d377bdff2352b46de963ad7b8e6bc820b34766dd94a1dc4e",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true,
+        "additional1": true
+      },
+      "ok": true
+    },
+    {
+      "id": "lin",
+      "http": 200,
+      "retrievedSha256": "83fd2e3433a9ab9507425e3df2cf5ff0dd804673dfb979c3ae5f4f940b3b810b",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "plan",
+      "http": 200,
+      "retrievedSha256": "d6aedebeb84e87f0cd0d01ca452f03cfcf478507b6e2f9b21385512125800b71",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true,
+        "additional1": true,
+        "additional2": true
+      },
+      "ok": true
+    },
+    {
+      "id": "first",
+      "http": 200,
+      "retrievedSha256": "fb27be769dd65649547d24192217ca59fa06e6c383d519369d7d0dae806b6b0c",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true,
+        "additional1": true,
+        "additional2": true
+      },
+      "ok": true
+    },
+    {
+      "id": "gko",
+      "http": 200,
+      "retrievedSha256": "de1721d2e1e51bef400ea6554459ecb7ce99dfd8db472dc01b04d8d3d67d1388",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true
+      },
+      "ok": true
+    },
+    {
+      "id": "guo2",
+      "http": 200,
+      "retrievedSha256": "8ea773419287f29fafc846c5fa90b3ec2bd3b0577670f8a86122d22fac5f31f4",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true,
+        "additional1": true,
+        "additional2": true
+      },
+      "ok": true
+    },
+    {
+      "id": "guo3",
+      "http": 200,
+      "retrievedSha256": "ac646a7b80e2533dc37cfc0afa02b46a0c44c27b0f0f28df6bb27687fd155884",
+      "sameBytes": true,
+      "checks": {
+        "filingNumber": true,
+        "quotedPage": true,
+        "additional1": true,
+        "additional2": true
+      },
+      "ok": true
+    }
+  ]
+}

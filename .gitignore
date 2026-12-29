@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.DS_Store
+.impeccable/
+.env*
+.private/
+*.local.*
+*.log
+reports/
+test-results/
+playwright-report/
+coverage/
+public/runtime/
+.venv/
+__pycache__/
+*.pyc
