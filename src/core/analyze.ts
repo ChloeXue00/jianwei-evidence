@@ -41,7 +41,7 @@ export type Analysis = {
   role: Role
   match?: Story
   reason: string
-  method: 'BGE' | '关键词'
+  method: 'BGE' | '轻量模型' | '关键词'
   hits: string[]
   nearest?: Evidence
   duplicate?: Evidence
@@ -135,6 +135,7 @@ export function analyze(
   stories: Story[],
   records: Evidence[],
   vector?: number[],
+  mode: 'BGE' | '轻量模型' = 'BGE',
 ): Analysis {
   const t = normalize(text)
   const codes = tickers(text)
@@ -187,7 +188,7 @@ export function analyze(
     role,
     uncertain,
     match,
-    method: vector ? 'BGE' : '关键词',
+    method: vector ? mode : '关键词',
     semantic: vector && winner?.semantic,
     hits: winner?.hits.slice(0, 5) ?? [],
     duplicate,

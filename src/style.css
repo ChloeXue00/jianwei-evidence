@@ -1727,6 +1727,32 @@ dialog.intake {
   color: var(--sub);
   margin-bottom: 15px;
 }
+.submitted {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  background: var(--soft);
+  font-size: 14px;
+  width: 100%;
+  text-align: left;
+  line-height: 1.7;
+  color: var(--ink);
+  border-radius: 7px;
+}
+.submitted b {
+  color: var(--link);
+  flex-shrink: 0;
+  font-weight: 500;
+}
+.submitted span {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-wrap;
+}
 .text-box {
   position: relative;
   display: block;
@@ -1814,8 +1840,38 @@ dialog.intake {
   align-items: center;
   gap: 6px;
 }
-.run small svg {
+.run small svg,
+.engine-choice svg {
   width: 17px;
+  flex-shrink: 0;
+}
+.engine-choice {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--sub);
+  min-width: 0;
+}
+.dialog-body .engine-choice select {
+  border: none;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  padding: 5px 1px;
+  margin: 0;
+  background-color: transparent;
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.match-proof .amount-note {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.amount-note a.outlink {
+  font-size: inherit;
+  display: inline-flex;
+  gap: 2px;
 }
 .actionbar {
   position: sticky;

@@ -14,6 +14,7 @@ async function load(p: Page) {
 async function ask(p: Page, txt: string) {
   await add(p)
   await p.locator('textarea').fill(txt)
+  await p.getByLabel('核对模型').selectOption('bge')
   await button(p, 'AI 核对').click()
   await expect(p.getByTestId('analysis')).toBeVisible({ timeout: 47000 })
 }
@@ -165,7 +166,7 @@ test('05 模型不可用时明确提示降级，限制不合规输入，按用�
   await p.route('**/model/**', (r) => r.fulfill({ status: 503, body: 'offline' }))
   await load(p)
   await ask(p, '赛力斯在引望股权过户那天就已经付清了115亿元吗？')
-  await expect(p.locator('.match')).toContainText('未使用语义模型')
+  await expect(p.locator('.match')).toContainText('本次改用轻量模型')
   await expect(p.locator('.match-proof')).toContainText('尚需')
   await p.getByLabel('核对时点').selectOption('2025-09-30')
   await expect(p.locator('.match-proof')).toContainText('对价已付清')

@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises'
+import { compact } from '../src/core/compact.ts'
 import { analyze } from '../src/core/analyze.ts'
 import { makeEncoder } from '../src/core/encoder.ts'
 import { stories } from '../src/data/stories.ts'
@@ -19,13 +20,17 @@ const results = []
 for (const [text, story, kind] of cases) {
   const vec = await encode(text)
   const a = analyze(text, stories, data, vec),
-    b = analyze(text, stories, data)
+    b = analyze(text, stories, data),
+    fast = analyze(text, stories, data, compact(text, stories), '轻量模型')
   const got = a.match?.id ?? null
   const baseline = b.match?.id ?? null
   results.push({
     text,
     expected: story,
     got,
+    compact: fast.match?.id ?? null,
+    compactKind: fast.kind,
+    compactMode: fast.method,
     withoutModel: baseline,
     kind,
     predicted: a.kind,
@@ -42,11 +47,20 @@ const metric = (key, kind) => {
   const falseMerge = negative.filter((r) => r[key]).length
   return { correct, count, correctKind, labeled: labeled.length, falseMerge, negatives: negative.length }
 }
-const summary = { hybrid: metric('got', 'predicted'), rules: metric('withoutModel', 'withoutModelKind') }
+const summary = {
+  hybrid: metric('got', 'predicted'),
+  compact: metric('compact', 'compactKind'),
+  rules: metric('withoutModel', 'withoutModelKind'),
+}
 console.log(summary)
 console.table(
   results
-    .filter((r) => r.got !== r.expected || (r.kind && r.kind !== r.predicted))
+    .filter(
+      (r) =>
+        r.got !== r.expected ||
+        r.compact !== r.expected ||
+        (r.kind && (r.kind !== r.predicted || r.kind !== r.compactKind)),
+    )
     .map((r) => [r.text, r.got, r.predicted, r.cosine]),
 )
 if (process.argv.includes('--write'))

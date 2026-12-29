@@ -54,11 +54,17 @@ export function tokenizer(vocab: string) {
     return [...ids.slice(0, 191), 102]
   }
 }
-export async function makeEncoder(model: Uint8Array, vocab: string, base?: string): Promise<Encoder> {
+export async function makeEncoder(
+  model: Uint8Array,
+  vocab: string,
+  base?: string,
+  wasm?: Uint8Array,
+): Promise<Encoder> {
   const tokenize = tokenizer(vocab)
   ort.env.wasm.numThreads = 1
   ort.env.wasm.proxy = false
   if (base) ort.env.wasm.wasmPaths = base
+  if (wasm) ort.env.wasm.wasmBinary = wasm
   const session = await ort.InferenceSession.create(model, {
     executionProviders: ['wasm'],
     graphOptimizationLevel: 'all',

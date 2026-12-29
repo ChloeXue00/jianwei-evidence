@@ -142,3 +142,60 @@ if (workerPath) {
     await expect(p.getByText('文件指纹与已核验的公开原件完全一致。', { exact: false })).toHaveCount(0)
   })
 }
+
+test('14 首次核对不请求大模型，金额限于传闻，回放不能提前引用澄清', async ({ page: p }) => {
+  const traffic: string[] = []
+  p.on('request', (r) => {
+    if (/(\.onnx|\.wasm|vocab\.txt)/.test(r.url())) traffic.push(r.url())
+  })
+  await ready(p)
+  await p.locator('.add').click()
+  await exact(p, '机器人订单').click()
+  await expect(p.locator('textarea')).toHaveValue(/6\.85 亿美元/)
+  await exact(p, 'AI 核对').click()
+  await expect(p.locator('.run')).toContainText('轻量模型')
+  await expect(p.locator('.match-title')).toContainText('传闻')
+  await expect(p.locator('.amount-note')).toContainText('6.85 亿美元仅为传闻。公告未列客户和金额')
+  await expect(p.locator('.amount-note a')).toHaveAttribute('href', /cls\.cn\/detail\/2170071/)
+  await p.getByLabel('核对时点').selectOption('2025-10-15 17:01:43')
+  await expect(p.locator('.amount-note')).not.toContainText('公告未列')
+  await expect(p.locator('.match-proof')).toContainText('尚未证实')
+  await expect(p.locator('.match')).not.toContainText('50 亿元')
+  expect(traffic).toEqual([])
+  await exact(p, '修改待核实的原话').click()
+  await expect(p.locator('textarea')).toHaveValue(/6\.85 亿美元/)
+  await p.locator('textarea').fill('三花智控新工厂项目投产了吗？')
+  await exact(p, 'AI 核对').click()
+  await expect(p.locator('.match-title')).toContainText('建议另建事件')
+})
+test('15 正在加载时切换回轻量，延迟的失败不会覆盖新结果', async ({ page: p }) => {
+  await ready(p, false)
+  let release!: () => void
+  const block = new Promise<void>((ok) => {
+    release = ok
+  })
+  await p.route('**/model/**', async (r) => {
+    await block
+    await r.abort()
+  })
+  await p.locator('.add').click()
+  await exact(p, '机器人订单').click()
+  await p.getByLabel('核对模型').selectOption('bge')
+  const request = p.waitForRequest(/model_quantized.onnx/)
+  await exact(p, 'AI 核对').click()
+  await request
+  await exact(p, '停止下载，使用轻量模型').click()
+  await expect(p.locator('.run')).toContainText('轻量模型')
+  await exact(p, '过户和付款').click()
+  await exact(p, 'AI 核对').click()
+  release()
+  await expect(p.locator('.match-proof')).toContainText('尚需')
+  await expect(p.locator('.match')).not.toContainText('BGE 加载或推理失败')
+})
+test('16 无模型特征不能伪造语义结果', async ({ page: p }) => {
+  await ready(p)
+  await enter(p, 'ZQQQXXXXZZZXX ABCQQQQXXXZZZ')
+  await expect(p.locator('.match')).toContainText('仅用关键词和规则')
+  await expect(p.locator('.match')).toContainText('建议另建事件')
+  await expect(p.locator('.match')).not.toContainText('语义相似度')
+})

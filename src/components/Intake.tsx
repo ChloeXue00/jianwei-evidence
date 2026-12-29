@@ -21,6 +21,7 @@ import { visibleKey } from '../core/time'
 import { chronicle, roleLabels } from '../core/engine'
 import { analyze, normalize, restricted, type Analysis } from '../core/analyze'
 import { loadEncoder } from '../core/model'
+import { compact } from '../core/compact'
 import { addLocal, blankDraft, readPDF, confirmable, type Draft } from '../core/input'
 import { notices, type ImportedNotice } from '../core/notices'
 import { Marked, OutLink } from './Shared'
@@ -61,7 +62,9 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
   const [fallback, quick] = useState(false)
   const [form, edit] = useState(false)
   const [uploaded, verified] = useState<Evidence>()
-  const [net, setNet] = useState<'idle' | 'loading' | 'ready' | 'failed'>('idle')
+  const [full, setFull] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const transfer = useRef<AbortController | undefined>(undefined)
   const [help, expand] = useState(false)
   const area = useRef<HTMLTextAreaElement>(null)
   const container = useRef<HTMLDivElement>(null)
@@ -76,8 +79,13 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
   const candidate =
     result?.nearest && check.use.some((e) => e.id === result.nearest?.id) ? result.nearest : undefined
   const matched = story && story.id === result?.match?.id
+  const rumorSource =
+    matched && /[百千万亿美]元|金额|\d\s*亿/.test(d.text) && check.use.find((e) => e.id === 'cls')
+  const hasStatement = check.use.some((e) => e.id === 'sanhua')
   const update = (patch: Partial<Draft>) => setDraft((prev) => ({ ...prev, ...patch }))
   const clear = () => {
+    transfer.current?.abort()
+    quick(false)
     reviewAt('')
     resultSet(undefined)
     warn('')
@@ -87,25 +95,17 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
     busy('')
     generation.current++
   }
-  useEffect(() => {
-    let ok = true
-    setNet('loading')
-    loadEncoder()
-      .then(() => {
-        if (ok) setNet('ready')
-      })
-      .catch(() => {
-        if (ok) setNet('failed')
-      })
-    return () => {
-      ok = false
+  useEffect(
+    () => () => {
+      transfer.current?.abort()
       generation.current++
-    }
-  }, [])
+    },
+    [],
+  )
   useEffect(() => {
     if (error) container.current?.querySelector('[role=alert]')?.scrollIntoView({ block: 'nearest' })
   }, [error])
-  async function run(text = d.text, force = false) {
+  async function run(text = d.text, useBGE = full) {
     const clean = text.trim()
     const guard = restricted(clean)
     try {
@@ -119,26 +119,35 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
       return
     }
     warn('')
-    busy('正在本机比对语义…')
     const key = ++generation.current
+    transfer.current?.abort()
+    const ctrl = new AbortController()
+    transfer.current = ctrl
+    setProgress(0)
     let vec: number[] | undefined
-    if (!force) {
+    let useLite = !useBGE
+    if (useBGE) {
+      busy('正在本机比对语义…')
+      resultSet(undefined)
       try {
-        const encode = await loadEncoder()
+        const encode = await loadEncoder(ctrl.signal, (p) => {
+          if (key === generation.current) setProgress(p)
+        })
+        if (key !== generation.current) return
         vec = await encode(clean)
-        setNet('ready')
       } catch {
-        setNet('failed')
+        useLite = true
       }
     }
-    if (generation.current !== key) return
+    if (key !== generation.current) return
+    if (useLite) vec = compact(clean, stories)
+    quick(useBGE && useLite)
     const until = askedTime(clean)
     const candidates = all.filter((e) => {
       const boundary = until || (replay && replay.story === e.story ? replay.at : undefined)
       return !boundary || visibleKey(e.published) <= visibleKey(boundary)
     })
-    const a = analyze(clean, stories, candidates, vec)
-    quick(!vec)
+    const a = analyze(clean, stories, candidates, vec, useLite ? '轻量模型' : 'BGE')
     resultSet(a)
     busy('')
     target(a.match?.id ?? '')
@@ -151,12 +160,12 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
       checked: false,
       replaceId: '',
     })
-    setTimeout(() => container.current?.querySelector('.match')?.scrollIntoView({ block: 'nearest' }), 0)
+    requestAnimationFrame(() => container.current?.closest('.dialog-body')?.scrollTo({ top: 0 }))
   }
   function chooseSample(s: string) {
     clear()
     setDraft({ ...blankDraft(), text: s })
-    area.current?.focus()
+    requestAnimationFrame(() => area.current?.focus())
   }
   async function importFile(file?: File) {
     if (!file) return
@@ -217,25 +226,41 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
   }
   return (
     <div ref={container} className="intake-body">
-      <p className="intro">粘贴一条消息，核对它和已有事件的关系。文字和文件只在浏览器处理。</p>
-      <label className="text-box">
-        <span>待核实的原话</span>
-        <textarea
-          value={d.text}
-          maxLength={3000}
-          rows={4}
-          ref={area}
-          placeholder="例如，网传三花智控接到了特斯拉的机器人订单……"
-          onChange={(e) => {
+      {result ? (
+        <button
+          className="submitted"
+          aria-label="修改待核实的原话"
+          onClick={() => {
             clear()
-            update({ text: e.target.value })
+            requestAnimationFrame(() => area.current?.focus())
           }}
-          onKeyDown={(e) => {
-            if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') void run()
-          }}
-        />
-        <small>{d.text.length} / 3000</small>
-      </label>
+        >
+          <span>{d.text}</span>
+          <b>修改</b>
+        </button>
+      ) : (
+        <>
+          <p className="intro">粘贴一条消息，核对它和已有事件的关系。文字和文件只在浏览器处理。</p>
+          <label className="text-box">
+            <span>待核实的原话</span>
+            <textarea
+              value={d.text}
+              maxLength={3000}
+              rows={4}
+              ref={area}
+              placeholder="例如，网传三花智控接到了特斯拉的机器人订单……"
+              onChange={(e) => {
+                clear()
+                update({ text: e.target.value })
+              }}
+              onKeyDown={(e) => {
+                if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') void run()
+              }}
+            />
+            <small>{d.text.length} / 3000</small>
+          </label>
+        </>
+      )}
       <div className="samples">
         <span>试一条</span>
         {samples.map(([k, v]) => (
@@ -244,7 +269,7 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
           </button>
         ))}
       </div>
-      <div className="file-options">
+      <div className="file-options" style={result ? { display: 'none' } : undefined}>
         <label className="file-label">
           <Paperclip />
           读取 PDF / 扶摇索引
@@ -263,7 +288,7 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
           <ChevronDown />
         </button>
       </div>
-      {help && (
+      {help && !result && (
         <div className="how">
           <p>
             可在本机读取文字 PDF（10 MB 内）。文件与收录原件指纹一致时直接定位原文，其他文件都标为待核。
@@ -330,16 +355,29 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
       ) : (
         <>
           <div className="run">
-            <small className={net === 'failed' ? 'caution' : ''}>
-              <Cpu />
-              {net === 'ready'
-                ? 'BGE 中文模型 · 本机运行'
-                : net === 'loading'
-                  ? '加载本机模型 · 首次约 35 MB'
-                  : net === 'failed'
-                    ? '模型不可用 · 可用关键词核对'
-                    : '模型准备中'}
-            </small>
+            {result ? (
+              <small>
+                <Cpu />
+                {result.method === 'BGE' ? 'BGE 中文模型' : result.method} · 本机运行
+              </small>
+            ) : phase.includes('比对') ? (
+              <small role="status">
+                <Cpu />
+                {progress < 100 ? '加载 BGE · ' + progress + '%' : '正在启动 BGE'}
+              </small>
+            ) : (
+              <span className="engine-choice">
+                <Cpu />
+                <select
+                  aria-label="核对模型"
+                  value={full ? 'bge' : 'compact'}
+                  onChange={(e) => setFull(e.target.value === 'bge')}
+                >
+                  <option value="compact">轻量模型 · 本机运行</option>
+                  <option value="bge">BGE 中文模型 · 约 35 MB</option>
+                </select>
+              </span>
+            )}
             {!result && (
               <button className="primary" disabled={!!phase} onClick={() => void run()}>
                 <ScanSearch />
@@ -348,20 +386,30 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
             )}
           </div>
           {!result && phase.includes('比对') && (
-            <button className="mini" onClick={() => void run(d.text, true)}>
-              跳过模型下载，先用关键词匹配
+            <button
+              className="mini"
+              onClick={() => {
+                setFull(false)
+                void run(d.text, false)
+              }}
+            >
+              停止下载，使用轻量模型
             </button>
           )}
           {result && (
             <section className="match" data-testid="analysis">
               {fallback && (
-                <p className="caution">
+                <p className="caution" role="status">
                   <AlertCircle />
-                  未使用语义模型。本次仅用关键词和规则，归属需人工核对。
-                  <button className="mini" disabled={!!phase} onClick={() => void run()}>
-                    重试模型
+                  BGE 加载或推理失败。
+                  {result.method === '轻量模型' ? '本次改用轻量模型，建议核实归属。' : ''}
+                  <button className="mini" disabled={!!phase} onClick={() => void run(d.text, true)}>
+                    重试 BGE
                   </button>
                 </p>
+              )}
+              {result.method === '关键词' && (
+                <p className="caution">未获得可靠的语义表示。本次仅用关键词和规则，请核对归属。</p>
               )}
               <div className="match-title">
                 <span>
@@ -394,6 +442,12 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
                         {source.source} · {source.published} {source.number || ''}
                       </p>
                     </>
+                  )}
+                  {rumorSource && (
+                    <p className="amount-note">
+                      <OutLink item={rumorSource} caption="财联社原文" /> 转述的 6.85 亿美元仅为传闻。
+                      {hasStatement ? '公告未列客户和金额。' : '尚无合同原件可核。'}
+                    </p>
                   )}
                   <label className="asof-select">
                     {check.note}
@@ -432,7 +486,9 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
                 <p>
                   {result.method === 'BGE'
                     ? 'BGE 比较文本和事件描述、原句的语义距离，叠加主体与事项检查。'
-                    : '关键词与主体、事项规则匹配。'}
+                    : result.method === '轻量模型'
+                      ? '轻量模型根据字词组合估计语义向量，参照 BGE 编码的样例，再检查主体、事项与期间。'
+                      : '关键词与主体、事项规则匹配。'}
                   {result.hits.length > 0 && '命中 ' + result.hits.join('、') + '。'}
                 </p>
                 {result.semantic !== undefined && (
@@ -440,6 +496,17 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
                     语义相似度 {result.semantic.toFixed(3)}
                     ，取事件描述、检索短句和可用材料中的最高余弦相似度。它只用于找相关内容，不是真实概率。
                   </p>
+                )}
+                {result.method !== 'BGE' && !fallback && (
+                  <button
+                    className="mini"
+                    onClick={() => {
+                      setFull(true)
+                      void run(d.text, true)
+                    }}
+                  >
+                    用 BGE 重新核对原话（约 35 MB）
+                  </button>
                 )}
                 {candidate && <p>相近材料 · {candidate.label}</p>}
                 {candidate && result.related && (
