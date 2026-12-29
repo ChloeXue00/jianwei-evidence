@@ -1,0 +1,180 @@
+{
+  "summary": {
+    "n": 16,
+    "genericRoutes": 9,
+    "inTitleList": 16,
+    "multiple": 5,
+    "dateUnique": 16,
+    "numberUnique": 16
+  },
+  "results": [
+    {
+      "id": "sanhua",
+      "q": "002050.SZ 关于市场不实传言的澄清公告",
+      "genericRoute": false,
+      "ids": [
+        "sanhua"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "start",
+      "q": "601127.SH 关于筹划对外投资的提示性公告",
+      "genericRoute": false,
+      "ids": [
+        "start"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "se2",
+      "q": "601127.SH 关于筹划对外投资的进展公告",
+      "genericRoute": false,
+      "ids": [
+        "se2"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "se3",
+      "q": "601127.SH 关于重大资产购买的进展公告",
+      "genericRoute": false,
+      "ids": [
+        "se3",
+        "se4",
+        "finaldoc"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "se4",
+      "q": "601127.SH 关于重大资产购买的进展公告",
+      "genericRoute": false,
+      "ids": [
+        "se3",
+        "se4",
+        "finaldoc"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "se5",
+      "q": "601127.SH 关于重大资产购买之标的资产完成过户的公告",
+      "genericRoute": false,
+      "ids": [
+        "se5"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "finaldoc",
+      "q": "601127.SH 关于重大资产购买的进展公告",
+      "genericRoute": false,
+      "ids": [
+        "se3",
+        "se4",
+        "finaldoc"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "lin1",
+      "q": "002535.SZ 2025 年度业绩预告",
+      "genericRoute": true,
+      "ids": [
+        "lin1"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "lin2",
+      "q": "002535.SZ 2025 年度业绩预告修正公告",
+      "genericRoute": true,
+      "ids": [
+        "lin2"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "lin3",
+      "q": "002535.SZ 2025 年年度报告摘要",
+      "genericRoute": true,
+      "ids": [
+        "lin3"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "lin",
+      "q": "002535.SZ 关于《股东质询建议函》的回复及业绩修正问题的处罚意见、整改措施的公告",
+      "genericRoute": true,
+      "ids": [
+        "lin"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "plan",
+      "q": "300672.SZ 关于回购股份事项前十名股东和前十名无限售条件股东持股情况的公告",
+      "genericRoute": true,
+      "ids": [
+        "plan"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "first",
+      "q": "300672.SZ 关于首次回购公司股份的公告",
+      "genericRoute": true,
+      "ids": [
+        "first"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "gko",
+      "q": "300672.SZ 关于回购公司股份的进展公告",
+      "genericRoute": true,
+      "ids": [
+        "gko",
+        "guo2"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "guo2",
+      "q": "300672.SZ 关于回购公司股份的进展公告",
+      "genericRoute": true,
+      "ids": [
+        "gko",
+        "guo2"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    },
+    {
+      "id": "guo3",
+      "q": "300672.SZ 关于回购股份期限届满暨回购实施结果的公告",
+      "genericRoute": true,
+      "ids": [
+        "guo3"
+      ],
+      "dateUnique": true,
+      "numberUnique": true
+    }
+  ]
+}

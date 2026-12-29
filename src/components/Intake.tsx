@@ -20,6 +20,7 @@ import { reviewEvidence, askedTime } from '../core/review'
 import { visibleKey } from '../core/time'
 import { chronicle, roleLabels } from '../core/engine'
 import { analyze, normalize, restricted, type Analysis } from '../core/analyze'
+import { locateDisclosure, type Lookup } from '../core/lookup'
 import { loadEncoder } from '../core/model'
 import { portable } from '../core/edition'
 import { compact } from '../core/compact'
@@ -63,6 +64,7 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
   const [fallback, quick] = useState(false)
   const [form, edit] = useState(false)
   const [uploaded, verified] = useState<Evidence>()
+  const [lookup, showLookup] = useState<Lookup>()
   const [full, setFull] = useState(false)
   const [progress, setProgress] = useState(0)
   const transfer = useRef<AbortController | undefined>(undefined)
@@ -92,6 +94,7 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
     warn('')
     say('')
     verified(undefined)
+    showLookup(undefined)
     edit(false)
     busy('')
     generation.current++
@@ -122,6 +125,21 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
     warn('')
     const key = ++generation.current
     transfer.current?.abort()
+    const until = askedTime(clean)
+    const candidates = all.filter((e) => {
+      const boundary = until || (replay && replay.story === e.story ? replay.at : undefined)
+      return !boundary || visibleKey(e.published) <= visibleKey(boundary)
+    })
+    const hit = locateDisclosure(clean, candidates, d.format === '扶摇' ? d.published : undefined)
+    if (hit) {
+      resultSet(undefined)
+      busy('')
+      showLookup(hit)
+      requestAnimationFrame(() =>
+        container.current?.querySelector('.notice-lookup')?.scrollIntoView({ block: 'nearest' }),
+      )
+      return
+    }
     const ctrl = new AbortController()
     transfer.current = ctrl
     setProgress(0)
@@ -143,11 +161,6 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
     if (key !== generation.current) return
     if (useLite) vec = compact(clean, stories)
     quick(useBGE && useLite)
-    const until = askedTime(clean)
-    const candidates = all.filter((e) => {
-      const boundary = until || (replay && replay.story === e.story ? replay.at : undefined)
-      return !boundary || visibleKey(e.published) <= visibleKey(boundary)
-    })
     const a = analyze(clean, stories, candidates, vec, useLite ? '轻量模型' : 'BGE')
     resultSet(a)
     busy('')
@@ -301,6 +314,10 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
               : '可在本机读取文字 PDF（10 MB 内）。文件与收录原件指纹一致时直接定位原文，其他文件都标为待核。'}
           </p>
           <p>
+            还可以输入公司和公告编号，例如「三花智控 2025-093」。输入「601127.SH
+            关于重大资产购买的进展公告」可按日期选同名版本。
+          </p>
+          <p>
             扶摇需独立授权。克隆源码，在本机设置 FUYAO_API_KEY，运行{' '}
             <code>npm run fuyao -- 002050.SZ</code>，选择生成的
             JSON。仅提取来源和标题，网站不接收密钥。公开版未连接实时接口。
@@ -314,6 +331,11 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
             className="full"
             defaultValue=""
             onChange={(e) => {
+              if (e.target.value === '') {
+                clear()
+                setDraft(blankDraft())
+                return
+              }
               const item = docs[Number(e.target.value)]
               clear()
               setDraft({
@@ -344,17 +366,55 @@ export function Intake({ all, stories, ledger, saved, open, replay }: Props) {
           {notice}
         </p>
       )}
-      {uploaded ? (
+      {lookup ? (
+        <section className="match notice-lookup" data-testid="notice-matches">
+          <h3>
+            {lookup.matches.length === 0
+              ? '未定位到对应公告'
+              : lookup.matches.length > 1
+                ? '有 ' + lookup.matches.length + ' 份同名公告，请按披露日选版本'
+                : '找到一份对应公告'}
+          </h3>
+          <p>
+            {lookup.issuer} · {lookup.byNumber ? '按公司和编号查找' : '按公司和标题查找'}
+            {lookup.date ? ' · ' + lookup.date : ''}
+          </p>
+          <p>
+            {lookup.matches.length
+              ? '只检索当前可见的文档。点击回到该版披露时点，核对公告原句。'
+              : '该时点的档案中没有同时满足条件的原件。请核对日期、编号或粘贴原句。'}
+          </p>
+          {lookup.matches.map((e) => (
+            <button key={e.id} className="notice-link" onClick={() => open(e.story, e.id, e.published)}>
+              <span>
+                <b>
+                  {e.published} · {e.number}
+                </b>
+                <br />
+                {e.title}
+              </span>
+              <ChevronRight />
+            </button>
+          ))}
+        </section>
+      ) : uploaded ? (
         <section className="match">
           <h3>
             <FileCheck2 />
             已核对原件 · {uploaded.number}
           </h3>
           <p>{uploaded.title}</p>
+          {replay?.story === uploaded.story &&
+            visibleKey(uploaded.published) > visibleKey(replay.at) && (
+              <p className="caution">这份文件晚于当前回放时点。打开后将切换至其披露日。</p>
+            )}
           <blockquote>
             <Marked item={uploaded} />
           </blockquote>
-          <button className="primary" onClick={() => open(uploaded.story, uploaded.id)}>
+          <button
+            className="primary"
+            onClick={() => open(uploaded.story, uploaded.id, uploaded.published)}
+          >
             在时间线打开
             <ArrowRight />
           </button>

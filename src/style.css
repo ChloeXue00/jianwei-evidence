@@ -1884,6 +1884,33 @@ dialog.intake {
 .match {
   margin-top: 14px;
 }
+.notice-lookup {
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.notice-lookup > p {
+  margin-bottom: 6px;
+}
+.notice-link {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  padding: 12px 0;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.notice-link:hover {
+  color: var(--link);
+  background: var(--soft);
+}
+.notice-link b {
+  color: var(--link);
+  font-weight: 600;
+}
 .match-title {
   justify-content: space-between;
   font-size: 14px;
