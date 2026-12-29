@@ -21,6 +21,16 @@ export function httpsLink(raw: string) {
     return ''
   }
 }
+// A newspaper issue can contain a single filing spanning several pages.
+export function pageFor(r: Evidence, quote?: string) {
+  const index = quote ? r.also?.indexOf(quote) : undefined
+  return index !== undefined && index >= 0 ? (r.alsoPages?.[index] ?? r.page) : r.page
+}
+export function citationLink(r: Evidence, quote?: string) {
+  const link = httpsLink(r.url)
+  const page = pageFor(r, quote)
+  return link && page ? link.split('#')[0] + '#page=' + page : link
+}
 export async function digest(value: BufferSource) {
   if (!globalThis.crypto?.subtle)
     throw new Error('当前浏览器不支持文件校验，请使用 HTTPS 或 localhost。')
@@ -59,12 +69,25 @@ export function isRecord(e: Evidence, local = false): boolean {
         parseWall(e.validThrough) &&
         e.validThrough >= e.published.slice(0, 10))) &&
     (e.checked === undefined || typeof e.checked === 'boolean') &&
+    (e.askedAt === undefined || (local && e.kind === '提问' && parseWall(e.askedAt))) &&
+    (e.recordedOnly === undefined ||
+      (local &&
+        e.recordedOnly === true &&
+        !e.checked &&
+        wall(new Date(e.capturedAt)) === e.published)) &&
     ['PDF', '网页', '摘录', '扶摇'].includes(e.format) &&
     [e.number, e.channel, e.origin, e.timeNote, e.replaces].every((v) => v === undefined || text(v)) &&
     (e.page === undefined || (Number.isInteger(e.page) && e.page > 0)) &&
     (!e.also || (Array.isArray(e.also) && e.also.every((q) => text(q)))) &&
+    (e.alsoPages === undefined ||
+      (!local &&
+        e.format === 'PDF' &&
+        Array.isArray(e.alsoPages) &&
+        e.alsoPages.length === e.also?.length &&
+        e.alsoPages.every((p) => Number.isSafeInteger(p) && p > 0))) &&
     (!e.requires || (Array.isArray(e.requires) && e.requires.every((q) => text(q)))) &&
-    kinds.includes(e.kind) &&
+    (kinds.some((k) => k === e.kind) ||
+      (local && e.kind === '提问' && e.role === 'context' && !e.checked)) &&
     roles.includes(e.role) &&
     grades.includes(e.grade) &&
     (local
@@ -132,6 +155,7 @@ export function readLedger(store: Pick<Storage, 'getItem'>): Ledger {
   const l = JSON.parse(raw) as Ledger
   if (
     !l ||
+    (l.revision !== undefined && (!Number.isSafeInteger(l.revision) || l.revision < 0)) ||
     !Array.isArray(l.follows) ||
     !Array.isArray(l.own) ||
     !Array.isArray(l.extras) ||

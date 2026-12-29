@@ -25,17 +25,28 @@ import {
   X,
 } from 'lucide-react'
 import { stories as builtIn } from './data/stories'
-import type { Evidence, Ledger } from './core/types'
+import type { Evidence } from './core/types'
 import { empty, readLedger, STORAGE } from './core/data'
-import { decide, stepsFor, pairsFor, atTime, chronicle, opposes, rootGroups } from './core/engine'
-import { shortAt, wall, parseWall, visibleKey } from './core/time'
+import { addLocal, type Draft } from './core/input'
+import {
+  updateLedger,
+  changeNote,
+  follow,
+  requireStory,
+  queueFollow,
+  interruptedFollows,
+  type Edit,
+} from './core/ledger'
+import { decide, stepsFor, pairsFor, atTime, opposes, rootGroups } from './core/engine'
+import { wall, parseWall, visibleKey } from './core/time'
 import { portable, webHome } from './core/edition'
 import { report, saveText } from './core/export'
 import { Dialog, Help } from './components/Shared'
 import { Player, Timeline, Comparisons } from './components/Timeline'
 import { Reader } from './components/Reader'
-import { Intake } from './components/Intake'
-type Panel = 'help' | 'compare' | 'library' | 'evidence' | 'add' | 'share' | 'move' | 'personal' | null
+import { Intake, AmendSource } from './components/Intake'
+type Panel =
+  'help' | 'compare' | 'library' | 'evidence' | 'add' | 'share' | 'move' | 'personal' | 'amend' | null
 function initial() {
   try {
     return { ledger: readLedger(localStorage), warning: '' }
@@ -55,9 +66,19 @@ function App({ archive }: { archive: Evidence[] }) {
   const [location] = useState(() => new URLSearchParams(window.location.hash.slice(1)))
   const stories = useMemo(() => [...builtIn, ...ledger.own], [ledger.own])
   const all = useMemo(() => [...archive, ...ledger.extras], [archive, ledger.extras])
-  const [storyKey, setStory] = useState(location.get('s') ?? builtIn[0].id)
-  const [time, setTime] = useState(location.get('t') ?? '')
-  const [focus, setFocus] = useState(location.get('r') ?? '')
+  // Keep a local selection across refresh in this history entry only. Never
+  // put personal identifiers, content or a private replay time into the URL.
+  const [restored] = useState(() =>
+    !location.get('s')
+      ? start.ledger.extras.find((x) => x.id === window.history.state?.localRecord)
+      : undefined,
+  )
+  const [storyKey, setStory] = useState(location.get('s') ?? restored?.story ?? builtIn[0].id)
+  const [startOrigins, preferOrigins] = useState(false)
+  const [time, setTime] = useState(location.get('t') ?? restored?.askedAt ?? '')
+  const [focus, setFocus] = useState(location.get('r') ?? restored?.id ?? '')
+  const [editing, setEditing] = useState<Evidence>()
+  const [shared, setShared] = useState(location.get('r') ?? '')
   const [panel, show] = useState<Panel>(null)
   const [following, tab] = useState(false)
   const [query, search] = useState('')
@@ -70,7 +91,13 @@ function App({ archive }: { archive: Evidence[] }) {
   const reader = useRef<HTMLElement>(null)
   const story = stories.find((s) => s.id === storyKey) ?? builtIn[0]
   const rows = useMemo(() => all.filter((e) => e.story === story.id), [all, story])
-  const points = useMemo(() => stepsFor(rows, date + ' 23:59:59'), [rows, date])
+  // A question is a bookmark to a view, never a new disclosure or a vote.
+  const question = rows.find((e) => e.kind === '提问' && e.id === focus)
+  const material = useMemo(() => rows.filter((e) => e.kind !== '提问'), [rows])
+  const points = useMemo(
+    () => stepsFor(material.length ? material : rows, date + ' 23:59:59'),
+    [rows, material, date],
+  )
   const index = !time
     ? points.length - 1
     : parseWall(time)
@@ -80,18 +107,22 @@ function App({ archive }: { archive: Evidence[] }) {
     ? '该事件不在当前档案内。'
     : time && !parseWall(time)
       ? '链接中的回放时间无效。'
-      : index < 0
+      : index < 0 && !question?.askedAt
         ? '该时点之前没有可用的披露。'
         : ''
   const current = points[index]
-  const at = current?.at ?? date
-  const vis = atTime(rows, at)
+  const at = time && parseWall(time) ? time : (current?.at ?? date)
+  const vis = atTime(material, at)
   const future = index < points.length - 1
   const decision = decide(vis, at)
   const lead = decision.lead
   const held = rows.find((e) => e.quarantined)
   const chosen =
-    vis.find((e) => e.id === focus) ?? (held && held.id === focus && !future ? held : undefined) ?? lead
+    question ??
+    vis.find((e) => e.id === focus) ??
+    (held && held.id === focus && !future ? held : undefined) ??
+    lead
+  const sharedItem = vis.find((e) => !e.local && e.id === shared && e.id !== lead?.id)
   const comparisons = pairsFor(story, vis)
   const record = ledger.follows.includes(story.id)
   const latestPublic = vis.filter((e) => !e.local).at(-1)
@@ -112,8 +143,46 @@ function App({ archive }: { archive: Evidence[] }) {
     t: at,
     ...(chosen && !chosen.local ? { r: chosen.id } : {}),
   }).toString()
-  const localShare = !!(story.own || localCount)
+  const localShare = !!(story.own || localCount || question)
   const waiting = decision.tone === 'amber' || decision.tone === 'warning' || decision.tone === 'muted'
+  useEffect(() => {
+    function sync() {
+      const fresh = initial()
+      if (fresh.warning) {
+        warning(fresh.warning)
+        return
+      }
+      if (JSON.stringify(fresh.ledger) === JSON.stringify(ledger)) return
+      clear(false)
+      setLedger(fresh.ledger)
+      warning('')
+      if (story.own && !fresh.ledger.own.some((s) => s.id === story.id)) {
+        setStory(builtIn[0].id)
+        setTime('')
+        setFocus('')
+        if (panel !== 'add') show(null)
+        tell('当前事件已在另一页面删除')
+      } else if (
+        chosen?.local &&
+        !fresh.ledger.extras.some((e) => e.story === story.id && e.id === chosen.id)
+      ) {
+        setFocus('')
+        setTime('')
+        if (panel === 'move' || panel === 'evidence' || panel === 'amend') show(null)
+      }
+    }
+    function external(e: StorageEvent) {
+      if (e.key === STORAGE || e.key === null) sync()
+    }
+    window.addEventListener('storage', external)
+    window.addEventListener('focus', sync)
+    window.addEventListener('pageshow', sync)
+    return () => {
+      window.removeEventListener('storage', external)
+      window.removeEventListener('focus', sync)
+      window.removeEventListener('pageshow', sync)
+    }
+  }, [ledger, story.id, story.own, chosen?.id, panel])
   useEffect(() => {
     const onFocus = () => updateDate(localNow())
     window.addEventListener('focus', onFocus)
@@ -151,7 +220,9 @@ function App({ archive }: { archive: Evidence[] }) {
     if (story.own || localShare || !playing) {
       const local = new URL(window.location.href)
       local.hash = story.own || localShare ? '' : currentShare.hash
-      if (local.href !== window.location.href) window.history.replaceState(null, '', local.href)
+      const localRecord = chosen?.local ? chosen.id : undefined
+      if (local.href !== window.location.href || localRecord !== window.history.state?.localRecord)
+        window.history.replaceState(localRecord ? { localRecord } : null, '', local.href)
     }
   }, [story.id, at, chosen?.id, playing, localShare, invalid])
   useEffect(() => {
@@ -161,49 +232,50 @@ function App({ archive }: { archive: Evidence[] }) {
       setStory(q.get('s') ?? builtIn[0].id)
       setTime(q.get('t') ?? '')
       setFocus(q.get('r') ?? '')
+      setShared(q.get('r') ?? '')
+      preferOrigins(false)
       tab(false)
       show(null)
     }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
-  function store(next: Ledger) {
-    if (start.warning) throw Error(start.warning)
-    try {
-      localStorage.setItem(STORAGE, JSON.stringify(next))
-      setLedger(next)
-      warning('')
-    } catch {
-      const msg = '本机保存失败，请检查存储空间与权限。本次修改未保存。'
-      warning(msg)
-      throw Error(msg)
-    }
+  async function store(edit: Edit) {
+    const next = await updateLedger(edit)
+    setLedger(next)
+    warning('')
+    return next
   }
-  function safeStore(next: Ledger) {
+  async function safeStore(edit: Edit) {
     try {
-      store(next)
-      return true
+      return await store(edit)
     } catch (e) {
       warning((e as Error).message)
-      return false
     }
   }
-  function favorite(id: string) {
+  const recoveryStarted = useRef(false)
+  useEffect(() => {
+    if (recoveryStarted.current) return
+    recoveryStarted.current = true
+    for (const { id, desired } of interruptedFollows()) void saveFollow(id, desired)
+  }, [])
+  async function saveFollow(id: string, desired: boolean) {
+    const done = queueFollow(id, desired)
+    return safeStore((fresh) => follow(fresh, id, desired)).finally(done)
+  }
+  async function favorite(id: string) {
     const has = ledger.follows.includes(id)
-    if (
-      !safeStore({
-        ...ledger,
-        follows: has ? ledger.follows.filter((i) => i !== id) : [...ledger.follows, id],
-      })
-    )
-      return
+    const next = await saveFollow(id, !has)
+    if (!next) return
     tell(has ? '已取消关注' : '已添加到我的关注')
-    if (has && following && id === story.id && favorites.length > 1)
-      change(favorites.find((s) => s.id !== id)!.id)
+    if (has && following && id === story.id && next.follows.length) change(next.follows[0], '', true)
   }
   function change(id: string, r = '', keepTab = false) {
     play(false)
-    setTime('')
+    const note = ledger.extras.find((e) => e.id === r && e.story === id)
+    setTime(note?.askedAt ?? '')
+    setShared('')
+    preferOrigins(false)
     setFocus(r)
     setStory(id)
     search('')
@@ -216,6 +288,7 @@ function App({ archive }: { archive: Evidence[] }) {
   function go(i: number) {
     if (i < 0 || i >= points.length) return
     play(false)
+    setShared('')
     setTime(i === points.length - 1 ? '' : points[i].at)
     setFocus(i === points.length - 1 || points[i].type === 'expiry' ? '' : points[i].key)
     reader.current?.scrollTo(0, 0)
@@ -236,60 +309,34 @@ function App({ archive }: { archive: Evidence[] }) {
   function view(e: Evidence) {
     play(false)
     setFocus(e.id)
+    if (e.askedAt) setTime(e.askedAt)
     reader.current?.scrollTo(0, 0)
     if (window.matchMedia('(max-width: 1100px)').matches) show('evidence')
     else show(null)
   }
-  function saved(next: Ledger, id: string, r: string) {
-    store(next)
-    change(id, r)
-    tell('已保存在本机，可在时间线查看')
+  async function saved(draft: Draft, destination: string) {
+    const next = await store((fresh) => {
+      const dest = destination ? requireStory(fresh, destination) : undefined
+      return addLocal(draft, dest, fresh, [...archive, ...fresh.extras]).ledger
+    })
+    const added = next.extras.at(-1)!
+    change(added.story, added.id)
+    if (added.askedAt) setTime(added.askedAt)
+    tell('已保存在本机，可从「本机记录」找回')
   }
-  function remove(e: Evidence) {
+  async function remove(e: Evidence) {
     if (!e.local) return
-    const extras = ledger.extras
-      .filter((r) => r.id !== e.id)
-      .map((r) => (r.replaces === e.id ? { ...r, replaces: undefined } : r))
-    const keep = !!extras.find((r) => r.story === e.story) || !story.own
-    if (
-      !safeStore({
-        ...ledger,
-        extras,
-        own: ledger.own.filter((s) => keep || s.id !== e.story),
-        follows: ledger.follows.filter((k) => keep || k !== e.story),
-      })
-    )
-      return
+    const next = await safeStore((fresh) => changeNote(fresh, e))
+    if (!next) return
+    const keep = !story.own || next.own.some((s) => s.id === e.story)
     change(keep ? e.story : builtIn[0].id)
     tell('已删除本机线索')
   }
-  function relocate(e: Evidence) {
+  async function relocate(e: Evidence) {
     if (!e.local || !moveTo || e.story === moveTo) return
-    const extras = ledger.extras.map((r) =>
-      r.id === e.id
-        ? {
-            ...r,
-            story: moveTo,
-            checked: false,
-            replaces: undefined,
-            family: e.id,
-            updatedAt: new Date().toISOString(),
-          }
-        : r.replaces === e.id
-          ? { ...r, replaces: undefined }
-          : r,
-    )
-    const keep = extras.some((r) => r.story === e.story) || !story.own
-    saved(
-      {
-        ...ledger,
-        extras,
-        own: ledger.own.filter((s) => keep || s.id !== e.story),
-        follows: ledger.follows.filter((id) => keep || id !== e.story),
-      },
-      moveTo,
-      e.id,
-    )
+    if (!(await safeStore((fresh) => changeNote(fresh, e, moveTo)))) return
+    change(moveTo, e.id)
+    tell('已调整归属，请重新核对来源')
   }
   function dismiss() {
     show(null)
@@ -355,10 +402,10 @@ function App({ archive }: { archive: Evidence[] }) {
         {matches.map((s) => {
           const selected = story.id === s.id
           const per = all.filter((e) => e.story === s.id)
-          const latest = chronicle(per)
-            .filter((e) => e.published <= date + ' 23:59:59')
-            .at(-1)
-          const chosenAt = selected ? at : (latest?.published ?? date)
+          const latest = stepsFor(per, date + ' 23:59:59').at(-1)
+          const chosenAt = selected ? at : (latest?.at ?? date)
+          const datePrefix =
+            selected && (future || at !== latest?.at) ? '回放至 ' : following ? '末条 ' : ''
           const d = selected ? decision : decide(per, date + ' 23:59:59')
           const star = ledger.follows.includes(s.id)
           return (
@@ -372,10 +419,13 @@ function App({ archive }: { archive: Evidence[] }) {
                 <strong>
                   {s.name} <span>{s.short}</span>
                 </strong>
-                <span className="case-info">
+                <span className={datePrefix ? 'case-info dated' : 'case-info'}>
                   {s.code || '本机事件'}
                   <i />
-                  {chosenAt.slice(0, 10)}
+                  <span>
+                    {datePrefix}
+                    {chosenAt.slice(0, 10)}
+                  </span>
                 </span>
                 <span className={'state ' + d.tone}>
                   <i />
@@ -412,12 +462,19 @@ function App({ archive }: { archive: Evidence[] }) {
   const readerProps = chosen
     ? {
         item: chosen,
+        at,
+        status: decision.status,
+        conflict: decision.status === '证据冲突' ? decision.affected : undefined,
         lead,
         story,
         visible: vis,
         select: view,
         jump,
         onDelete: remove,
+        onAmend: (e: Evidence) => {
+          setEditing(e)
+          show('amend')
+        },
         onRelink: () => {
           move('')
           show('move')
@@ -507,6 +564,7 @@ function App({ archive }: { archive: Evidence[] }) {
                 <button
                   className={'icon mobile-star ' + (record ? 'star-on' : '')}
                   aria-label={record ? '取消关注本事件' : '关注本事件'}
+                  aria-pressed={record}
                   onClick={() => favorite(story.id)}
                 >
                   <Star />
@@ -535,7 +593,10 @@ function App({ archive }: { archive: Evidence[] }) {
                 ) : (
                   <CircleCheck className="checked" />
                 )}
-                <span data-testid="status">{decision.status}</span>
+                <span>
+                  <span data-testid="status">{decision.status}</span>
+                  {lead?.id === 'se5' ? '，尾款待付' : ''}
+                </span>
               </h2>
               <p data-testid="summary">{decision.summary}</p>
             </div>
@@ -545,6 +606,12 @@ function App({ archive }: { archive: Evidence[] }) {
                   <FileSearch />
                   查看依据{lead.number && <span className="proof-number"> · {lead.number}</span>}
                   <ChevronRight />
+                </button>
+              )}
+              {decision.status === '证据冲突' && decision.affected && (
+                <button className="mini" onClick={() => view(decision.affected!)}>
+                  <ArrowLeftRight />
+                  查看另一份依据
                 </button>
               )}
               {comparisons.length > 0 && (
@@ -558,6 +625,30 @@ function App({ archive }: { archive: Evidence[] }) {
               </span>
               {lead?.validThrough && <span className="quiet">有效至 {lead.validThrough}</span>}
             </div>
+            {sharedItem && (
+              <button className="mini shared-item" onClick={() => view(sharedItem)}>
+                <Link2 />
+                查看分享材料 · {sharedItem.published.slice(5, 10).replace('-', '.')} {sharedItem.source}
+                <ChevronRight />
+              </button>
+            )}
+            {question && (
+              <button className="mini saved-question" onClick={() => view(question)}>
+                <History />
+                <span>
+                  {question.askedAt ? '按提问时点回看 · ' + question.askedAt : '我的提问'}
+                  <br />
+                  {question.label}
+                </span>
+                <ChevronRight />
+              </button>
+            )}
+            {current && at !== current.at && (
+              <p className="cutoff-note">
+                截至 {at}，{future ? '最近节点' : '档案末条'}为 {current?.at}。
+                {!future && '此后进展未收录。'}
+              </p>
+            )}
             {localCount > 0 && !story.own && (
               <p className="local-note">
                 <Info />
@@ -573,20 +664,28 @@ function App({ archive }: { archive: Evidence[] }) {
                       : '本时点未收录公开材料。')}
               </p>
             )}
-            <Player
-              points={points}
-              index={index}
-              go={go}
-              latest={() => go(points.length - 1)}
-              playing={playing}
-              play={() => {
-                if (!playing && index === points.length - 1) go(0)
-                play(!playing)
-              }}
-            />
+            {current ? (
+              <Player
+                points={points}
+                index={index}
+                go={go}
+                latest={() => go(points.length - 1)}
+                playing={playing}
+                play={() => {
+                  if (!playing && index === points.length - 1) go(0)
+                  play(!playing)
+                }}
+              />
+            ) : (
+              <button className="mini" onClick={() => go(0)}>
+                查看首条披露
+                <ChevronRight />
+              </button>
+            )}
           </div>
           <Timeline
             key={story.id + timing}
+            startOrigins={startOrigins}
             rows={vis}
             selected={chosen}
             select={view}
@@ -621,13 +720,17 @@ function App({ archive }: { archive: Evidence[] }) {
           <Intake
             all={all}
             stories={stories}
-            ledger={ledger}
-            replay={future ? { story: story.id, at } : undefined}
+            replay={future || at !== current?.at ? { story: story.id, at } : undefined}
             saved={saved}
-            open={(id, key, until) => {
+            open={(id, key, until, origin) => {
               change(id, key)
               if (until) setTime(until)
-              if (window.innerWidth <= 1100) show('evidence')
+              if (origin) {
+                preferOrigins(true)
+                requestAnimationFrame(() =>
+                  document.querySelector('.timeline')?.scrollIntoView({ block: 'start' }),
+                )
+              } else if (window.innerWidth <= 1100 && key) show('evidence')
             }}
           />
         </Dialog>
@@ -651,7 +754,7 @@ function App({ archive }: { archive: Evidence[] }) {
         <Dialog title="分享与导出" onClose={dismiss}>
           <h3>{story.question}</h3>
           <p className="quiet">
-            截至 {shortAt(at)} · {vis.length} 份可用材料
+            截至 {at} · {vis.length} 份可用材料
           </p>
           {!localShare ? (
             <>
@@ -690,7 +793,7 @@ function App({ archive }: { archive: Evidence[] }) {
             onClick={() => {
               saveText(
                 '见微-' + story.name + '-' + at.slice(0, 10) + '.md',
-                report(story, vis, decision, at),
+                report(story, question ? [...vis, question] : vis, decision, at),
               )
               dismiss()
             }}
@@ -704,9 +807,12 @@ function App({ archive }: { archive: Evidence[] }) {
         <Dialog title="本机记录" onClose={dismiss}>
           <div className="note-log">
             <h3>
-              关注 {favorites.length} 个事件，保存 {ledger.extras.length} 条线索
+              关注 {favorites.length} 个事件，保存{' '}
+              {ledger.extras.filter((e) => e.kind !== '提问').length} 条线索
+              {ledger.extras.some((e) => e.kind === '提问') &&
+                '、' + ledger.extras.filter((e) => e.kind === '提问').length + ' 条提问'}
             </h3>
-            <p className="quiet">个人记录只在本机浏览器保存。选择一条记录可调整归属或删除。</p>
+            <p className="quiet">个人记录只在本机浏览器保存。选择线索可补充来源、调整归属或删除。</p>
             {ledger.extras
               .slice()
               .reverse()
@@ -719,7 +825,15 @@ function App({ archive }: { archive: Evidence[] }) {
                     if (window.innerWidth <= 1100) show('evidence')
                   }}
                 >
-                  {r.label}
+                  <span>
+                    {r.kind === '提问' && (
+                      <>
+                        <b>我的提问{r.askedAt && ' · ' + r.askedAt}</b>
+                        <br />
+                      </>
+                    )}
+                    {r.label}
+                  </span>
                   <ChevronRight />
                 </button>
               ))}
@@ -736,8 +850,14 @@ function App({ archive }: { archive: Evidence[] }) {
             {confirm ? (
               <button
                 className="danger secondary"
-                onClick={() => {
-                  if (safeStore({ ...empty })) {
+                onClick={async () => {
+                  if (
+                    await safeStore((fresh) => {
+                      if (JSON.stringify(fresh) !== JSON.stringify(ledger))
+                        throw Error('其他页面已更新记录，请重新确认清空。')
+                      return { ...empty }
+                    })
+                  ) {
                     dismiss()
                     change(builtIn[0].id)
                     tell('已清空本机记录')
@@ -757,6 +877,31 @@ function App({ archive }: { archive: Evidence[] }) {
               </button>
             )}
           </div>
+        </Dialog>
+      )}
+      {panel === 'amend' && editing && (
+        <Dialog title="补充来源" size="intake" onClose={dismiss}>
+          <AmendSource
+            item={editing}
+            cancel={dismiss}
+            save={async (draft) => {
+              await store(
+                (fresh) =>
+                  addLocal(
+                    draft,
+                    requireStory(fresh, editing.story),
+                    fresh,
+                    [...archive, ...fresh.extras],
+                    new Date(),
+                    editing,
+                  ).ledger,
+              )
+              change(editing.story, editing.id)
+              if (draft.kind !== '提问') setTime('')
+              if (window.innerWidth <= 1100) show('evidence')
+              tell('来源已更新，保留首次录入时间')
+            }}
+          />
         </Dialog>
       )}
       {panel === 'move' && chosen && (

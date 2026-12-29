@@ -59,7 +59,7 @@ export function stepsFor(input: Evidence[], now: string): Step[] {
     const k = visibleKey(e.published)
     if (k > visibleKey(now)) continue
     map.set(k, { at: e.published, type: 'source', key: e.id })
-    if (e.validThrough && parseWall(e.validThrough) && authorizes(e)) {
+    if (e.validThrough && parseWall(e.validThrough) && authorizes(e) && !closing.has(e.role)) {
       const expiry = addDay(e.validThrough) + ' 00:00:00'
       if (expiry > visibleKey(now) || expiry <= k) continue
       const newer = ordered.some(
@@ -75,18 +75,24 @@ export function stepsFor(input: Evidence[], now: string): Step[] {
   }
   return [...map.entries()].sort(([a], [b]) => a.localeCompare(b)).map((x) => x[1])
 }
-const closing = new Set<Role>(['deny', 'complete', 'final', 'correct', 'confirm'])
+// A version change does not settle an outstanding plan or cancel its deadline.
+const closing = new Set<Role>(['deny', 'complete', 'final', 'confirm'])
 export const opposes = (a: Role, b: Role) => {
   const positive = (r: Role) => ['confirm', 'complete', 'transfer'].includes(r)
   return (a === 'deny' && positive(b)) || (b === 'deny' && positive(a))
 }
-function currentConflicting(e: Evidence, all: Evidence[]) {
-  const replaced = new Set(all.filter((t) => rank(t) === rank(e)).map((x) => x.replaces))
-  return all.find((x) => rank(x) === rank(e) && !replaced.has(x.id) && opposes(x.role, e.role))
+// The caller has already selected one event and the highest authorized tier.
+// An update about a contact cannot resolve an earlier disagreement.
+function currentConflict(top: Evidence[]) {
+  const replaced = new Set(top.map((e) => e.replaces))
+  const active = top.filter((e) => !replaced.has(e.id)).reverse()
+  const lead = active.find((e) => e.role === 'deny' || opposes(e.role, 'deny'))
+  const affected = lead && active.find((e) => opposes(e.role, lead.role))
+  return lead && affected ? { lead, affected } : undefined
 }
 /** Resolve claims, not popularity. Only new verified versions may supersede previous versions. */
 export function decide(input: Evidence[], time: string): Decision {
-  const visible = atTime(input, time)
+  const visible = atTime(input, time).filter((e) => e.kind !== '提问')
   const available = visible.filter((x) => !x.local)
   const facts = visible.filter(authorizes)
   const candidates = facts.filter((x) => !x.local)
@@ -133,7 +139,12 @@ export function decide(input: Evidence[], time: string): Decision {
       else requireHistory(dependency)
     }
   }
+  const conflict = currentConflict(top)
   requireHistory(lead)
+  if (conflict) {
+    requireHistory(conflict.lead)
+    requireHistory(conflict.affected)
+  }
   if (missing.length)
     return {
       lead,
@@ -143,15 +154,13 @@ export function decide(input: Evidence[], time: string): Decision {
       summary: '缺少用于比较的前序材料，暂不采纳跨版本结论。请直接核对本次原句。',
       reason: '缺少 ' + missing.join('、'),
     }
-  const conflict = currentConflicting(lead, top)
   if (conflict)
     return {
       status: '证据冲突',
       tone: 'warning',
       summary: '同等级材料出现相反陈述，尚无明确的更正关系。暂不选边。',
       reason: '需要补充能确认修订关系的原件。',
-      lead,
-      affected: conflict,
+      ...conflict,
     }
   const bound = top.filter((e) => !!e.validThrough).at(-1)
   if (
@@ -214,9 +223,13 @@ export function pairsFor(story: Story, available: Evidence[]) {
     return a && b ? [{ ...pair, first: a, second: b }] : []
   })
 }
+export function kindLabel(e: Evidence) {
+  return e.local && !e.checked && e.kind === '事实' ? '待核说法' : e.kind
+}
 export function rootGroups(rows: Evidence[]) {
   const map = new Map<string, Evidence[]>()
-  for (const e of rows) map.set(e.family, [...(map.get(e.family) ?? []), e])
+  for (const e of rows.filter((r) => r.kind !== '提问'))
+    map.set(e.family, [...(map.get(e.family) ?? []), e])
   return [...map.values()].map((group) => group.sort((a, b) => rank(b) - rank(a) || dateOrder(a, b)))
 }
 export function trackChanges(ordered: Evidence[], points: Step[]) {

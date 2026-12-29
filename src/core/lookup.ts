@@ -10,7 +10,13 @@ const key = (s: string) =>
     .replace(/[《》【】·，,、:：()]/g, '')
     .replace(/[—–－]/g, '-')
 const numbered = /^(?:公告编号)?(20\d{2}-\d{3,5})(?!\d)/
-export type Lookup = { issuer: string; matches: Evidence[]; byNumber: boolean; date?: string }
+export type Lookup = {
+  issuer: string
+  matches: Evidence[]
+  byNumber: boolean
+  date?: string
+  cutoff?: string
+}
 export function locateDisclosure(
   text: string,
   available: Evidence[],
@@ -54,4 +60,22 @@ export function locateDisclosure(
       date: day,
     }
   }
+}
+
+/** Keep explicit filing references in the directory even inside a question.
+ * Only pre-filtered material is searched. A missing filing stays missing. */
+export function lookupReference(
+  text: string,
+  available: Evidence[],
+  cutoff?: string,
+): Lookup | undefined {
+  const raw = text.normalize('NFKC')
+  const numbers = Array.from(raw.matchAll(/(?<!\d)(20\d{2}-\d{3,5})(?!\d)/g), (m) => m[1])
+  if (numbers.length !== 1 || !/公告|编号|原文|披露|报告/.test(raw)) return
+  const issuers = stories.filter((s) =>
+    [s.name, s.code, s.code.split('.')[0]].some((x) => raw.toUpperCase().includes(x)),
+  )
+  if (issuers.length !== 1) return
+  const result = locateDisclosure(issuers[0].code + ' ' + numbers[0], available)
+  return result && { ...result, cutoff }
 }

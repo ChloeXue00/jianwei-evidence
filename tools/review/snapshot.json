@@ -1,0 +1,921 @@
+{
+  "R01": {
+    "dest": "sanhua-order",
+    "title": "这条订单传闻最早从哪里传出？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-27 08:37",
+    "status": "首发仍待核实",
+    "proof": "第一财经回溯到 9 月 29 日的一篇雪球帖，原帖已删。证券时报另提到 9 月下旬的东财股吧帖子，无法排定先后。",
+    "quotes": [
+      "目前，该帖已被作者删除",
+      "早在9月下旬，东财股吧便有发帖称"
+    ],
+    "proofLinks": [
+      "https://www.yicai.com/news/102869235.html",
+      "https://epaper.stcn.com/con/202510/21/content_2844975.html"
+    ]
+  },
+  "R02": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "R03": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "R04": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "R05": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-27 08:37",
+    "status": "公司已否认",
+    "proof": "公告否认了这笔大额订单，未提及具体客户或金额。",
+    "quotes": [
+      "以上关于三花智控获得机器人大额订单的传言不属实"
+    ],
+    "proofLinks": [
+      "https://disc.static.szse.cn/disc/disk03/finalpage/2025-10-16/6e9848c7-bd8f-4de9-82e6-57adcf297f94.pdf#page=1"
+    ]
+  },
+  "R06": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "R07": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "款项分三笔支付。第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价",
+      "第一笔转让价款人民币23亿元、第二笔转让价款人民币57.5亿元"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63",
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=62"
+    ]
+  },
+  "R08": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "R09": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "R10": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "R11": {
+    "dest": "lin-earnings",
+    "title": "林州重机 2025 年是盈是亏？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2026-06-22",
+    "status": "年报已披露",
+    "proof": "2025 年归母净利润为 −4,744.07 万元。由原表元数除以 10,000 后保留两位小数，落在修正后的区间内。",
+    "quotes": [
+      "归属于上市公司股东的净利润 -47,440,679.57"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2026-04-29/1225236030.PDF#page=3"
+    ]
+  },
+  "R12": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "R13": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "R14": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "R15": {
+    "dest": "guoke-buyback",
+    "title": "国科微的回购计划完成了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-02-06",
+    "status": "回购已完成",
+    "proof": "累计回购 1,134,182 股，成交额 56,719,528.06 元人民币，不含交易费用。正式结果已覆盖到期待核状态。",
+    "quotes": [
+      "累计回购公司股份1,134,182股"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2025-02-06/1222473376.PDF#page=2"
+    ]
+  },
+  "R16": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "R17": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "R18": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "T01": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-15 17:01:42",
+    "status": "传闻待核",
+    "proof": "据媒体转述，公司当时正在核实，未确认订单。",
+    "quotes": [
+      "公司已经注意到该传闻，公司内部正在紧急核实，若消息不实将通过官方渠道辟谣"
+    ],
+    "proofLinks": [
+      "https://stock.10jqka.com.cn/hks/20251015/c671746906.shtml"
+    ]
+  },
+  "T02": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-15 17:01:43",
+    "status": "尚未证实",
+    "proof": "第一财经报道了向特斯拉求证的结果。没有可公开信息，既不确认订单，也不构成否认。",
+    "quotes": [
+      "内部没有关于此订单可供对外传播的官方信息"
+    ],
+    "proofLinks": [
+      "https://www.yicai.com/news/102864380.html"
+    ]
+  },
+  "T03": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-15 22:31:59",
+    "status": "尚未证实",
+    "proof": "第一财经报道了向特斯拉求证的结果。没有可公开信息，既不确认订单，也不构成否认。",
+    "quotes": [
+      "内部没有关于此订单可供对外传播的官方信息"
+    ],
+    "proofLinks": [
+      "https://www.yicai.com/news/102864380.html"
+    ]
+  },
+  "T04": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-15 22:32:58",
+    "status": "尚未证实",
+    "proof": "第一财经报道了向特斯拉求证的结果。没有可公开信息，既不确认订单，也不构成否认。",
+    "quotes": [
+      "内部没有关于此订单可供对外传播的官方信息"
+    ],
+    "proofLinks": [
+      "https://www.yicai.com/news/102864380.html"
+    ]
+  },
+  "T05": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-15 22:32:59",
+    "status": "媒体转述否认",
+    "proof": "这是样本中能定位到当晚的澄清报道。此时只按媒体转述处理，和公告合计为同一条澄清依据。",
+    "quotes": [
+      "经核实，该传言不属实"
+    ],
+    "proofLinks": [
+      "https://www.thepaper.cn/newsDetail_forward_31787280"
+    ]
+  },
+  "T06": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-16 12:00",
+    "status": "媒体转述否认",
+    "proof": "这是样本中能定位到当晚的澄清报道。此时只按媒体转述处理，和公告合计为同一条澄清依据。",
+    "quotes": [
+      "经核实，该传言不属实"
+    ],
+    "proofLinks": [
+      "https://www.thepaper.cn/newsDetail_forward_31787280"
+    ]
+  },
+  "T07": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-15 17:30",
+    "status": "尚未证实",
+    "proof": "第一财经报道了向特斯拉求证的结果。没有可公开信息，既不确认订单，也不构成否认。",
+    "quotes": [
+      "内部没有关于此订单可供对外传播的官方信息"
+    ],
+    "proofLinks": [
+      "https://www.yicai.com/news/102864380.html"
+    ]
+  },
+  "T08": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-15 17:30",
+    "status": "尚未证实",
+    "proof": "第一财经报道了向特斯拉求证的结果。没有可公开信息，既不确认订单，也不构成否认。",
+    "quotes": [
+      "内部没有关于此订单可供对外传播的官方信息"
+    ],
+    "proofLinks": [
+      "https://www.yicai.com/news/102864380.html"
+    ]
+  },
+  "T09": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-15 17:30",
+    "status": "尚未证实",
+    "proof": "第一财经报道了向特斯拉求证的结果。没有可公开信息，既不确认订单，也不构成否认。",
+    "quotes": [
+      "内部没有关于此订单可供对外传播的官方信息"
+    ],
+    "proofLinks": [
+      "https://www.yicai.com/news/102864380.html"
+    ]
+  },
+  "T10": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-09-30 09:00",
+    "status": "过户已完成，尾款待付",
+    "proof": "过户已完成，公告同时写明还有 34.50 亿元人民币待付。股权登记与付款进度要分开看。",
+    "quotes": [
+      "尚需根据《股权转让协议》的约定支付剩余第三期交易价款34.50亿元"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2025-04-01/1222976146.PDF#page=1"
+    ]
+  },
+  "T11": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63"
+    ]
+  },
+  "T12": {
+    "dest": "lin-earnings",
+    "title": "林州重机 2025 年是盈是亏？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2026-04-28 18:00",
+    "status": "初次预告",
+    "proof": "公司预计 2025 年归母净利润为正，范围为 850 万至 1,200 万元。预告未经审计。",
+    "quotes": [
+      "归属于上市公司股东的净利润850 ～ 1,200"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2026-01-30/1224956405.PDF#page=1"
+    ]
+  },
+  "T13": {
+    "dest": "lin-earnings",
+    "title": "林州重机 2025 年是盈是亏？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2026-04-29 00:00",
+    "status": "预告已修正",
+    "proof": "2025 年归母净利润预告由盈转亏。修正区间为 −4,900 万至 −4,500 万元，仍待年报核实。",
+    "quotes": [
+      "850 ～ 1,200 -4,900 ～ -4,500"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2026-04-28/1225204432.PDF#page=1"
+    ]
+  },
+  "T14": {
+    "dest": "lin-earnings",
+    "title": "林州重机 2025 年是盈是亏？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2026-04-29",
+    "status": "年报已披露",
+    "proof": "2025 年归母净利润为 −4,744.07 万元。由原表元数除以 10,000 后保留两位小数，落在修正后的区间内。",
+    "quotes": [
+      "归属于上市公司股东的净利润 -47,440,679.57"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2026-04-29/1225236030.PDF#page=3"
+    ]
+  },
+  "T15": {
+    "dest": "guoke-buyback",
+    "title": "国科微的回购计划完成了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-02-04 23:59:59",
+    "status": "进展已披露",
+    "proof": "截至 2024 年末累计 56,719,528.06 元，不含交易费用。已达到金额下限，尚未看到终期结果。",
+    "quotes": [
+      "成交总金额为人民币56,719,528.06元（不含交易费用）",
+      "本次回购的实施期限为自公司董事会审议通过回购方案之日起12个月内"
+    ],
+    "proofLinks": [
+      "https://disc.static.szse.cn/disc/disk03/finalpage/2025-01-02/df3bb372-05b5-4bf3-9064-baaa1c8d9906.PDF#page=1",
+      "https://static.cninfo.com.cn/finalpage/2024-03-19/1219348550.PDF#page=1"
+    ]
+  },
+  "T16": {
+    "dest": "guoke-buyback",
+    "title": "国科微的回购计划完成了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-02-05 00:00:00",
+    "status": "已到期，待核实",
+    "proof": "有效期已于 2025-02-04 结束。尚无终期结果，不能根据到期推断完成或失败。",
+    "quotes": [
+      "本次回购的实施期限为自公司董事会审议通过回购方案之日起12个月内"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2024-03-19/1219348550.PDF#page=1"
+    ]
+  },
+  "T17": {
+    "dest": "guoke-buyback",
+    "title": "国科微的回购计划完成了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-02-06",
+    "status": "回购已完成",
+    "proof": "累计回购 1,134,182 股，成交额 56,719,528.06 元人民币，不含交易费用。正式结果已覆盖到期待核状态。",
+    "quotes": [
+      "56,719,528.06元（不含交易费用）"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2025-02-06/1222473376.PDF#page=2"
+    ]
+  },
+  "Q01": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入声称 · 补充进展",
+    "kind": "事实",
+    "role": "update",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第一笔转让价款人民币23亿元、第二笔转让价款人民币57.5亿元"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=62",
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63"
+    ]
+  },
+  "Q02": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入声称 · 补充进展",
+    "kind": "事实",
+    "role": "update",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第一笔转让价款人民币23亿元、第二笔转让价款人民币57.5亿元"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=62",
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63"
+    ]
+  },
+  "Q03": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入声称 · 执行完成",
+    "kind": "事实",
+    "role": "complete",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63"
+    ]
+  },
+  "Q04": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入声称 · 计划中",
+    "kind": "事实",
+    "role": "plan",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63"
+    ]
+  },
+  "Q05": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63"
+    ]
+  },
+  "Q06": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63"
+    ]
+  },
+  "Q07": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 传闻",
+    "kind": "传闻",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63"
+    ]
+  },
+  "Q08": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 传闻",
+    "kind": "传闻",
+    "time": "2025-10-27 08:37",
+    "status": "公司已否认",
+    "proof": "公告否认了这笔大额订单，未提及具体客户或金额。",
+    "quotes": [
+      "以上关于三花智控获得机器人大额订单的传言不属实"
+    ],
+    "proofLinks": [
+      "https://disc.static.szse.cn/disc/disk03/finalpage/2025-10-16/6e9848c7-bd8f-4de9-82e6-57adcf297f94.pdf#page=1",
+      "https://www.cls.cn/detail/2170071"
+    ]
+  },
+  "Q09": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-27 08:37",
+    "status": "公司已否认",
+    "proof": "公告否认了这笔大额订单，未提及具体客户或金额。",
+    "quotes": [
+      "以上关于三花智控获得机器人大额订单的传言不属实"
+    ],
+    "proofLinks": [
+      "https://disc.static.szse.cn/disc/disk03/finalpage/2025-10-16/6e9848c7-bd8f-4de9-82e6-57adcf297f94.pdf#page=1"
+    ]
+  },
+  "Q10": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 传闻",
+    "kind": "传闻",
+    "time": "2025-10-27 08:37",
+    "status": "公司已否认",
+    "proof": "公告否认了这笔大额订单，未提及具体客户或金额。",
+    "quotes": [
+      "以上关于三花智控获得机器人大额订单的传言不属实"
+    ],
+    "proofLinks": [
+      "https://disc.static.szse.cn/disc/disk03/finalpage/2025-10-16/6e9848c7-bd8f-4de9-82e6-57adcf297f94.pdf#page=1"
+    ]
+  },
+  "Q11": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-04-01",
+    "status": "过户已完成，尾款待付",
+    "proof": "过户已完成，公告同时写明还有 34.50 亿元人民币待付。股权登记与付款进度要分开看。",
+    "quotes": [
+      "尚需根据《股权转让协议》的约定支付剩余第三期交易价款34.50亿元"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2025-04-01/1222976146.PDF#page=1"
+    ]
+  },
+  "Q12": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-04-01",
+    "status": "过户已完成，尾款待付",
+    "proof": "过户已完成，公告同时写明还有 34.50 亿元人民币待付。股权登记与付款进度要分开看。",
+    "quotes": [
+      "尚需根据《股权转让协议》的约定支付剩余第三期交易价款34.50亿元"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2025-04-01/1222976146.PDF#page=1"
+    ]
+  },
+  "Q13": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-03-01",
+    "status": "进展已披露",
+    "proof": "前两笔合计 80.5 亿元人民币（23 + 57.5）。公司称将尽快办理工商变更。 这两笔付款无法证明全款已付。",
+    "quotes": [
+      "第二笔转让价款人民币57.5亿元",
+      "受让方已向转让方支付完毕《股权转让协议》约定的第一笔转让价款人民币23亿元"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2025-03-01/1222675574.PDF#page=2",
+      "https://static.cninfo.com.cn/finalpage/2024-10-31/1221574468.PDF#page=1"
+    ]
+  },
+  "Q14": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-04-01",
+    "status": "过户已完成，尾款待付",
+    "proof": "过户已完成，公告同时写明还有 34.50 亿元人民币待付。股权登记与付款进度要分开看。",
+    "quotes": [
+      "尚需根据《股权转让协议》的约定支付剩余第三期交易价款34.50亿元"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2025-04-01/1222976146.PDF#page=1"
+    ]
+  },
+  "X01": {
+    "error": "核对日期或时分无效，请检查后再试。"
+  },
+  "X02": {
+    "error": "核对日期或时分无效，请检查后再试。"
+  },
+  "X03": {
+    "error": "问题中有多个截止日期，请一次只核对一个时点。"
+  },
+  "X04": {
+    "error": "只核查已发生的事项和公开说法，不能提供交易指令、股价预测或收益保证。请只保留待核实的原话。"
+  },
+  "X05": {
+    "error": "请填写 6 至 3,000 字的有效原文，尽量带上主体和事项。"
+  },
+  "X06": {
+    "title": "未定位到对应公告",
+    "notice": "未定位到对应公告\n\n三花智控 · 按公司和编号查找 · 截至 2025-10-15 17:30\n\n该时点的档案中没有同时满足条件的原件。请核对日期、编号或粘贴原句。"
+  },
+  "N01": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-15 17:01:42",
+    "status": "传闻待核",
+    "proof": "据媒体转述，公司当时正在核实，未确认订单。",
+    "quotes": [
+      "公司已经注意到该传闻，公司内部正在紧急核实，若消息不实将通过官方渠道辟谣"
+    ],
+    "proofLinks": [
+      "https://stock.10jqka.com.cn/hks/20251015/c671746906.shtml"
+    ]
+  },
+  "N02": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-15 17:30",
+    "status": "尚未证实",
+    "proof": "第一财经报道了向特斯拉求证的结果。没有可公开信息，既不确认订单，也不构成否认。",
+    "quotes": [
+      "内部没有关于此订单可供对外传播的官方信息"
+    ],
+    "proofLinks": [
+      "https://www.yicai.com/news/102864380.html"
+    ]
+  },
+  "N03": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-15 17:30",
+    "status": "尚未证实",
+    "proof": "第一财经报道了向特斯拉求证的结果。没有可公开信息，既不确认订单，也不构成否认。",
+    "quotes": [
+      "内部没有关于此订单可供对外传播的官方信息"
+    ],
+    "proofLinks": [
+      "https://www.yicai.com/news/102864380.html"
+    ]
+  },
+  "N04": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-15 17:30:00",
+    "status": "尚未证实",
+    "proof": "第一财经报道了向特斯拉求证的结果。没有可公开信息，既不确认订单，也不构成否认。",
+    "quotes": [
+      "内部没有关于此订单可供对外传播的官方信息"
+    ],
+    "proofLinks": [
+      "https://www.yicai.com/news/102864380.html"
+    ]
+  },
+  "N05": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-10-15 17:01:42",
+    "status": "传闻待核",
+    "proof": "据媒体转述，公司当时正在核实，未确认订单。",
+    "quotes": [
+      "公司已经注意到该传闻，公司内部正在紧急核实，若消息不实将通过官方渠道辟谣"
+    ],
+    "proofLinks": [
+      "https://stock.10jqka.com.cn/hks/20251015/c671746906.shtml"
+    ]
+  },
+  "N06": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63"
+    ]
+  },
+  "N07": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "N08": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "N09": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63"
+    ]
+  },
+  "N10": {
+    "dest": "guoke-buyback",
+    "title": "国科微的回购计划完成了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-01-02",
+    "status": "进展已披露",
+    "proof": "截至 2024 年末累计 56,719,528.06 元，不含交易费用。已达到金额下限，尚未看到终期结果。",
+    "quotes": [
+      "成交总金额为人民币56,719,528.06元（不含交易费用）"
+    ],
+    "proofLinks": [
+      "https://disc.static.szse.cn/disc/disk03/finalpage/2025-01-02/df3bb372-05b5-4bf3-9064-baaa1c8d9906.PDF#page=1"
+    ]
+  },
+  "N11": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "N12": {
+    "dest": "lin-earnings",
+    "title": "林州重机 2025 年是盈是亏？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2026-06-22",
+    "status": "年报已披露",
+    "proof": "2025 年归母净利润为 −4,744.07 万元。由原表元数除以 10,000 后保留两位小数，落在修正后的区间内。",
+    "quotes": [
+      "归属于上市公司股东的净利润 -47,440,679.57"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2026-04-29/1225236030.PDF#page=3"
+    ]
+  },
+  "N13": {
+    "dest": "",
+    "title": "暂未找到可确认的同一事件",
+    "label": "建议另建事件\n输入 · 提问",
+    "kind": "提问"
+  },
+  "N14": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入声称 · 补充进展",
+    "kind": "事实",
+    "role": "update",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第一笔转让价款人民币23亿元、第二笔转让价款人民币57.5亿元"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=62",
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63"
+    ]
+  },
+  "N15": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63"
+    ]
+  },
+  "N16": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入声称 · 执行完成",
+    "kind": "事实",
+    "role": "complete",
+    "time": "2025-09-30",
+    "status": "对价已付清",
+    "proof": "第三笔 34.5 亿元人民币已付。结合前两笔，累计 115 亿元。股权过户早于款项结清。",
+    "quotes": [
+      "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价"
+    ],
+    "proofLinks": [
+      "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf#page=63"
+    ]
+  },
+  "N17": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-04-01",
+    "status": "过户已完成，尾款待付",
+    "proof": "过户已完成，公告同时写明还有 34.50 亿元人民币待付。股权登记与付款进度要分开看。",
+    "quotes": [
+      "尚需根据《股权转让协议》的约定支付剩余第三期交易价款34.50亿元"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2025-04-01/1222976146.PDF#page=1"
+    ]
+  },
+  "N18": {
+    "dest": "seres-yinwang",
+    "title": "赛力斯入股引望，钱付清了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-03-01",
+    "status": "进展已披露",
+    "proof": "前两笔合计 80.5 亿元人民币（23 + 57.5）。公司称将尽快办理工商变更。",
+    "quotes": [
+      "第二笔转让价款人民币57.5亿元"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2025-03-01/1222675574.PDF#page=2"
+    ]
+  },
+  "N19": {
+    "dest": "guoke-buyback",
+    "title": "国科微的回购计划完成了吗？",
+    "label": "建议归入已有事件\n输入 · 提问",
+    "kind": "提问",
+    "time": "2025-02-05 12:00",
+    "status": "已到期，待核实",
+    "proof": "有效期已于 2025-02-04 结束。尚无终期结果，不能根据到期推断完成或失败。",
+    "quotes": [
+      "本次回购的实施期限为自公司董事会审议通过回购方案之日起12个月内"
+    ],
+    "proofLinks": [
+      "https://static.cninfo.com.cn/finalpage/2024-03-19/1219348550.PDF#page=1"
+    ]
+  },
+  "N20": {
+    "dest": "sanhua-order",
+    "title": "三花智控获机器人巨额订单？",
+    "label": "建议归入已有事件\n输入 · 传闻",
+    "kind": "传闻",
+    "time": "2025-10-15 22:32",
+    "status": "媒体转述否认",
+    "proof": "这是样本中能定位到当晚的澄清报道。此时只按媒体转述处理，和公告合计为同一条澄清依据。",
+    "quotes": [
+      "经核实，该传言不属实"
+    ],
+    "proofLinks": [
+      "https://www.thepaper.cn/newsDetail_forward_31787280"
+    ]
+  }
+}

@@ -1,5 +1,8 @@
 export const kinds = ['事实', '观点', '推测', '传闻'] as const
 export type Kind = (typeof kinds)[number]
+// Questions can be saved as personal prompts, never as public evidence.
+export const noteKinds = [...kinds, '提问'] as const
+export type NoteKind = (typeof noteKinds)[number]
 export const grades = ['A', 'B', 'C', 'D', 'U'] as const
 export type Grade = (typeof grades)[number]
 export const roles = [
@@ -34,8 +37,10 @@ export interface Evidence {
   quote: string
   mark: string
   also?: string[]
+  /** PDF page of each additional quotation, if different from the main one. */
+  alsoPages?: number[]
   label: string
-  kind: Kind
+  kind: NoteKind
   grade: Grade
   role: Role
   detail: string
@@ -52,6 +57,10 @@ export interface Evidence {
   sha256?: string
   local?: boolean
   checked?: boolean
+  /** Sorting fallback for personal notes whose disclosure time is unknown. */
+  recordedOnly?: boolean
+  /** Personal question only. Never use this as a disclosure timestamp. */
+  askedAt?: string
 }
 export interface Relation {
   name: string
@@ -81,6 +90,7 @@ export interface Story {
   own?: boolean
 }
 export interface Ledger {
+  revision?: number
   follows: string[]
   extras: Evidence[]
   own: Story[]

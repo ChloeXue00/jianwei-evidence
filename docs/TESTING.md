@@ -1,6 +1,6 @@
 # 测试说明
 
-[在线核对](https://chloexue00.github.io/jianwei-evidence/)　·　[演示](https://chloexue00.github.io/jianwei-evidence/demo.html)　·　[AI 使用和验证](AI.md)　·　[证据核验记录](source-check.json)
+[在线核对](https://chloexue00.github.io/jianwei-evidence/)　·　[演示](https://chloexue00.github.io/jianwei-evidence/demo.html)　·　[AI 使用和验证](AI.md)　·　[证据核验记录](source-check.json)　·　[错误复测](REVIEW.md)
 
 ## 先试最容易出错的几步
 
@@ -21,17 +21,17 @@
 
 ## 实际运行记录
 
-2026 年 12 月 29 日，以 [2738205](https://github.com/ChloeXue00/jianwei-evidence/tree/2738205) 的产品代码运行。以下均为开发测试，不能外推至真实用户或其他站点。
+2026 年 12 月 30 日（北京时间），对修订的生产构建运行。以下均为开发测试，不能外推至真实用户或其他站点。
 
 | 项目 | 方法 | 结果与边界 |
 |---|---|---|
-| 干净构建 | 从 Git 归档展开到空目录，Node 26.0.0、npm 11.12.1 执行 `npm ci` 和生产构建 | 成功。与工作目录的 `dist` 逐文件比较一致。另用 Node 22.13.1 复查构建、单测、模型索引与留出集回归 |
-| 逻辑测试 | [6 个测试文件](../tests) | 170 项通过。包含时间、依赖、冲突、权限、归类、检索和接口契约 |
-| 端到端 | 在本地生产构建上用 Playwright 驱动 Chromium、WebKit，额外提供真实公告 PDF | 19 个流程 × 2 个引擎，共 38 项通过。其中单文件用例直接从磁盘打开。未配置 PDF 路径时为每个引擎 18 项 |
+| 逻辑测试 | [7 个测试文件](../tests) | 310 项通过。包含时间、依赖、冲突、权限、归类、检索和接口契约 |
+| 端到端 | 在本地生产构建上用 Playwright 驱动 Chromium、WebKit，额外提供真实公告 PDF | 36 个流程 × 2 个引擎，共 72 项通过。其中单文件用例直接从磁盘打开。未配置 PDF 路径时为每个引擎 35 项 |
 | 布局与可访问性 | 覆盖 320、375、390、430、768、1024、1110、1280、1366、1440、1586、1920 像素宽度。关键页面用 axe-core 扫描 WCAG 2.0 A、AA 和 2.1 AA 相关规则 | 自动化断言通过。手机为浏览器模拟视口，未覆盖所有真机和读屏软件 |
 | 资料核对 | 重新访问 26 个公开出处，对摘要、附加字段、编号做 62 项校验 | [留档结果](source-check.json)全部通过。23 个文件字节一致。天天基金、同花顺财经、每日经济新闻页面的字节变化，所用摘录仍能定位 |
 | 模型与目录 | 校验本地量化权重、词表和向量索引，逐条复跑三组构造文本，单独跑 16 份真实公告 | 94 条索引可重建。构造文本见 [AI 记录](AI.md)。[公告目录](notice-coverage.json)在 16 次查找中都包含目标，5 次为同名候选。补充日期或编号后均能唯一定位 |
-| 公网实操 | 不登录访问 HTTPS 网页，浏览器新会话打开分享时点，实测两种模型、PDF 指纹与视频跳转 | 切换到公开站重新跑了 36 项网页测试，另 2 项打开交付用的离线 HTML。[两轮用例记录](browser-checks.json)均通过。桌面和手机尺寸下可还原相同节点。完整模型大约 35 MB，公网下载速度波动，默认轻量路径无需此下载。视频约 106.24 秒，H.264 + AAC，支持按章节定位 |
+| 定向检查 | [46 题](boundary.json)和[另两组 75 条](REVIEW.md)分开统计 | 46 题中未再引用未来材料。75 条网页输出与修订后快照一致，共 56 处直接引文、60 个原文链接。快照仅用于回归 |
+| 写入竞态 | 关注后立即刷新、双页同时编辑、保存排队时刷新，两个引擎各连续复测 7 轮 | 3 个流程 × 2 个引擎 × 7 轮，共 42 次通过。额外模拟缓存持续返回旧版本时，提示未保存并拒绝覆盖 |
 
 ## 如何复现
 
@@ -42,6 +42,7 @@ npm ci
 npm test
 npm run build
 npx playwright install chromium webkit
+npm run check:review
 JIANWEI_WEBKIT=1 npm run test:e2e
 ```
 
@@ -53,7 +54,7 @@ curl -fLsS 'https://disc.static.szse.cn/disc/disk03/finalpage/2025-10-16/6e9848c
 JIANWEI_WEBKIT=1 JIANWEI_NOTICE_PDF="$tmpdir/notice.pdf" npm run test:e2e
 ```
 
-默认只跑 Chromium。可设 `JIANWEI_SITE` 为已部署网页的完整根地址，保留末尾斜线。用例 17 仍需事先构建本地单文件。`JIANWEI_PORTABLE` 可指定另一份 HTML。`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` 仅供使用已有 Chromium 的环境。所有配置均可省略。
+`check:review` 使用 Chromium，默认临时启动生产预览或访问设置的 `JIANWEI_SITE`。操作测试 `test:e2e` 默认只跑 Chromium。可设 `JIANWEI_SITE` 为已部署网页的完整根地址，保留末尾斜线。用例 17 仍需事先构建本地单文件。`JIANWEI_PORTABLE` 可指定另一份 HTML。`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` 仅供使用已有 Chromium 的环境。所有配置均可省略。
 
 **模型回归和原文核验。**
 
@@ -62,6 +63,7 @@ npm run index:model -- --check
 npm run evaluate
 npm run evaluate -- --challenge
 npm run evaluate -- --holdout
+npm run boundary
 node --experimental-strip-types tools/notice-coverage.mjs
 python3 -m venv .venv
 .venv/bin/python -m pip install -r tools/requirements.txt
@@ -79,6 +81,9 @@ python3 -m venv .venv
 | 时间倒灌与版本依赖 | 截至 17:30 的提问不能使用晚间澄清。缺少依赖版本无法生成跨版判断。同级明确相反且未替代则提示冲突 | [时间线单测](../tests/timeline.test.ts)、[用例 11、19](../e2e/intake.spec.ts) |
 | 误归类、单位与主体 | 不把“没有否认”当作否认，不将其他客户、报告期间、新项目自动并入。精确去重保留负号、小数和单位 | [归类测试](../tests/triage.test.ts)、[轻量模型](../tests/compact.test.ts)、[目录](../tests/lookup.test.ts) |
 | 本机记录与隐私 | 写入失败显示未保存。可改归属、删除。导出只含当时可见材料。外部查询参数和本机记录不写入分享链接 | [用例 01、04、07](../e2e/flows.spec.ts)、[17、18](../e2e/portable.spec.ts) |
+| 回访与时点 | 指定盘中时刻核对并保存，刷新、重选、导出仍停在原时点。首条披露前显示空态，提问本身不能多算证据 | [用例 20–22、28、30–32](../e2e/revision.spec.ts) |
+| 错配与定位 | 新金额、股权方向变化、母公司口径、无依据的首发推断。PDF 合订本页码依据具体原句选择 | [用例 24–29、33](../e2e/revision.spec.ts)、[逐题回归](../tools/check-review.mjs) |
+| 同时操作 | 双页写入串行，异步排队的关注被刷新时在当前标签页短时恢复。持续返回旧快照时应暂停覆盖，受限浏览器验证单页保存 | [用例 23、34–36](../e2e/revision.spec.ts)、[写入逻辑](../src/core/ledger.ts) |
 | 非法文件、接口与交易请求 | 伪 PDF、异常索引、缺少密钥、HTTP 错误、业务错误、缺字段、个人信息及收益承诺。必须提示错误或限制用途 | [输入输出](../tests/io.test.ts)、[接口契约](../tests/fuyao.test.mjs)、[用例 10](../e2e/intake.spec.ts) |
 
 扶摇无密钥请求实际得到 HTTP 200 和业务码 2003。授权成功、分页等使用本地构造响应测试。未取得授权数据，也未验证 iFinD 线上成功路径。

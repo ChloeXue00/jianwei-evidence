@@ -14,6 +14,8 @@
     "test:e2e": "playwright test",
     "fuyao": "node tools/fuyao.mjs",
     "check:sources": "python3 tools/check_sources.py",
+    "check:review": "node tools/check-review.mjs",
+    "boundary": "node --experimental-strip-types tools/boundary.mjs",
     "evaluate": "node --experimental-strip-types tools/evaluate.mjs",
     "index:model": "node --experimental-strip-types tools/index-model.mjs"
   },

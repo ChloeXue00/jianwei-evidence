@@ -1,4 +1,4 @@
-import type { Kind, Story, Evidence, Ledger, Role } from './types.ts'
+import type { NoteKind, Story, Evidence, Ledger, Role } from './types.ts'
 import { portable } from './edition.ts'
 import { httpsLink, digest } from './data.ts'
 import { normalize, restricted, quoteKey } from './analyze.ts'
@@ -14,11 +14,12 @@ export interface Draft {
   published: string
   occurred: string
   validThrough: string
-  kind: Kind
+  kind: NoteKind
   role: Role
   checked: boolean
   format: '摘录' | 'PDF' | '扶摇'
   replaceId: string
+  askedAt?: string
 }
 export const blankDraft = (): Draft => ({
   text: '',
@@ -27,7 +28,7 @@ export const blankDraft = (): Draft => ({
   name: '',
   code: '',
   short: '',
-  published: wall().slice(0, 16),
+  published: '',
   occurred: '',
   validThrough: '',
   kind: '传闻',
@@ -51,16 +52,31 @@ export function addLocal(
   base: Ledger,
   all: Evidence[],
   stamp = new Date(),
+  editing?: Evidence,
 ) {
+  if (editing) {
+    const current = base.extras.find((x) => x.id === editing.id)
+    if (
+      !current ||
+      current.story !== s?.id ||
+      current.updatedAt !== editing.updatedAt ||
+      current.checked ||
+      current.quote !== d.text ||
+      !current.local
+    )
+      throw Error('记录已在其他页面变更或已核对，请重新打开该记录。')
+  }
   const clean = d.text.trim()
   const err = restricted([clean, d.source, d.name, d.code, d.short, d.url].join(' '))
   if (err) throw Error(err)
   if (clean.length > 3000 || normalize(clean).length < 6) throw Error('请填写 6 至 3,000 字的有效原文。')
-  if (!parseWall(d.published) || d.published > wall(stamp))
+  const published = d.published || wall(editing ? new Date(editing.capturedAt) : stamp)
+  if (!parseWall(published) || published > wall(stamp))
     throw Error('请填写有效的披露时间，不能晚于现在。')
-  if (d.occurred && (!parseWall(d.occurred) || d.occurred > d.published.slice(0, 10)))
+  if (d.occurred && (!parseWall(d.occurred) || d.occurred > published.slice(0, 10)))
     throw Error('发生日不能晚于披露日。未来的日期可填写在有效期。')
-  if (d.validThrough && (!parseWall(d.validThrough) || d.validThrough < d.published.slice(0, 10)))
+  if (d.validThrough && !d.published) throw Error('请先填写披露时间，再设置有效期。')
+  if (d.validThrough && (!parseWall(d.validThrough) || d.validThrough < published.slice(0, 10)))
     throw Error('有效期不能早于披露日。')
   if (d.url && !httpsLink(d.url)) throw Error('原文链接必须使用 HTTPS，且不能携带账号或密码。')
   if (!s && (!normalize(d.name) || !normalize(d.short))) throw Error('请填写关注主体和事件名称。')
@@ -71,11 +87,12 @@ export function addLocal(
     )
   )
     throw Error('本机已有同名事件，请从归档列表选择。')
+  if (d.askedAt && !parseWall(d.askedAt)) throw Error('请确认提问的核对时点。')
   if (d.checked && !confirmable(d)) throw Error('请先补充发布主体、披露时间及原文链接。')
-  if (base.extras.length >= 150) throw Error('已达本机 150 条上限，请先导出并清理线索。')
+  if (!editing && base.extras.length >= 150) throw Error('已达本机 150 条上限，请先导出并清理线索。')
   if ([d.name, d.code, d.short, d.source].some((x) => x.length > 80) || d.url.length > 1500)
     throw Error('字段过长，请缩短名称或链接。')
-  const id = 'note-' + crypto.randomUUID(),
+  const id = editing?.id ?? 'note-' + crypto.randomUUID(),
     time = stamp.toISOString()
   const dest: Story = s ?? {
     own: true,
@@ -89,7 +106,7 @@ export function addLocal(
     links: [],
     comparisons: [],
   }
-  const existing = all.filter((e) => e.story === dest.id && !e.quarantined)
+  const existing = all.filter((e) => e.story === dest.id && !e.quarantined && e.id !== editing?.id)
   if (existing.some((e) => quoteKey(clean) === quoteKey(e.quote)))
     throw Error('此段原话已归档，不重复计入。')
   const replaced = existing.find((e) => e.id === d.replaceId)
@@ -110,9 +127,9 @@ export function addLocal(
     story: dest.id,
     format: d.format,
     family: same?.family ?? id,
-    source: d.source.trim() || '来源待补',
+    source: d.source.trim() || (d.kind === '提问' ? '我的提问' : '来源待补'),
     url: d.url.trim(),
-    title: d.short.trim() || '个人保存的线索',
+    title: editing?.title || d.short.trim() || (d.kind === '提问' ? '待查问题' : '个人保存的线索'),
     location: d.format === 'PDF' ? '本机 PDF 摘录' : '本机录入的文本',
     quote: clean,
     mark: clean.slice(0, Math.min(22, clean.length)),
@@ -122,19 +139,35 @@ export function addLocal(
     grade: 'U',
     checked: d.checked,
     local: true,
-    detail: d.checked ? '由本人核对来源，未经过平台验证。' : '原始说法待核，不作为确定事实。',
-    published: d.published,
+    detail:
+      d.kind === '提问'
+        ? '这是一条待查问题，未提供可采纳的事实。'
+        : d.checked
+          ? '由本人核对来源，未经过平台验证。'
+          : '原始说法待核，不作为确定事实。',
+    published,
+    askedAt: d.kind === '提问' && !dest.own ? (d.askedAt ?? editing?.askedAt) : undefined,
+    recordedOnly: d.published ? undefined : true,
     occurred: d.occurred || null,
     validThrough: d.validThrough || undefined,
-    capturedAt: time,
+    capturedAt: editing?.capturedAt ?? time,
     updatedAt: time,
     replaces: replaced?.id,
-    timeNote: '披露日由录入者填写。抓取为本机保存时间，回放按所填的披露时点排列。',
+    timeNote:
+      d.kind === '提问'
+        ? '个人提问不作为证据。录入时间不代表披露时间。'
+        : d.published
+          ? '披露日由录入者填写。抓取为本机保存时间，回放按所填的披露时点排列。'
+          : '披露时间待补，仅按本机录入时间排列。',
   }
   return {
     dest,
     record,
-    ledger: { ...base, extras: [...base.extras, record], own: s ? base.own : [...base.own, dest] },
+    ledger: {
+      ...base,
+      extras: editing ? base.extras.map((x) => (x.id === id ? record : x)) : [...base.extras, record],
+      own: s ? base.own : [...base.own, dest],
+    },
   }
 }
 export async function readPDF(file: File, records: Evidence[]) {

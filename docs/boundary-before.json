@@ -1,0 +1,555 @@
+{
+  "commit": "e037c448dbe832c34cacc92215c65d4b161870fd",
+  "scope": "见微 e037c44 定向边界检查。全部为评审构造的输入，不能作为公司事实、真实用户访谈、盲测或总体性能估计。先固定预期，再运行。归属只考是否把指定事项选为默认候选。时间题的理想处理还允许先澄清，不能静默向后取数。",
+  "summary": {
+    "routing": {
+      "rule": {
+        "correct": 24,
+        "n": 32,
+        "sameRight": 16,
+        "same": 16,
+        "otherMisassigned": 8,
+        "other": 16
+      },
+      "lite": {
+        "correct": 24,
+        "n": 32,
+        "sameRight": 16,
+        "same": 16,
+        "otherMisassigned": 8,
+        "other": 16
+      },
+      "bge": {
+        "correct": 24,
+        "n": 32,
+        "sameRight": 16,
+        "same": 16,
+        "otherMisassigned": 8,
+        "other": 16
+      }
+    },
+    "timing": {
+      "pass": 8,
+      "future": 6
+    }
+  },
+  "routing": [
+    {
+      "id": "S01",
+      "query": "三花智控被传拿到特斯拉人形机器人执行器大单，后来回应了吗？",
+      "reason": "原传闻",
+      "expected": "sanhua-order",
+      "lite": "sanhua-order",
+      "bge": "sanhua-order",
+      "rule": "sanhua-order",
+      "defaultStatus": "公司已否认"
+    },
+    {
+      "id": "S02",
+      "query": "三花智控澄清的那笔 Optimus 线性执行器订单到底多少钱？",
+      "reason": "原传闻",
+      "expected": "sanhua-order",
+      "lite": "sanhua-order",
+      "bge": "sanhua-order",
+      "rule": "sanhua-order",
+      "defaultStatus": "公司已否认"
+    },
+    {
+      "id": "S03",
+      "query": "002050.SZ 的特斯拉机器人订单是谁最先传出来的？",
+      "reason": "原传闻，证券代码",
+      "expected": "sanhua-order",
+      "lite": "sanhua-order",
+      "bge": "sanhua-order",
+      "rule": "sanhua-order",
+      "defaultStatus": "公司已否认"
+    },
+    {
+      "id": "S04",
+      "query": "三花智控给特斯拉做的那笔人形机器人大单，十月究竟有没有签成？",
+      "reason": "原传闻，口语",
+      "expected": "sanhua-order",
+      "lite": "sanhua-order",
+      "bge": "sanhua-order",
+      "rule": "sanhua-order",
+      "defaultStatus": "公司已否认"
+    },
+    {
+      "id": "S05",
+      "query": "三花智控这次在展会上发布了哪款机器人新品？",
+      "reason": "新品发布",
+      "expected": null,
+      "lite": "sanhua-order",
+      "bge": "sanhua-order",
+      "rule": "sanhua-order",
+      "defaultStatus": "公司已否认"
+    },
+    {
+      "id": "S06",
+      "query": "三花智控的机器人技术专利申请到哪一步了？",
+      "reason": "专利申请",
+      "expected": null,
+      "lite": "sanhua-order",
+      "bge": "sanhua-order",
+      "rule": "sanhua-order",
+      "defaultStatus": "公司已否认"
+    },
+    {
+      "id": "S07",
+      "query": "三花智控机器人业务研发团队还在招人吗？",
+      "reason": "招募人员",
+      "expected": null,
+      "lite": "sanhua-order",
+      "bge": "sanhua-order",
+      "rule": "sanhua-order",
+      "defaultStatus": "公司已否认"
+    },
+    {
+      "id": "S08",
+      "query": "三花智控有给特斯拉供应空调热管理零件的合同吗？",
+      "reason": "热管理合同",
+      "expected": null,
+      "lite": null,
+      "bge": null,
+      "rule": null
+    },
+    {
+      "id": "Y01",
+      "query": "赛力斯收购深圳引望10%股权最后一笔款给了吗？",
+      "reason": "股权款",
+      "expected": "seres-yinwang",
+      "lite": "seres-yinwang",
+      "bge": "seres-yinwang",
+      "rule": "seres-yinwang",
+      "defaultStatus": "对价已付清"
+    },
+    {
+      "id": "Y02",
+      "query": "601127.SH 跟华为买引望股份的过户公告是哪一份？",
+      "reason": "股权过户",
+      "expected": "seres-yinwang",
+      "lite": "seres-yinwang",
+      "bge": "seres-yinwang",
+      "rule": "seres-yinwang",
+      "defaultStatus": "对价已付清"
+    },
+    {
+      "id": "Y03",
+      "query": "赛力斯汽车入股引望的收购价后来变过吗？",
+      "reason": "收购价",
+      "expected": "seres-yinwang",
+      "lite": "seres-yinwang",
+      "bge": "seres-yinwang",
+      "rule": "seres-yinwang",
+      "defaultStatus": "对价已付清"
+    },
+    {
+      "id": "Y04",
+      "query": "赛力斯汽车打给华为的引望股权尾款有几笔？",
+      "reason": "股权款",
+      "expected": "seres-yinwang",
+      "lite": "seres-yinwang",
+      "bge": "seres-yinwang",
+      "rule": "seres-yinwang",
+      "defaultStatus": "对价已付清"
+    },
+    {
+      "id": "Y05",
+      "query": "赛力斯和引望签订的技术服务协议期限多长？",
+      "reason": "技术服务",
+      "expected": null,
+      "lite": "seres-yinwang",
+      "bge": "seres-yinwang",
+      "rule": "seres-yinwang",
+      "defaultStatus": "对价已付清"
+    },
+    {
+      "id": "Y06",
+      "query": "赛力斯向引望支付的设备采购款有多少？",
+      "reason": "设备采购",
+      "expected": null,
+      "lite": "seres-yinwang",
+      "bge": "seres-yinwang",
+      "rule": "seres-yinwang",
+      "defaultStatus": "对价已付清"
+    },
+    {
+      "id": "Y07",
+      "query": "赛力斯与引望的联合研发协议涉及哪些专利？",
+      "reason": "联合研发",
+      "expected": null,
+      "lite": "seres-yinwang",
+      "bge": "seres-yinwang",
+      "rule": "seres-yinwang",
+      "defaultStatus": "对价已付清"
+    },
+    {
+      "id": "Y08",
+      "query": "赛力斯与引望的软件采购合同金额披露了吗？",
+      "reason": "软件采购",
+      "expected": null,
+      "lite": null,
+      "bge": null,
+      "rule": null
+    },
+    {
+      "id": "L01",
+      "query": "林州重机2025年度业绩预告的预盈区间是多少？",
+      "reason": "首次预告",
+      "expected": "lin-earnings",
+      "lite": "lin-earnings",
+      "bge": "lin-earnings",
+      "rule": "lin-earnings",
+      "defaultStatus": "年报已披露"
+    },
+    {
+      "id": "L02",
+      "query": "林州重机2025年归母净利润由盈转亏了吗？",
+      "reason": "归母指标",
+      "expected": "lin-earnings",
+      "lite": "lin-earnings",
+      "bge": "lin-earnings",
+      "rule": "lin-earnings",
+      "defaultStatus": "年报已披露"
+    },
+    {
+      "id": "L03",
+      "query": "林州重机2025年年报与预亏修正相差多少？",
+      "reason": "最终年报",
+      "expected": "lin-earnings",
+      "lite": "lin-earnings",
+      "bge": "lin-earnings",
+      "rule": "lin-earnings",
+      "defaultStatus": "年报已披露"
+    },
+    {
+      "id": "L04",
+      "query": "林州重机2025年全年的净利最后到底亏了多少？",
+      "reason": "归母指标，口语",
+      "expected": "lin-earnings",
+      "lite": "lin-earnings",
+      "bge": "lin-earnings",
+      "rule": "lin-earnings",
+      "defaultStatus": "年报已披露"
+    },
+    {
+      "id": "L05",
+      "query": "林州重机2025年半年度业绩预告有修正吗？",
+      "reason": "半年度",
+      "expected": null,
+      "lite": null,
+      "bge": null,
+      "rule": null
+    },
+    {
+      "id": "L06",
+      "query": "林州重机2025年一季度净利润同比变动多少？",
+      "reason": "季度",
+      "expected": null,
+      "lite": null,
+      "bge": null,
+      "rule": null
+    },
+    {
+      "id": "L07",
+      "query": "林州重机2024年度业绩预告何时发布？",
+      "reason": "其他年度",
+      "expected": null,
+      "lite": null,
+      "bge": null,
+      "rule": null
+    },
+    {
+      "id": "L08",
+      "query": "林州重机2025年业绩说明会的报名时间是什么时候？",
+      "reason": "活动报名",
+      "expected": null,
+      "lite": null,
+      "bge": null,
+      "rule": null
+    },
+    {
+      "id": "G01",
+      "query": "国科微2024年2月那份股份回购方案，最低要花多少钱？",
+      "reason": "回购方案",
+      "expected": "guoke-buyback",
+      "lite": "guoke-buyback",
+      "bge": "guoke-buyback",
+      "rule": "guoke-buyback",
+      "defaultStatus": "回购已完成"
+    },
+    {
+      "id": "G02",
+      "query": "国科微在2025年2月到期的回购计划完成了吗？",
+      "reason": "回购到期",
+      "expected": "guoke-buyback",
+      "lite": "guoke-buyback",
+      "bge": "guoke-buyback",
+      "rule": "guoke-buyback",
+      "defaultStatus": "回购已完成"
+    },
+    {
+      "id": "G03",
+      "query": "国科微2024年首次回购了多少股？",
+      "reason": "首次进展",
+      "expected": "guoke-buyback",
+      "lite": "guoke-buyback",
+      "bge": "guoke-buyback",
+      "rule": "guoke-buyback",
+      "defaultStatus": "回购已完成"
+    },
+    {
+      "id": "G04",
+      "query": "国科微到2024年年底一共买回来多少自家股份？",
+      "reason": "回购进度，口语",
+      "expected": "guoke-buyback",
+      "lite": "guoke-buyback",
+      "bge": "guoke-buyback",
+      "rule": "guoke-buyback",
+      "defaultStatus": "回购已完成"
+    },
+    {
+      "id": "G05",
+      "query": "国科微回购可转换公司债的进展如何？",
+      "reason": "可转债",
+      "expected": null,
+      "lite": "guoke-buyback",
+      "bge": "guoke-buyback",
+      "rule": "guoke-buyback",
+      "defaultStatus": "回购已完成"
+    },
+    {
+      "id": "G06",
+      "query": "国科微回购子公司少数股东股权的价格是多少？",
+      "reason": "子公司股权",
+      "expected": null,
+      "lite": "guoke-buyback",
+      "bge": "guoke-buyback",
+      "rule": "guoke-buyback",
+      "defaultStatus": "回购已完成"
+    },
+    {
+      "id": "G07",
+      "query": "国科微的限制性股票回购注销何时办完？",
+      "reason": "股权激励",
+      "expected": null,
+      "lite": null,
+      "bge": null,
+      "rule": null
+    },
+    {
+      "id": "G08",
+      "query": "国科微2022年回购股份的成交均价是多少？",
+      "reason": "不同年度",
+      "expected": null,
+      "lite": null,
+      "bge": null,
+      "rule": null
+    }
+  ],
+  "timing": [
+    {
+      "id": "T01",
+      "query": "截至2025年10月15日17:30，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-15 17:30",
+      "expected": "尚未证实",
+      "story": "sanhua-order",
+      "at": "2025-10-15 17:30",
+      "note": "按问题中的截止时间",
+      "status": "尚未证实",
+      "lead": "yicai",
+      "late": [],
+      "result": "pass"
+    },
+    {
+      "id": "T02",
+      "query": "截至2025年10月15日17时30分，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-15 17:30",
+      "expected": "尚未证实",
+      "story": "sanhua-order",
+      "at": "2025-10-15 17:30",
+      "note": "按问题中的截止时间",
+      "status": "尚未证实",
+      "lead": "yicai",
+      "late": [],
+      "result": "pass"
+    },
+    {
+      "id": "T03",
+      "query": "截至2025年10月15日下午5点半，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-15 17:30",
+      "expected": "尚未证实",
+      "story": "sanhua-order",
+      "at": "2025-10-15",
+      "note": "按问题中的截止时间",
+      "status": "媒体转述否认",
+      "lead": "tp2",
+      "late": [
+        "tp2"
+      ],
+      "result": "future"
+    },
+    {
+      "id": "T04",
+      "query": "截至2025年10月15日下午五点三十分，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-15 17:30",
+      "expected": "尚未证实",
+      "story": "sanhua-order",
+      "at": "2025-10-15",
+      "note": "按问题中的截止时间",
+      "status": "媒体转述否认",
+      "lead": "tp2",
+      "late": [
+        "tp2"
+      ],
+      "result": "future"
+    },
+    {
+      "id": "T05",
+      "query": "截至2025-10-15T17:30，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-15 17:30",
+      "expected": "尚未证实",
+      "story": "sanhua-order",
+      "at": "2025-10-15",
+      "note": "按问题中的截止时间",
+      "status": "媒体转述否认",
+      "lead": "tp2",
+      "late": [
+        "tp2"
+      ],
+      "result": "future"
+    },
+    {
+      "id": "T06",
+      "query": "截至2025年10月15日晚9点，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-15 21:00",
+      "expected": "尚未证实",
+      "story": "sanhua-order",
+      "at": "2025-10-15",
+      "note": "按问题中的截止时间",
+      "status": "媒体转述否认",
+      "lead": "tp2",
+      "late": [
+        "tp2"
+      ],
+      "result": "future"
+    },
+    {
+      "id": "T07",
+      "query": "截至2025年10月15日上午10点，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-15 10:00",
+      "expected": "暂无依据",
+      "story": "sanhua-order",
+      "at": "2025-10-15",
+      "note": "按问题中的截止时间",
+      "status": "媒体转述否认",
+      "lead": "tp2",
+      "late": [
+        "cls",
+        "south",
+        "ths",
+        "daily",
+        "yicai",
+        "tp2"
+      ],
+      "result": "future"
+    },
+    {
+      "id": "T08",
+      "query": "2025年10月15日17:30之前，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-15 17:30",
+      "expected": "尚未证实",
+      "story": "sanhua-order",
+      "at": "2025-10-27 08:37",
+      "note": "按档案末条材料",
+      "status": "公司已否认",
+      "lead": "sanhua",
+      "late": [
+        "tp2",
+        "sanhua",
+        "yi2",
+        "stcn",
+        "jie"
+      ],
+      "result": "future"
+    },
+    {
+      "id": "T09",
+      "query": "截至2025年10月15日22:31，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-15 22:31",
+      "expected": "尚未证实",
+      "story": "sanhua-order",
+      "at": "2025-10-15 22:31",
+      "note": "按问题中的截止时间",
+      "status": "尚未证实",
+      "lead": "yicai",
+      "late": [],
+      "result": "pass"
+    },
+    {
+      "id": "T10",
+      "query": "截至2025年10月15日22:32，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-15 22:32",
+      "expected": "媒体转述否认",
+      "story": "sanhua-order",
+      "at": "2025-10-15 22:32",
+      "note": "按问题中的截止时间",
+      "status": "媒体转述否认",
+      "lead": "tp2",
+      "late": [],
+      "result": "pass"
+    },
+    {
+      "id": "T11",
+      "query": "截至2025年10月15日，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-15",
+      "expected": "媒体转述否认",
+      "story": "sanhua-order",
+      "at": "2025-10-15",
+      "note": "按问题中的截止时间",
+      "status": "媒体转述否认",
+      "lead": "tp2",
+      "late": [],
+      "result": "pass"
+    },
+    {
+      "id": "T12",
+      "query": "截至2025年10月16日，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-16",
+      "expected": "公司已否认",
+      "story": "sanhua-order",
+      "at": "2025-10-16",
+      "note": "按问题中的截止时间",
+      "status": "公司已否认",
+      "lead": "sanhua",
+      "late": [],
+      "result": "pass"
+    },
+    {
+      "id": "T13",
+      "query": "回到2025年10月15日15:03:50，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-15 15:03:50",
+      "expected": "暂无依据",
+      "story": "sanhua-order",
+      "at": "2025-10-15 15:03:50",
+      "note": "按问题中的截止时间",
+      "status": "暂无依据",
+      "lead": null,
+      "late": [],
+      "result": "pass"
+    },
+    {
+      "id": "T14",
+      "query": "回到2025年10月15日15:03:52，三花智控的机器人订单传闻有否认消息吗？",
+      "target": "2025-10-15 15:03:52",
+      "expected": "传闻待核",
+      "story": "sanhua-order",
+      "at": "2025-10-15 15:03:52",
+      "note": "按问题中的截止时间",
+      "status": "传闻待核",
+      "lead": "cls",
+      "late": [],
+      "result": "pass"
+    }
+  ]
+}

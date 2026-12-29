@@ -4,7 +4,7 @@
 
 [打开见微](https://chloexue00.github.io/jianwei-evidence/)　·　[106 秒产品实录](https://chloexue00.github.io/jianwei-evidence/demo.html)　·　[AI 使用与验证记录](docs/AI.md)　·　[测试说明](docs/TESTING.md)
 
-[查看 26 份材料](docs/SOURCES.md)　·　[产品选择与取舍](PRODUCT.md)　·　[设计规范](DESIGN.md)　·　[单文件离线体验](https://chloexue00.github.io/jianwei-evidence/offline.html)
+[查看 26 份材料](docs/SOURCES.md)　·　[产品选择与取舍](PRODUCT.md)　·　[模拟走查与错误复测](docs/REVIEW.md)　·　[设计规范](DESIGN.md)　·　[单文件离线体验](https://chloexue00.github.io/jianwei-evidence/offline.html)
 
 见微面向收到自选股消息、想快速回到出处的投资者。用同一件事的不同版本回答三个问题。最早能查到哪一步？当时能确认什么？后来哪份材料改变了判断？
 
@@ -28,6 +28,8 @@
 
 还有一种更适合查公告的输入。粘贴 `601127.SH 关于重大资产购买的进展公告`，三份同名公告会按披露时间列出。可用 `赛力斯 2025-023` 直接找到其中一份。编号匹配只定位文件，附加说法仍须回到原文核对。[查看实际界面](docs/lookup.png)
 
+**试一次保存后回访。** 输入“赛力斯入股引望，2025 年 4 月 1 日上午 10 点是否已经付清全部 115 亿元？”，点「保存到此事件」，刷新后从左下角「本机记录」重开。此时应回到上午 10 点，看到 4 份材料和两笔合计 80.5 亿元的付款依据。提问单独保留，不增加来源。点「回到末条」再看后来的结局。[查看这个问题的修订过程](docs/REVIEW.md)
+
 ## 再试三个容易看错的时点
 
 | 操作 | 应看到的变化 | 校验口径 |
@@ -49,7 +51,7 @@ npm ci
 npm run dev
 ```
 
-按终端列出的本地地址打开。生产构建用 `npm run build` 和 `npm run preview`。部署时把 `dist/` 整体放在 HTTPS 站点。需要 Web Crypto，直接双击 HTML 或用普通 HTTP 局域网地址会阻止完整性校验。
+按终端列出的本地地址打开。生产构建用 `npm run build` 和 `npm run preview`。部署时把 `dist/` 整体放在 HTTPS 站点。需要 Web Crypto，普通构建请从本地服务或 HTTPS 打开。可直接双击的版本是单独生成的 `dist/offline.html`。
 
 ## 哪些部分由 AI 完成
 
@@ -60,7 +62,7 @@ npm run dev
 | 判别说法 | 否定、引述、假设等明确措辞优先。其余参考预先整理的四类示例的语义近邻。原句完全相同时定位已收录出处 | 相似度只用于检索。有歧义会提示复核，用户可改类、改归属。只对首段至多 190 个子词做语义编码 |
 | 算出判断 | 公开材料事先逐条核对并标注。按节点重算可见证据，先排除隔离版本，再看证据权限、明确替代关系、矛盾和有效期。结论取核实过的对应字段 | 同级确认和否认并存且无替代关系时报告冲突。缺少依赖版本时暂停跨版本判断。数据文件校验失败时阻断整页结论 |
 
-页面侧不调用外部生成式 API。事实、观点、推测、传闻描述的是陈述性质。A 到 D、U 描述的是该材料能证明什么。公司发布业绩预告是可以核实的事实，预告本身仍是预期。等级和来源组数都不是置信概率。
+页面侧不调用外部生成式 API。明确的提问单独标记，支持回到原核对时点。事实、观点、推测、传闻描述的是陈述性质。A 到 D、U 描述的是该材料能证明什么。公司发布业绩预告是可以核实的事实，预告本身仍是预期。等级和来源组数都不是置信概率。
 
 ## 证据与时间
 
@@ -91,14 +93,18 @@ npm run index:model -- --check
 npm run evaluate
 npm run evaluate -- --challenge
 npm run evaluate -- --holdout
+npm run boundary
 node --experimental-strip-types tools/notice-coverage.mjs
 npm run build
-npx playwright install chromium
-npm run test:e2e
+npx playwright install chromium webkit
+npm run check:review
+JIANWEI_WEBKIT=1 npm run test:e2e
 ```
 
-当前版本在 170 项逻辑测试和两个浏览器引擎的 19 个流程中通过回归。首次运行的 40 条留出案例里，完整模型配合规则判对 35 条，纯规则判对 30 条。误并分别有 3 条和 2 条。两种方法的取舍及修正前后输出见 [AI 使用与验证记录](docs/AI.md)。这组样本由项目构造，不能代表真实用户准确率。
+本地生产版通过 310 项逻辑测试。提供[真实公告 PDF](docs/TESTING.md)时，36 个操作流程在 Chromium 和 WebKit 上各通过一次。另用 75 条构造输入，在浏览器核对时点、归属、引文和链接。[逐条归因与复测](docs/CASES.md)保留错例。
+
+首次运行的 40 条留出案例里，完整模型配合规则判对 35 条，纯规则判对 30 条。误并分别有 3 条和 2 条。两种方法的取舍及修正前后输出见 [AI 使用与验证记录](docs/AI.md)。这组样本由项目构造，不能代表真实用户准确率。
 
 核心逻辑集中在 [事件判断](src/core/engine.ts)、[归属与分类](src/core/analyze.ts)、[时点核对](src/core/review.ts) 和 [证据完整性](src/core/data.ts)。联网复核另需 Python 3.10+、curl 与 `tools/requirements.txt` 所列依赖。运行 `npm run check:sources` 即可。保留网页提取字段，完整原件由原发布方提供。
 
-第三方模型、字体和软件许可见 [第三方说明](THIRD_PARTY.md)。个人记录使用浏览器本地存储，清空浏览器数据会丢失。请勿录入真实账户、持仓或密钥。
+第三方模型、字体和软件许可见 [第三方说明](THIRD_PARTY.md)。个人记录使用浏览器本地存储，清空浏览器数据会丢失。在线版本借助 Web Locks 和 IndexedDB 中的版本号检测多页覆盖，离线文件或存储受限的浏览器建议单页编辑。请勿录入真实账户、持仓或密钥。

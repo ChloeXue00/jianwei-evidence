@@ -1,10 +1,15 @@
 import type { Story, Evidence, Decision } from './types.ts'
-import { rootGroups, pairsFor, sources } from './engine.ts'
+import { rootGroups, pairsFor, sources, kindLabel } from './engine.ts'
 import { wall, clockTime } from './time.ts'
-import { httpsLink } from './data.ts'
+import { citationLink, pageFor } from './data.ts'
 
 const safe = (s: string) => s.replace(/[\r\n]+/g, ' ').replace(/([\\*_[\]<>#\x60|~!])/g, '\\$1')
-export function report(story: Story, rows: Evidence[], dec: Decision, at: string) {
+export function report(story: Story, input: Evidence[], dec: Decision, at: string) {
+  const rows = input.filter((r) => r.kind !== '提问')
+  const questions = input.filter((r) => r.kind === '提问')
+  const number = (e?: Evidence) => (e ? rows.findIndex((r) => r.id === e.id) + 1 : 0)
+  const lead = number(dec.lead),
+    other = number(dec.affected)
   const data = [
     '# ' + safe(story.question),
     '',
@@ -15,7 +20,12 @@ export function report(story: Story, rows: Evidence[], dec: Decision, at: string
     safe(dec.summary),
     '',
     safe(dec.reason),
-    dec.lead ? '核心依据为第 ' + (1 + rows.indexOf(dec.lead)) + ' 条。' : '暂无可靠依据。',
+    dec.status === '证据冲突' && lead && other
+      ? '相互冲突的依据为第 ' + other + ' 条与第 ' + lead + ' 条，均需复核。'
+      : lead
+        ? '核心依据为第 ' + lead + ' 条。'
+        : '暂无可靠依据。',
+    ...(dec.expiry ? ['有效期至 ' + dec.expiry + '，到期提醒由期限推算。'] : []),
     '',
     '共 ' + rows.length + ' 份材料，按出处归为 ' + rootGroups(rows).length + ' 组。转载不另算支持。',
     '',
@@ -34,7 +44,7 @@ export function report(story: Story, rows: Evidence[], dec: Decision, at: string
       '',
       safe(e.source) +
         ' · ' +
-        e.kind +
+        kindLabel(e) +
         ' · ' +
         e.grade +
         ' ' +
@@ -44,27 +54,44 @@ export function report(story: Story, rows: Evidence[], dec: Decision, at: string
       '',
       '> ' + safe(e.quote),
       '',
-      ...(e.also || []).map((t) => '> ' + safe(t) + '\n'),
+      ...(e.also || []).map(
+        (t) =>
+          '> ' +
+          safe(t) +
+          (pageFor(e, t) !== e.page
+            ? ' [第 ' + pageFor(e, t) + ' 页](<' + citationLink(e, t).replaceAll('>', '%3E') + '>)'
+            : '') +
+          '\n',
+      ),
       safe(e.detail),
       '',
       '发生 ' +
         safe(e.occurred ?? '未核实') +
-        ' / 披露 ' +
+        (e.recordedOnly ? ' / 披露待补 / 录入 ' : ' / 披露 ') +
         e.published +
         ' / 抓取 ' +
         clockTime(e.capturedAt) +
         ' / 更新 ' +
         clockTime(e.updatedAt),
+      ...(e.validThrough ? ['有效期至 ' + e.validThrough] : []),
+      ...(e.replaces && number(rows.find((r) => r.id === e.replaces))
+        ? ['替代第 ' + number(rows.find((r) => r.id === e.replaces)) + ' 条。']
+        : []),
       safe(e.title) + ' · ' + safe(e.location),
-      httpsLink(e.url)
-        ? '[打开出处](<' +
-          httpsLink(e.url).replaceAll('>', '%3E') +
-          (e.page ? '#page=' + e.page : '') +
-          '>)'
+      citationLink(e)
+        ? '[打开出处](<' + citationLink(e).replaceAll('>', '%3E') + '>)'
         : '没有提供原文链接',
       e.timeNote || '',
       '',
     ]),
+    ...(questions.length
+      ? [
+          '## 本机提问（不计入材料与来源）',
+          '',
+          ...questions.map((q) => (q.askedAt ? '核对至 ' + q.askedAt + ' · ' : '') + safe(q.quote)),
+          '',
+        ]
+      : []),
     '只收录给定时点可用的材料，按披露日期重建。发生时间不等于披露时间。无可核对修订时间的可疑报道不纳入。个人记录不属于公开核验集。本报告不构成投资建议。',
   ]
   return data.join('\n')

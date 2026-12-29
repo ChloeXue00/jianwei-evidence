@@ -1,3 +1,4 @@
+import { parseCutoff } from './cutoff.ts'
 import type { Evidence, Kind, Story, Role } from './types.ts'
 import { kinds } from './types.ts'
 import { sources, rank } from './engine.ts'
@@ -5,7 +6,17 @@ import { examples } from '../data/exemplars.ts'
 import vectors from '../data/vectors.json' with { type: 'json' }
 const corpus: Record<string, number[]> = vectors.index
 import { topics } from '../data/topics.ts'
-import { normalize, overlap, quoteKey, tickers, owns, compatible } from './routing.ts'
+import {
+  normalize,
+  overlap,
+  quoteKey,
+  tickers,
+  owns,
+  compatible,
+  scopeIssue,
+  transactionIssue,
+  isHeadline,
+} from './routing.ts'
 export { normalize, overlap, quoteKey } from './routing.ts'
 export function restricted(s: string) {
   const clean = normalize(s)
@@ -37,9 +48,11 @@ function cosine(vec: number[] | undefined, id: string) {
 const bestTopic = (vec: number[] | undefined, id: string, tag: 'inScope' | 'adjacent') =>
   Math.max(0, ...(topics[id]?.[tag].map((_, i) => cosine(vec, id + tag + i)) ?? []))
 export type Analysis = {
-  kind: Kind
+  kind: Evidence['kind']
   role: Role
   match?: Story
+  nearby?: Story
+  headlineOnly?: boolean
   reason: string
   method: 'BGE' | '轻量模型' | '关键词'
   hits: string[]
@@ -61,8 +74,10 @@ export function classify(text: string, v?: number[]): { kind: Kind; role: Role; 
     )
   )
     return say('传闻', 'pending', true)
+  if (/[?？]\s*$/.test(text) && /否认|不属实|未收到|未签|不实/.test(t))
+    return say('传闻', 'pending', true)
   const rumor =
-    /网传|传言|传闻|听说|据传|小作文|据说|群里|朋友圈|爆料|坊间|有人说|传出消息|被曝|据称|坊传|网帖|据闻|风传|未经证实|下单了[吗么]|群聊|截图显示|消息称/.test(
+    /有消息说|消息人士称|网传|传言|传闻|听说|据传|小作文|据说|群里|朋友圈|爆料|坊间|有人说|传出消息|被曝|据称|坊传|网帖|据闻|风传|未经证实|下单了[吗么]|群聊|截图显示|消息称/.test(
       t,
     )
   if (/(?:如果|倘若|假如|假设|倘使|即使|若是|要是).*(?:否认|没有签|未签|不属实)/.test(t))
@@ -76,6 +91,14 @@ export function classify(text: string, v?: number[]): { kind: Kind; role: Role; 
   )
     return say('事实', 'deny')
   if (rumor || /[?？]\s*$/.test(text)) return say('传闻', 'rumor')
+  if (/预计|有望|可能|倘若|假如/.test(t) && /支付|付清|结清/.test(t)) return say('推测', 'context', true)
+  if (
+    /(?:是否|有没有|是不是|能否|求证|请问|想核实|想知道|想查|可否|到底|有无|何时|怎样|多少|多少钱|了没|了吗)/.test(
+      t,
+    ) &&
+    /付款|支付|付清|结清|否认|确认|完成|属实/.test(t)
+  )
+    return say('传闻', 'pending', true)
   if (
     /修正公告|上调为|下调为|修订为|修正为|更正为|更正公告|调整为|由盈转亏|予以更正|预告修正|修正了|改为预亏/.test(
       t,
@@ -104,11 +127,32 @@ export function classify(text: string, v?: number[]): { kind: Kind; role: Role; 
     )
   )
     return say('事实', 'pending', true)
+  if (/支付|付清|结清|付款|缴纳|转让款|尾款/.test(t)) {
+    if (
+      /(?:未|没有|不曾|尚需|仍需|还需|待).{0,12}(?:支付|付清|结清|付款)|(?:尾款|对价).{0,4}(?:待付|未付)/.test(
+        t,
+      )
+    )
+      return say('事实', 'pending', true)
+    if (/(?:拟|计划|预计|将于|准备|打算|有意|将向|将支付)/.test(t)) return say('事实', 'plan')
+    if (
+      /(?:若|一旦|待|假如|条件是).*(?:支付|付清)|(?:支付|付清|结清).{0,22}(?:之后|以后|后才|后将|后方可|后生效|后$)/.test(
+        t,
+      )
+    )
+      return say('推测', 'context', true)
+    const partial =
+      /(?:第[一二12][笔期次]|首[笔期付款]|部分(?:款项|价款|对价)|预付款|定金|分期付款)/.test(t)
+    const finalScope = /(?:全部|所有|剩余|最后一笔|最后一期|尾款|全款|全额)/.test(t)
+    const explicit =
+      /(?:已|完成|履行完毕).{0,30}(?:支付|付清|结清|付款)|支付完毕|支付了全部|款项付讫/.test(t)
+    if (partial && !finalScope) return say('事实', 'update')
+    if (explicit && (finalScope || /已付清|已结清|已支付完毕|已全部支付/.test(t)))
+      return say('事实', 'complete')
+  }
   if (/完成过户|过户完毕|已登记|已过户|登记手续已办理/.test(t)) return say('事实', 'transfer')
   if (
-    /已付清|已支付完毕|支付了全部|已结清|实施完毕|全部完成|回购完毕|已完成|全部对价|已全部支付|履行完毕/.test(
-      t,
-    )
+    /已付清|已支付完毕|支付了全部|已结清|实施完毕|全部完成|回购完毕|已完成|已全部支付|履行完毕/.test(t)
   )
     return say('事实', 'complete')
   if (/年度报告|年报披露|审计结果|经审计/.test(t)) return say('事实', 'final')
@@ -137,8 +181,10 @@ export function analyze(
   vector?: number[],
   mode: 'BGE' | '轻量模型' = 'BGE',
 ): Analysis {
-  const t = normalize(text)
-  const codes = tickers(text)
+  const boundary = parseCutoff(text)
+  const subject = boundary?.subject ?? text
+  const t = normalize(subject)
+  const codes = tickers(subject)
   const owners = stories.filter((s) => owns(s, t, codes))
   const ownerNames = new Set(owners.map((s) => s.name))
   const hitsExact = records.filter((e) => !e.quarantined && quoteKey(e.quote) === quoteKey(text))
@@ -159,11 +205,13 @@ export function analyze(
         bestTopic(vector, s.id, 'inScope'),
       )
       const adjacent = bestTopic(vector, s.id, 'adjacent')
+      const issue = transactionIssue(s.id, subject, text, records, boundary?.at)
       const allow =
+        !issue &&
         ownerNames.size === 1 &&
         owners.includes(s) &&
         compatible(s, t, codes, best?.l ?? 0, semantic, adjacent)
-      return { s, hits, semantic, best, allow, score: 0.55 * semantic + 0.45 * (best?.l ?? 0) }
+      return { s, hits, semantic, best, allow, issue, score: 0.55 * semantic + 0.45 * (best?.l ?? 0) }
     })
     .sort((a, b) => b.score - a.score)
   const candidates = ratings.filter((x) => x.allow)
@@ -180,6 +228,7 @@ export function analyze(
     ? { kind: duplicate.kind, role: duplicate.role, uncertain: false }
     : classify(text, vector)
   const fallback = ownerNames.size === 1 ? owners[0] : undefined
+  const issue = fallback && ratings.find((r) => r.s.id === fallback.id)?.issue
   const newVersion = options
     .filter((e) => !!e.local && e.checked && e.kind === '事实')
     .sort((a, b) => b.published.localeCompare(a.published))[0]
@@ -188,6 +237,11 @@ export function analyze(
     role,
     uncertain,
     match,
+    nearby:
+      !match && !fallback?.own && (issue || (fallback && scopeIssue(fallback.id, t)))
+        ? fallback
+        : undefined,
+    headlineOnly: match?.id === 'sanhua-order' && isHeadline(subject),
     method: vector ? mode : '关键词',
     semantic: vector && winner?.semantic,
     hits: winner?.hits.slice(0, 5) ?? [],
@@ -205,7 +259,9 @@ export function analyze(
           : match
             ? '主体和事项接近，请核实是否为同一笔。归档不代表内容已被证实。'
             : fallback
-              ? '识别到公司，但事项或报告期不同，建议另建事件。'
+              ? issue ||
+                scopeIssue(fallback.id, t) ||
+                '识别到公司，但事项、交易对象或报告期不同，建议另建事件。'
               : '缺少可区分的主体或事项，暂不并入已有事件。',
     newVersion,
   }

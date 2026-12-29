@@ -54,6 +54,7 @@ def verify(row, cache):
                 needed = {62, 63}
             if row['id'] == 'lin2':
                 needed.add(2)
+            needed.update(row.get('alsoPages',[]))
             pages = {n: compact(pdf.pages[n-1].extract_text()) for n in sorted(needed)}
             title_page = pages[62] if row['id']=='finaldoc' else pages[1]
             checks['filingNumber'] = compact(row['number']) in title_page
@@ -69,7 +70,8 @@ def verify(row, cache):
             pages = {0: body}
         checks['quotedPage'] = compact(row['quote']) in pages[row.get('page',0)]
         for num, quote in enumerate(row.get('also', []), start=1):
-            checks['additional'+str(num)] = any(compact(quote) in p for p in pages.values())
+            page = row['alsoPages'][num-1] if 'alsoPages' in row else row.get('page',0)
+            checks['additional'+str(num)] = compact(quote) in pages[page]
         result['checks'] = checks
         result['ok'] = all(checks.values())
     except Exception as error:
@@ -102,14 +104,17 @@ def main():
         labels={'sanhua-order':'三花智控 · 订单传言','seres-yinwang':'赛力斯 · 引望股权','lin-earnings':'林州重机 · 业绩修正','guoke-buyback':'国科微 · 回购期限'}
         lines=['# 公开证据索引','',
             '时间按北京时间列示。页面或文件仅有日期时在当日结束时纳入。公告落款、交易发生与对外可见时间分别记录。详情见 [结构化档案](../public/evidence.json) 和 [联网校验记录](source-check.json)。','',
-            '原件由发布方托管。自动核对只去除排版空白并做 Unicode NFKC 归一化，保留数字、标点、负号和单位。PDF 在指定页核对主引文，另核对公告编号和补充字段。网页按可读正文核对。网站内容或附加脚本更新可能改变文件指纹。找到摘录不等于已经核实报道中的说法，也无法证明页面最初没有修改过。','']
+            '原件由发布方托管。自动核对只去除排版空白并做 Unicode NFKC 归一化，保留数字、标点、负号和单位。PDF 在指定页核对主引文，另核对公告编号及每个补充字段所在的具体页。网页按可读正文核对。网站内容或附加脚本更新可能改变文件指纹。找到摘录不等于已经核实报道中的说法，也无法证明页面最初没有修改过。','']
         for key,label in labels.items():
             lines += ['## '+label,'','| 披露或页面标时 | 编号与来源 | 定位 | 性质与权重 |','|---|---|---|---|']
             for r in rows:
                 if r['story']!=key: continue
                 url=r['url'].split('#')[0]+('#page='+str(r['page']) if r.get('page') else '')
                 tag='仅供审查 · 已隔离' if r.get('quarantined') else r['kind']+' · '+r['grade']
-                lines += [f"| {r['published']} | [{r['source']} {r.get('number','')}]({url}) | {r['location']} | {tag} |"]
+                where=r['location']
+                for page in sorted(set(r.get('alsoPages',[]))):
+                    where += ' · [补充原文第 '+str(page)+' 页]('+r['url'].split('#')[0]+'#page='+str(page)+')'
+                lines += [f"| {r['published']} | [{r['source']} {r.get('number','')}]({url}) | {where} | {tag} |"]
             lines+=['']
         (DOCS/'SOURCES.md').write_text('\n'.join(lines),encoding='utf-8')
 

@@ -7,7 +7,7 @@ colors:
   decision: "#1045e7"
   focus: "#245bff"
   event: "#e0ebff"
-  evidence: "#e9f0ff"
+  evidence: "#e6efff"
   button-hover: "#073bd5"
   button-pressed: "#082fb5"
   mark: "#ffe895"
@@ -17,12 +17,16 @@ colors:
   opinion: "#645392"
   ink: "#0c172e"
   text: "#111c32"
-  sub: "#526077"
+  sub: "#51617b"
   paper: "#ffffff"
-  library: "#f3f6fb"
-  soft: "#f4f7fb"
-  line: "#dce2ec"
-  rule: "#e5e9f0"
+  library: "#f4f7fc"
+  soft: "#f3f6fb"
+  line: "#d8e1ef"
+  rule: "#e5ebf4"
+  context: "#edf4ff"
+  caution: "#fff1db"
+  caution-text: "#7a3d05"
+  quoted: "#f5f8fd"
   excerpt: "#0a1326"
   marked-text: "#131b2b"
   grade: "#edf3ff"
@@ -33,7 +37,7 @@ typography:
     fontSize: "32px"
     fontWeight: 800
     lineHeight: 1.36
-    letterSpacing: "-0.005em"
+    letterSpacing: "-0.015em"
   headline:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
     fontSize: "26px"
@@ -44,11 +48,16 @@ typography:
     fontSize: "21px"
     fontWeight: 650
     lineHeight: 1.4
+  quotation-mark:
+    fontFamily: "Georgia, serif"
+    fontSize: "24px"
+    fontWeight: 700
+    lineHeight: 1
   quote:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
     fontSize: "19px"
     fontWeight: 500
-    lineHeight: 1.9
+    lineHeight: 1.74
     letterSpacing: "0.01em"
   body:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
@@ -65,7 +74,7 @@ typography:
     fontSize: "16px"
     fontWeight: 610
     lineHeight: 1.5
-    letterSpacing: "0.005em"
+    letterSpacing: "normal"
   label:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
     fontSize: "13px"
@@ -83,7 +92,7 @@ typography:
     lineHeight: 1.6
   tab:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
-    fontSize: "18px"
+    fontSize: "16px"
     fontWeight: 650
     lineHeight: 2.15
 rounded:
@@ -128,7 +137,7 @@ components:
     textColor: "{colors.sub}"
     rounded: "{rounded.icon}"
   button-play:
-    size: "38px"
+    size: "36px"
     textColor: "{colors.blue}"
     rounded: "{rounded.circle}"
   input-search:
@@ -138,7 +147,7 @@ components:
     rounded: "{rounded.control}"
     padding: "0 12px"
   view-current:
-    textColor: "{colors.ink}"
+    textColor: "{colors.link}"
     typography: "{typography.tab}"
   source-grade:
     textColor: "{colors.link}"
@@ -152,6 +161,7 @@ components:
     rounded: "{rounded.row}"
     padding: "12px 30px 12px 15px"
   excerpt:
+    backgroundColor: "{colors.quoted}"
     textColor: "{colors.excerpt}"
     typography: "{typography.quote}"
   quote-mark:
@@ -193,11 +203,11 @@ components:
 ### Primary
 
 - **追踪蓝**用于主按钮、选中的导航、进度线和时间节点。悬停、按下时逐级加深。链接蓝用于小字操作，焦点蓝用于输入框边线。
-- **结论蓝**可配合“公司已否认”等明确状态。事件库选中底色比材料行略深，前者还带一条蓝色竖线。
+- **结论蓝**可配合“公司已否认”等明确状态。事件库选中底色比材料行略深，两者都配深蓝标题。选中的材料在时标线上另有实心节点。
 
 ### Secondary
 
-- **原句黄**配深色摘录文字。**提示棕**用于传闻、旧版和待核提示，保留完整状态词。
+- **原句黄**配深色摘录文字。**提示棕**用于传闻、旧版和待核提示，保留完整状态词。原文上方的浅蓝区列出回放日期和材料作用。旧版及冲突改用浅琥珀底，修正日和后续原件入口紧随状态。
 
 ### Tertiary
 
@@ -219,12 +229,12 @@ components:
 | 事件问题 | 32px，800 | 字距略收，长题自然换行 |
 | 当前判断 | 26px，650 | 图标与状态词在同一行 |
 | 事件库标题 | 21px，650 | 数量在右侧弱化 |
-| 原文摘录 | 19px，500 | 行高 1.9，左侧留出引号位置 |
+| 原文摘录 | 19px，500 | 行高 1.74，左侧留出引号位置，短引文均衡换行 |
 | 判断摘要 | 16px，400 | 行高 1.75，说明结论覆盖的范围 |
 | 材料标题 | 16px，610 | 下接一行可换行的出处信息 |
 | 来源信息 | 13px，400 | 细竖线分隔字段 |
 
-表中是基础样式。以宽 1440px、高 960px 的视口为例，问题约 39px，判断 30px，引文 21px。宽 390px 时分别为 25px、22px 和 19px，原文在弹窗里仍有足够的行距。
+表中是基础样式。以宽 1440px、高 960px 的视口为例，问题约 39px，判断 30px，引文 21px。宽 390px 时分别为 25px、22px 和 18px，原文在弹窗里仍有足够的行距。
 
 **The 时间精度 Rule.** 日期和时分分行排。只知道日期的记录保留年份，不补零点。
 
@@ -257,29 +267,29 @@ components:
 
 ### 导航与事件库
 
-主导航用蓝字和底线标出当前栏目。材料视图在桌面用蓝色短竖线和粗体标出选中项，宽度不超过 590px 时改为加粗蓝字。事件库每行显示公司与事件、代码与日期、圆点与状态词。星标独立操作，已关注时填充蓝色。
+主导航和材料视图统一用蓝字与底线标出当前栏目。桌面上主导航与中栏正文左侧对齐，切换选项时保持同一字号。事件库每行显示公司与事件、代码与日期、圆点与状态词。星标独立操作，已关注时填充蓝色。
 
 ### 按钮与键盘焦点
 
-主按钮蓝底白字，次按钮白底描边，两者基础内边距为上下 8px、左右 17px，最小高度 42px。文字操作悬停时加下划线。图标按钮保留可读名称，播放键悬停时反转前景与背景。常规键盘焦点显示 3px 外框并向外偏移 3px。不可用操作减淡并禁用。
+主按钮蓝底白字，次按钮白底描边，两者基础内边距为上下 8px、左右 17px，最小高度 42px。文字操作悬停时加下划线。图标按钮保留可读名称，播放键悬停时反转前景与背景。常规键盘焦点显示 2px 蓝色外框并向外偏移 3px。主导航和材料视图采用内框。不可用操作减淡并禁用。
 
 ### 搜索与线索核对
 
-搜索框由放大镜、输入区和按需出现的清空键组成，聚焦时整框显示蓝色描边。线索输入区下方排示例和文件操作。核对结果把建议归属、引用材料和保存动作分开，确认前仍可调整归属。窄屏表单改为单列，主要输入字段放大到 16px。
+搜索框由放大镜、输入区和按需出现的清空键组成，聚焦时整框显示蓝色描边。线索输入区下方排示例和文件操作。核对结果把建议归属、引用材料和保存动作分开，确认前仍可调整归属。输入性质随原话列出，核对时点放在事件判断上方。相近历史事件默认折叠。结果区独立滚动，底部先说明仅存本机和归档去向，再放重试与保存。窄屏表单改为单列，主要输入字段放大到 16px。
 
 ### 回放与时间线
 
-回放轴用实心点表示已经过的节点，空心蓝圈标出当前时点。最多 15 个节点时可用左右方向键逐点移动，Home 和 End 跳至两端。更多节点改用滑杆。时间线选中行配浅蓝底、蓝色日期和带白边的实心节点。展开同源材料时保留来源标识。
+回放轴用实心点表示已经过的节点，空心蓝圈标出当前时点。最多 15 个节点时可用左右方向键逐点移动，Home 和 End 跳至两端。更多节点改用滑杆。桌面给“回到末条”和时间各留一行。中栏变窄时把时间提到整条回放轴上方。590px 及以下用下拉框显示当前序号与总条数，可按披露时间选择，前后按钮和播放键各为 38px。时间线选中行配浅蓝底、蓝色日期和带白边的实心节点。展开同源材料时保留来源标识。
 
 ### 原文核对
 
-先列发布方、材料性质和可用的公告编号，再列原句与定位。短标记少于 7 个字符时整段保留，较长标记换行时每行延续黄底。下方用两列区分事件或落款、披露、抓取和更新。解读单独成段，便于读者回查原话。
+手机详情、旧版和非当前依据先列回放日期、版本作用及适用判断。发布方、材料性质和可用的公告编号排在原句前。引文、页码与单位共用浅底，解读紧接引文。短标记少于 7 个字符时整段保留，较长标记换行时每行延续黄底。解读和同源材料下方用两列区分事件或落款、披露、抓取和更新。
 
 按钮变色约 160ms，回放进度过渡 180ms，原句定位在 550ms 内由深黄过渡到浅黄。系统要求减少动态效果时关闭动画和过渡，仍保留最终选中样式。
 
 ### 弹窗与说法对照
 
-桌面弹窗上限为 620px，核对线索为 690px，说法对照为 825px。标题和关闭键固定在内容上方，正文独立滚动。每组对照先给出问题，两段材料分别列来源、引文与时间，解释放在下方。手机底部弹窗最高占 92dvh，操作区留出安全边距。
+桌面弹窗上限为 620px，核对线索为 690px，说法对照为 825px。标题和关闭键固定在内容上方，正文独立滚动。每组对照先给出问题，两段材料用相同底色，分别列来源、引文与时间。解释放在下方。手机分享面板保留完整的复制链接与导出核对报告两个按钮。手机底部弹窗最高占 92dvh，操作区留出安全边距。
 
 ## Do's and Don'ts
 

@@ -17,7 +17,7 @@ import {
 } from 'lucide-react'
 import type { Evidence, Step, Story, Decision } from '../core/types'
 import { kinds } from '../core/types'
-import { sources, pairsFor, rootGroups, trackChanges } from '../core/engine'
+import { sources, pairsFor, rootGroups, trackChanges, kindLabel } from '../core/engine'
 import { shortDate, shortAt } from '../core/time'
 import { OutLink } from './Shared'
 
@@ -107,8 +107,22 @@ export function Player({
         </div>
       </div>
       <div className="asof">
-        <span>{current.type === 'expiry' ? '期限过后' : '截至'}</span> <time>{shortAt(current.at)}</time>
+        <span>{current.type === 'expiry' ? '期限过后' : '回放至'}</span> <time>{current.at}</time>
       </div>
+      <label className="point-picker">
+        <span>
+          第 {index + 1} / {points.length} 条
+        </span>
+        <ChevronDown />
+        <select aria-label="选择回放时点" value={index} onChange={(e) => go(Number(e.target.value))}>
+          {points.map((p, i) => (
+            <option key={p.at} value={i}>
+              {i + 1} · {p.at}
+              {p.type === 'expiry' ? ' · 到期' : ''}
+            </option>
+          ))}
+        </select>
+      </label>
       <div className="steps">
         <button
           className="icon outline"
@@ -138,6 +152,7 @@ export function Player({
   )
 }
 export function Timeline({
+  startOrigins,
   rows,
   selected,
   select,
@@ -147,6 +162,7 @@ export function Timeline({
   story,
   openAudit,
 }: {
+  startOrigins: boolean
   rows: Evidence[]
   selected?: Evidence
   select: (r: Evidence) => void
@@ -156,7 +172,7 @@ export function Timeline({
   story: Story
   openAudit?: () => void
 }) {
-  const [tab, setTab] = useState('证据时间线')
+  const [tab, setTab] = useState(startOrigins ? '来源追溯' : '证据时间线')
   const [filter, setFilter] = useState('全部来源')
   const [asc, setAsc] = useState(false)
   const [expanded, setExpanded] = useState<string[]>([])
@@ -164,7 +180,7 @@ export function Timeline({
   const visible = sorted.filter(
     (r) =>
       filter === '全部来源' ||
-      r.kind === filter ||
+      kindLabel(r) === filter ||
       (filter === '仅看原件' && r.grade === 'A') ||
       (filter === '本机线索' && r.local),
   )
@@ -207,7 +223,7 @@ export function Timeline({
             </button>
           ))}
         </div>
-        {isFeed && (
+        {isFeed && rows.length > 0 && (
           <div className="filters">
             <button
               className="icon"
@@ -233,10 +249,22 @@ export function Timeline({
           {!merged.length && (
             <div className="empty">
               <SearchX />
-              <p>这个时点没有符合筛选条件的材料</p>
-              <button className="mini" onClick={() => setFilter('全部来源')}>
-                查看全部来源
-              </button>
+              {rows.length === 0 ? (
+                <p>
+                  {story.own
+                    ? '还没有能核对的材料。可从「AI 核对线索」补充原文。'
+                    : '截至所问时点，档案内还没有可用的披露。'}
+                </p>
+              ) : (
+                <>
+                  <p>这个时点没有符合筛选条件的材料</p>
+                  {filter !== '全部来源' && (
+                    <button className="mini" onClick={() => setFilter('全部来源')}>
+                      查看全部来源
+                    </button>
+                  )}
+                </>
+              )}
             </div>
           )}
           {merged.map((o) => {
@@ -286,13 +314,15 @@ export function Timeline({
                   <span className="dispatch-info">
                     <strong>{r.label}</strong>
                     <span className="byline">
-                      <span className={'type-' + r.kind}>{r.kind}</span>
+                      <span className={'type-' + kindLabel(r)}>{kindLabel(r)}</span>
                       <span>{r.source}</span>
                       <span title={sources[r.grade].explain}>
                         {r.local
                           ? r.checked
                             ? '个人核对'
-                            : '待核'
+                            : r.recordedOnly
+                              ? '录入时间 · 披露待补'
+                              : '待核'
                           : r.grade + ' · ' + sources[r.grade].label}
                       </span>
                       {later && <span className="replaced">旧版</span>}
@@ -326,6 +356,7 @@ export function Timeline({
           )}
           <p className="wire-foot">
             按披露时间排列 · 北京时间 · {rows.length} 份材料，{groups.length} 组来源
+            {rows.some((e) => e.recordedOnly) && '。披露待补的线索按本机录入时间排列。'}
           </p>
         </div>
       ) : tab === '来源追溯' ? (
@@ -449,7 +480,7 @@ export function Comparisons({
                   <span>
                     {e.kind} · {e.source}
                   </span>
-                  <OutLink caption="原文" item={e} />
+                  <OutLink caption="原文" item={e} quote={i === 0 ? p.left : p.right} />
                 </div>
                 <button className="pair-quote" onClick={() => choose(e)}>
                   “{(i === 0 ? p.left : p.right) || e.quote}”<ChevronRight />

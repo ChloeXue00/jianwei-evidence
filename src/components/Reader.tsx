@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import {
   FileText,
   ChevronRight,
@@ -11,12 +11,16 @@ import {
   Undo2,
 } from 'lucide-react'
 import type { Evidence, Story } from '../core/types'
-import { sources } from '../core/engine'
+import { sources, kindLabel } from '../core/engine'
+import { pageFor } from '../core/data'
 import { clockTime } from '../core/time'
 import { OutLink, Grade, Marked } from './Shared'
 
 export interface ReaderProps {
   item: Evidence
+  at: string
+  status: string
+  conflict?: Evidence
   story: Story
   visible: Evidence[]
   lead?: Evidence
@@ -24,11 +28,15 @@ export interface ReaderProps {
   jump: (id: string) => void
   onDelete: (e: Evidence) => void
   onRelink: (e: Evidence) => void
+  onAmend: (e: Evidence) => void
   onCompare?: () => void
   modal?: boolean
 }
 export function Reader({
   item: e,
+  at,
+  status,
+  conflict,
   story,
   visible,
   lead,
@@ -36,15 +44,56 @@ export function Reader({
   jump,
   onDelete,
   onRelink,
+  onAmend,
   onCompare,
   modal,
 }: ReaderProps) {
+  const page = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (modal) page.current?.closest('.dialog-body')?.scrollTo({ top: 0 })
+  }, [modal, e.id])
   const [check, setCheck] = useState(false)
   const related = story.links.filter((l) => visible.some((x) => x.id === l.basis))
   const same = visible.filter((x) => x.id !== e.id && e.family === x.family)
   const prior = visible.find((x) => x.id === e.replaces)
   const later = visible.find((x) => x.replaces === e.id)
-  const basis = lead?.id === e.id
+  const basis = lead?.id === e.id || conflict?.id === e.id
+  const old = e.role === 'forecast' ? '旧版预告' : '旧版材料'
+  const newerName = later?.role === 'final' ? '正式年报' : later?.local ? '更正记录' : '修正公告'
+  const version =
+    e.kind === '提问'
+      ? '我的提问'
+      : later
+        ? old
+        : e.quarantined
+          ? '时间存疑'
+          : e.local && !e.checked
+            ? '待核线索'
+            : basis
+              ? conflict
+                ? '冲突依据'
+                : '当时依据'
+              : '相关材料'
+  // Both fields are from the same original document. Reading a payment
+  // question should show the unpaid amount without opening a second panel.
+  const priority =
+    e.id === 'se4'
+      ? e.also?.find((q) => q.includes('第二笔转让价款'))
+      : e.id === 'se5'
+        ? e.also?.find((q) => q.includes('尚需'))
+        : e.role === 'update' && status.startsWith('已到期')
+          ? e.also?.find((q) => q.includes('实施期限'))
+          : undefined
+  const cited = priority
+    ? {
+        ...e,
+        quote: priority,
+        mark: e.id === 'se4' ? '57.5亿元' : e.id === 'se5' ? '34.50亿元' : '12个月内',
+      }
+    : e
+  const otherQuotes = priority
+    ? [...(e.id === 'se4' ? [] : [e.quote]), ...(e.also ?? []).filter((q) => q !== priority)]
+    : e.also
   const reason =
     !basis && lead && e.grade !== 'A' && !e.local && !e.quarantined ? '不替代当前依据。' : ''
   const context = (
@@ -67,12 +116,6 @@ export function Reader({
             查看上一版
           </button>
         )}
-        {later && (
-          <button className="mini" onClick={() => select(later)}>
-            <ArrowLeftRight />
-            已被后续版本替代
-          </button>
-        )}
         {onCompare && (
           <button className="mini" onClick={onCompare}>
             <ArrowLeftRight />
@@ -81,6 +124,12 @@ export function Reader({
         )}
         {e.local && (
           <div className="note-actions">
+            {!e.checked && (
+              <button onClick={() => onAmend(e)}>
+                <FileText />
+                补充来源
+              </button>
+            )}
             <button onClick={() => onRelink(e)}>
               <Link2 />
               调整归属
@@ -119,64 +168,121 @@ export function Reader({
     </>
   )
   return (
-    <div className="reader-content" data-testid="reader">
+    <div ref={page} className="reader-content" data-testid="reader">
       <div className="reader-heading">
         <h2>
           <FileText />
-          {modal ? '证据详情' : '原文核对'}
+          {e.kind === '提问' ? '本机提问' : modal ? '证据详情' : '原文核对'}
         </h2>
-        <OutLink item={e} />
+        <OutLink item={e} quote={cited.quote} />
       </div>
-      <dl className="metadata">
-        <div>
-          <dt>{e.grade === 'A' ? '发布主体' : '材料来源'}</dt>
-          <dd>
-            {e.source}
-            {e.channel && <span className="channel"> · {e.channel}</span>}
-          </dd>
-        </div>
-        <div>
-          <dt>材料性质</dt>
-          <dd>
-            {e.kind}
-            <Grade item={e} />
-          </dd>
-        </div>
-        {e.number && (
+      {(modal || later || !basis || e.role === 'forecast' || e.local || conflict) && (
+        <div className={'read-context' + (later || conflict ? ' read-caution' : '')}>
           <div>
-            <dt>公告编号</dt>
-            <dd>{e.number}</dd>
+            {e.askedAt ? '提问时点' : '截至'} {at} <strong>{version}</strong>
           </div>
-        )}
-        <div>
-          <dt>{e.number ? '公告名称' : '原文标题'}</dt>
-          <dd>{e.title}</dd>
+          {later ? (
+            <div>
+              <span>
+                {later.published.slice(0, 10)} 已
+                {later.role === 'final' ? '披露年报' : later.local ? '更正' : '修正'}
+              </span>
+              <button className="mini" onClick={() => select(later)}>
+                查看{newerName}
+                <ChevronRight />
+              </button>
+            </div>
+          ) : (
+            <div>
+              <span>
+                {status}
+                {e.role === 'forecast' ? ' · 未经审计' : ''}
+              </span>
+              {lead && !basis && (
+                <button className="mini" onClick={() => select(lead)}>
+                  {e.kind === '提问' ? '查看当时依据' : '查看结论依据'}
+                  <ChevronRight />
+                </button>
+              )}
+              {conflict && lead && basis && (
+                <button className="mini" onClick={() => select(e.id === lead.id ? conflict : lead)}>
+                  查看另一份依据
+                  <ChevronRight />
+                </button>
+              )}
+            </div>
+          )}
         </div>
-      </dl>
+      )}
+      {e.kind !== '提问' && (
+        <dl className="metadata">
+          <div>
+            <dt>{e.grade === 'A' ? '发布主体' : '材料来源'}</dt>
+            <dd>
+              {e.source}
+              {e.channel && <span className="channel"> · {e.channel}</span>}
+            </dd>
+          </div>
+          <div>
+            <dt>材料性质</dt>
+            <dd>
+              {kindLabel(e)}
+              <Grade item={e} />
+            </dd>
+          </div>
+          {e.number && (
+            <div>
+              <dt>公告编号</dt>
+              <dd>{e.number}</dd>
+            </div>
+          )}
+          <div>
+            <dt>{e.number ? '公告名称' : '原文标题'}</dt>
+            <dd>{e.title}</dd>
+          </div>
+        </dl>
+      )}
       <div className="quote" key={e.id}>
         <blockquote>
           <span aria-hidden>“</span>
-          <Marked item={e} />
+          {e.kind === '提问' ? e.quote : <Marked item={cited} />}
           <span aria-hidden>”</span>
         </blockquote>
+        {e.id === 'se4' && priority && <p className="same-filing">{e.quote}</p>}
         <div className="quote-controls">
-          <div className="quote-location">{e.location}</div>
-          {e.also && (
+          <div className="quote-location">
+            {e.kind === '提问' ? '个人提问 · 不计入材料和来源' : e.location}
+          </div>
+          {otherQuotes && (
             <details className="more">
               <summary>
                 <ChevronRight />
                 同一来源的其他原句或字段
               </summary>
-              {e.also.map((s) => (
-                <p key={s}>{s}</p>
+              {otherQuotes.map((s) => (
+                <p key={s}>
+                  {s}
+                  {pageFor(e, s) !== e.page && (
+                    <>
+                      {' '}
+                      <OutLink item={e} quote={s} caption={'第 ' + pageFor(e, s) + ' 页'} />
+                    </>
+                  )}
+                </p>
               ))}
             </details>
           )}
         </div>
       </div>
-      {e.local && context}
+      {context}
       <div className="clocks">
         <dl>
+          {e.validThrough && (
+            <div>
+              <dt>有效至</dt>
+              <dd>{e.validThrough}</dd>
+            </div>
+          )}
           <div>
             <dt>
               {e.role === 'deny' && !e.local
@@ -189,10 +295,10 @@ export function Reader({
           </div>
           <div>
             <dt>{e.quarantined ? '页面标时' : '对外披露'}</dt>
-            <dd>{e.published}</dd>
+            <dd>{e.recordedOnly ? '待补' : e.published}</dd>
           </div>
           <div>
-            <dt>数据抓取</dt>
+            <dt>{e.local ? '本机录入' : '数据抓取'}</dt>
             <dd>{clockTime(e.capturedAt)}</dd>
           </div>
           <div>
@@ -235,7 +341,6 @@ export function Reader({
           </p>
         )}
       </section>
-      {!e.local && context}
       <details className="footnote">
         <summary>
           证据等级与文件记录 <ChevronDown />
@@ -257,7 +362,7 @@ export function Reader({
       {!e.quarantined && (
         <button className="mini time-jump" onClick={() => jump(e.id)}>
           <Clock3 />
-          回到这条材料披露时
+          {e.recordedOnly ? '回到这条线索录入时' : '回到这条材料披露时'}
         </button>
       )}
     </div>

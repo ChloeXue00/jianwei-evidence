@@ -12,7 +12,7 @@ import {
 import type { Evidence } from '../core/types'
 import { sources } from '../core/engine'
 import { portable, webHome } from '../core/edition'
-import { httpsLink } from '../core/data'
+import { citationLink } from '../core/data'
 
 export function Dialog({
   children,
@@ -69,12 +69,17 @@ export function Dialog({
     </dialog>
   )
 }
-export const originLink = (r: Evidence) => {
-  const link = httpsLink(r.url)
-  return link && r.page ? link.split('#')[0] + '#page=' + r.page : link
-}
-export function OutLink({ item, caption = '查看原文' }: { item: Evidence; caption?: string }) {
-  const url = originLink(item)
+export const originLink = citationLink
+export function OutLink({
+  item,
+  quote,
+  caption = '查看原文',
+}: {
+  item: Evidence
+  quote?: string
+  caption?: string
+}) {
+  const url = originLink(item, quote)
   if (!url) return <span className="quiet">未提供原文链接</span>
   return (
     <a href={url} target="_blank" rel="noopener noreferrer" className="outlink" title={item.title}>
