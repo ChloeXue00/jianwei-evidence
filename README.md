@@ -2,7 +2,9 @@
 
 **三家媒体转发了同一笔大单的消息，算几份证据？**
 
-[打开见微](https://chloexue00.github.io/jianwei-evidence/)　·　[106 秒产品实录](https://chloexue00.github.io/jianwei-evidence/demo.html)　·　[查看 26 份材料](docs/SOURCES.md)　·　[产品取舍](PRODUCT.md)　·　[设计规范](DESIGN.md)
+[打开见微](https://chloexue00.github.io/jianwei-evidence/)　·　[106 秒产品实录](https://chloexue00.github.io/jianwei-evidence/demo.html)　·　[AI 使用与验证记录](docs/AI.md)　·　[测试说明](docs/TESTING.md)
+
+[查看 26 份材料](docs/SOURCES.md)　·　[产品选择与取舍](PRODUCT.md)　·　[设计规范](DESIGN.md)　·　[单文件离线体验](https://chloexue00.github.io/jianwei-evidence/offline.html)
 
 见微面向收到自选股消息、想快速回到出处的投资者。用同一件事的不同版本回答三个问题。最早能查到哪一步？当时能确认什么？后来哪份材料改变了判断？
 
@@ -23,6 +25,8 @@
 赛力斯在引望股权过户那天就已经付清了115亿元吗？
 林州重机2025年度业绩预告修正为亏损。
 ```
+
+还有一种更适合查公告的输入。粘贴 `601127.SH 关于重大资产购买的进展公告`，三份同名公告会按披露时间列出。可用 `赛力斯 2025-023` 直接找到其中一份。编号匹配只定位文件，附加说法仍须回到原文核对。[查看实际界面](docs/lookup.png)
 
 ## 再试三个容易看错的时点
 
@@ -87,10 +91,13 @@ npm run index:model -- --check
 npm run evaluate
 npm run evaluate -- --challenge
 npm run evaluate -- --holdout
+node --experimental-strip-types tools/notice-coverage.mjs
 npm run build
 npx playwright install chromium
 npm run test:e2e
 ```
+
+当前版本在 170 项逻辑测试和两个浏览器引擎的 19 个流程中通过回归。首次运行的 40 条留出案例里，完整模型配合规则判对 35 条，纯规则判对 30 条。误并分别有 3 条和 2 条。两种方法的取舍及修正前后输出见 [AI 使用与验证记录](docs/AI.md)。这组样本由项目构造，不能代表真实用户准确率。
 
 核心逻辑集中在 [事件判断](src/core/engine.ts)、[归属与分类](src/core/analyze.ts)、[时点核对](src/core/review.ts) 和 [证据完整性](src/core/data.ts)。联网复核另需 Python 3.10+、curl 与 `tools/requirements.txt` 所列依赖。运行 `npm run check:sources` 即可。保留网页提取字段，完整原件由原发布方提供。
 

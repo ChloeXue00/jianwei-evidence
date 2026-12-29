@@ -1,0 +1,631 @@
+{
+  "description": "Playwright 输出摘录。每轮 19 个流程各跑两个引擎。17 号用例直接打开本地 HTML，故障类用例使用请求拦截或本机构造数据。",
+  "sourceCommit": "27382051ed89e2fa7a9d591d5236369e0dc23a24",
+  "production": "https://chloexue00.github.io/jianwei-evidence/",
+  "localPreview": {
+    "completedAt": "2026-12-29T14:05:16+00:00",
+    "runnerSummary": "38 passed (36.8s)",
+    "results": [
+      {
+        "engine": "chromium",
+        "scenario": 1,
+        "name": "打开原文、同源折叠、版本隔离、角色来源、回放和时间截面分享",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "1.6s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 2,
+        "name": "切换案例、区分过户和付款、版本修订、截止日和终期结果",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "4.2s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 3,
+        "name": "搜索、关注、筛选空态与恢复",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "701ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 4,
+        "name": "真机加载语义模型、仅限同源、保存后拒绝重复、移动归属、删除",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "5.1s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 5,
+        "name": "模型不可用时明确提示降级，限制不合规输入，按用户选择的日期核对",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "701ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 6,
+        "name": "数据源 HTTP 503、文件被替换、用户重试恢复",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "409ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 7,
+        "name": "本机存储故障不谎报成功",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "351ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 8,
+        "name": "移动端核对原文、切换事件、窄屏布局及 WCAG 扫描",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "2.5s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 9,
+        "name": "新建自己的事件，再补一条更正，同一时间线保留旧版，关闭重开仍在",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.7s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 10,
+        "name": "伪 PDF、坏索引和符合约定的测试索引，对标题不冒充正文",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "567ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 11,
+        "name": "明确截止时间不引用之后的材料，复核页无障碍扫描",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 12,
+        "name": "预填案例可逐个切换，允许修改类别，自己的消息不能覆盖公开结论",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "788ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 13,
+        "name": "指纹命中真实公告。字节改变后走本地 PDF 文本提取，不自动授予原件等级",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "680ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 14,
+        "name": "首次核对不请求大模型，金额限于传闻，回放不能提前引用澄清",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "586ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 15,
+        "name": "正在加载时切换回轻量，延迟的失败不会覆盖新结果",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "620ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 16,
+        "name": "无模型特征不能伪造语义结果",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "428ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 17,
+        "name": "单文件直接打开，不允许联网，核对、回放、导出、分享与本机保存",
+        "spec": "e2e/portable.spec.ts",
+        "status": "passed",
+        "elapsed": "1.1s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 18,
+        "name": "传入非节点、无效或过早的分享日期，绝不跳到未来结论，分享剥离外部参数",
+        "spec": "e2e/portable.spec.ts",
+        "status": "passed",
+        "elapsed": "652ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 19,
+        "name": "真实公告同题三版可选，回放中隐去之后披露的文件",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "707ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 1,
+        "name": "打开原文、同源折叠、版本隔离、角色来源、回放和时间截面分享",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "2.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 2,
+        "name": "切换案例、区分过户和付款、版本修订、截止日和终期结果",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "4.6s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 3,
+        "name": "搜索、关注、筛选空态与恢复",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "1.2s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 4,
+        "name": "真机加载语义模型、仅限同源、保存后拒绝重复、移动归属、删除",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "6.0s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 5,
+        "name": "模型不可用时明确提示降级，限制不合规输入，按用户选择的日期核对",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "993ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 6,
+        "name": "数据源 HTTP 503、文件被替换、用户重试恢复",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "632ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 7,
+        "name": "本机存储故障不谎报成功",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "590ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 8,
+        "name": "移动端核对原文、切换事件、窄屏布局及 WCAG 扫描",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "5.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 9,
+        "name": "新建自己的事件，再补一条更正，同一时间线保留旧版，关闭重开仍在",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "2.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 10,
+        "name": "伪 PDF、坏索引和符合约定的测试索引，对标题不冒充正文",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "921ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 11,
+        "name": "明确截止时间不引用之后的材料，复核页无障碍扫描",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "2.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 12,
+        "name": "预填案例可逐个切换，允许修改类别，自己的消息不能覆盖公开结论",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 13,
+        "name": "指纹命中真实公告。字节改变后走本地 PDF 文本提取，不自动授予原件等级",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 14,
+        "name": "首次核对不请求大模型，金额限于传闻，回放不能提前引用澄清",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "997ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 15,
+        "name": "正在加载时切换回轻量，延迟的失败不会覆盖新结果",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.2s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 16,
+        "name": "无模型特征不能伪造语义结果",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "712ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 17,
+        "name": "单文件直接打开，不允许联网，核对、回放、导出、分享与本机保存",
+        "spec": "e2e/portable.spec.ts",
+        "status": "passed",
+        "elapsed": "1.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 18,
+        "name": "传入非节点、无效或过早的分享日期，绝不跳到未来结论，分享剥离外部参数",
+        "spec": "e2e/portable.spec.ts",
+        "status": "passed",
+        "elapsed": "1.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 19,
+        "name": "真实公告同题三版可选，回放中隐去之后披露的文件",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.6s"
+      }
+    ]
+  },
+  "publishedSite": {
+    "completedAt": "2026-12-29T14:13:25+00:00",
+    "runnerSummary": "38 passed (1.3m)",
+    "results": [
+      {
+        "engine": "chromium",
+        "scenario": 1,
+        "name": "打开原文、同源折叠、版本隔离、角色来源、回放和时间截面分享",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "3.1s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 2,
+        "name": "切换案例、区分过户和付款、版本修订、截止日和终期结果",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "4.5s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 3,
+        "name": "搜索、关注、筛选空态与恢复",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "1.3s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 4,
+        "name": "真机加载语义模型、仅限同源、保存后拒绝重复、移动归属、删除",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "14.9s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 5,
+        "name": "模型不可用时明确提示降级，限制不合规输入，按用户选择的日期核对",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "999ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 6,
+        "name": "数据源 HTTP 503、文件被替换、用户重试恢复",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "863ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 7,
+        "name": "本机存储故障不谎报成功",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "653ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 8,
+        "name": "移动端核对原文、切换事件、窄屏布局及 WCAG 扫描",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "4.2s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 9,
+        "name": "新建自己的事件，再补一条更正，同一时间线保留旧版，关闭重开仍在",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "3.2s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 10,
+        "name": "伪 PDF、坏索引和符合约定的测试索引，对标题不冒充正文",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "757ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 11,
+        "name": "明确截止时间不引用之后的材料，复核页无障碍扫描",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.4s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 12,
+        "name": "预填案例可逐个切换，允许修改类别，自己的消息不能覆盖公开结论",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 13,
+        "name": "指纹命中真实公告。字节改变后走本地 PDF 文本提取，不自动授予原件等级",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "2.3s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 14,
+        "name": "首次核对不请求大模型，金额限于传闻，回放不能提前引用澄清",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "968ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 15,
+        "name": "正在加载时切换回轻量，延迟的失败不会覆盖新结果",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "947ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 16,
+        "name": "无模型特征不能伪造语义结果",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.2s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 17,
+        "name": "单文件直接打开，不允许联网，核对、回放、导出、分享与本机保存",
+        "spec": "e2e/portable.spec.ts",
+        "status": "passed",
+        "elapsed": "884ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 18,
+        "name": "传入非节点、无效或过早的分享日期，绝不跳到未来结论，分享剥离外部参数",
+        "spec": "e2e/portable.spec.ts",
+        "status": "passed",
+        "elapsed": "1.1s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": 19,
+        "name": "真实公告同题三版可选，回放中隐去之后披露的文件",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "4.5s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 1,
+        "name": "打开原文、同源折叠、版本隔离、角色来源、回放和时间截面分享",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "5.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 2,
+        "name": "切换案例、区分过户和付款、版本修订、截止日和终期结果",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "6.5s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 3,
+        "name": "搜索、关注、筛选空态与恢复",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "6.9s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 4,
+        "name": "真机加载语义模型、仅限同源、保存后拒绝重复、移动归属、删除",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "25.5s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 5,
+        "name": "模型不可用时明确提示降级，限制不合规输入，按用户选择的日期核对",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "1.6s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 6,
+        "name": "数据源 HTTP 503、文件被替换、用户重试恢复",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "989ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 7,
+        "name": "本机存储故障不谎报成功",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "890ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 8,
+        "name": "移动端核对原文、切换事件、窄屏布局及 WCAG 扫描",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "5.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 9,
+        "name": "新建自己的事件，再补一条更正，同一时间线保留旧版，关闭重开仍在",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "3.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 10,
+        "name": "伪 PDF、坏索引和符合约定的测试索引，对标题不冒充正文",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "3.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 11,
+        "name": "明确截止时间不引用之后的材料，复核页无障碍扫描",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "13.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 12,
+        "name": "预填案例可逐个切换，允许修改类别，自己的消息不能覆盖公开结论",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "2.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 13,
+        "name": "指纹命中真实公告。字节改变后走本地 PDF 文本提取，不自动授予原件等级",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "2.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 14,
+        "name": "首次核对不请求大模型，金额限于传闻，回放不能提前引用澄清",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 15,
+        "name": "正在加载时切换回轻量，延迟的失败不会覆盖新结果",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 16,
+        "name": "无模型特征不能伪造语义结果",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 17,
+        "name": "单文件直接打开，不允许联网，核对、回放、导出、分享与本机保存",
+        "spec": "e2e/portable.spec.ts",
+        "status": "passed",
+        "elapsed": "1.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 18,
+        "name": "传入非节点、无效或过早的分享日期，绝不跳到未来结论，分享剥离外部参数",
+        "spec": "e2e/portable.spec.ts",
+        "status": "passed",
+        "elapsed": "2.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": 19,
+        "name": "真实公告同题三版可选，回放中隐去之后披露的文件",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.7s"
+      }
+    ]
+  },
+  "fileDigests": {
+    "index.html": "e54d2274bbccea91ecf9e2097f9c66fc2455c3ad71bce470cfd8c8175a65b6f9",
+    "evidence.json": "9a64eabcfa36b5ad2fcf162534eba1904d2f91b5481626a649f2bb55e0a94fb9",
+    "offline.html": "286e7a1e70bdb8bf014cdc8523f3a52b80764ca3bb0bee14754e8a6f4764f35c",
+    "demo.mp4": "e7accc167e9629d40949a54d2ebbaa96125244b3044b49ac87e30f944315a63b"
+  }
+}
