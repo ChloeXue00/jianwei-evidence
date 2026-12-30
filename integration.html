@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>见微 · 问财与资讯接入示例</title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./integration.css" />
+    <script defer src="./widget.js"></script>
+    <script defer src="./integration.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a class="brand" href="./"><img alt="" src="./mark.svg" />见微</a>
+        <h1>模块接入示例</h1>
+        <a href="./" id="home">打开事件库 ↗</a>
+      </div>
+    </header>
+    <main>
+      <div class="note">独立原型，使用历史公开材料和示例自选股。未接入同花顺账号或客户端。</div>
+      <div class="layout">
+        <aside aria-label="示例自选股">
+          <h2>自选股 <small>示例</small></h2>
+          <div id="stockset"></div>
+          <p id="counts" role="status"></p>
+          <details id="edit">
+            <summary>更换示例清单</summary>
+            <label for="codes">六位股票代码，用逗号隔开</label>
+            <textarea rows="3" id="codes" spellcheck="false"></textarea>
+            <div><button id="apply">更新自选</button><button id="reset">还原</button></div>
+            <p role="alert" id="error"></p>
+          </details>
+        </aside>
+        <section>
+          <nav aria-label="嵌入位置">
+            <a href="#wencai" id="tab-wencai">问财</a><a href="#news" id="tab-news">资讯</a
+            ><span id="contextName"></span>
+          </nav>
+          <div id="bounded" hidden>
+            <span id="time"></span><button id="latest">回到档案末条</button>
+          </div>
+          <div id="ask-host">
+            <form id="search">
+              <input
+                id="question"
+                type="text"
+                autocomplete="off"
+                placeholder="问一条公司消息"
+                aria-label="向问财示例提问"
+                maxlength="1000"
+                required
+              />
+              <button>提问</button>
+            </form>
+          </div>
+          <div id="news-host" hidden>
+            <div id="versions" aria-label="切换资讯"></div>
+            <h2 id="headline"></h2>
+            <p id="byline"></p>
+          </div>
+          <div class="module">
+            <div class="pin"><img src="./mark.svg" alt="" />见微核对</div>
+            <jw-event-check id="check"></jw-event-check>
+          </div>
+          <p class="context-tip" id="tip"></p>
+          <noscript>请开启 JavaScript 查看接入示例。</noscript>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
