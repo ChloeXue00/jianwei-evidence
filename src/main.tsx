@@ -6,6 +6,7 @@ import App from './App'
 import type { Evidence } from './core/types'
 import { fetchSet } from './core/data'
 import './pages/navigation.css'
+import './workspace.css'
 declare const __CATALOG_SHA__: string
 function Boot() {
   const [attempt, retry] = useState(0)

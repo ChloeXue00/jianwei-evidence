@@ -1,6 +1,8 @@
 import { useState, type CSSProperties } from 'react'
 import {
   ChevronRight,
+  ChevronsDown,
+  ChevronsUp,
   ChevronLeft,
   ChevronDown,
   ArrowUpDown,
@@ -120,7 +122,7 @@ export function Player({
       </div>
       <label className="point-picker">
         <span>
-          第 {index + 1} / {points.length} 条
+          {index + 1}/{points.length}
         </span>
         <ChevronDown />
         <select aria-label="选择回放时点" value={index} onChange={(e) => go(Number(e.target.value))}>
@@ -184,6 +186,7 @@ export function Timeline({
   const [tab, setTab] = useState(startOrigins ? '来源追溯' : '证据时间线')
   const [filter, setFilter] = useState('全部来源')
   const [asc, setAsc] = useState(false)
+  const [flat, showAll] = useState(false)
   const [expanded, setExpanded] = useState<string[]>([])
   const sorted = asc ? rows : rows.slice().reverse()
   const visible = sorted.filter(
@@ -217,6 +220,108 @@ export function Timeline({
       (asc ? 1 : -1) *
       (points.findIndex((p) => p.at === a.published) - points.findIndex((p) => p.at === b.published)),
   )
+  // Only public, decision-bearing steps lead. Same-source reports stay together.
+  const notes = visible.filter((r) => r.local)
+  const material = visible.filter((r) => !r.local)
+  const pivotal = material.filter((r) => !['context', 'trace'].includes(r.role))
+  const previous = pivotal.length > 4 && story.id !== 'sanhua-order' ? pivotal.slice(1, -3) : []
+  const core = pivotal.filter((r) => !previous.includes(r))
+  const labels = [
+    { name: '关键进展', list: core, expiry: true },
+    { name: '更早的披露', list: previous },
+    {
+      name: story.id === 'lin-earnings' ? '后续问询与回复' : '首发追溯',
+      list: material.filter((r) => r.role === 'trace'),
+    },
+    { name: '报道观点与推测', list: material.filter((r) => r.role === 'context') },
+    { name: '本机线索', list: notes },
+  ]
+  const clusters = labels
+    .map((group) => {
+      const items = merged.filter((o) => ('step' in o ? !!group.expiry : group.list.includes(o.doc)))
+      const nodes =
+        new Set(group.list.map((r) => (folds.has(r.family) ? 'family:' + r.family : 'doc:' + r.id)))
+          .size + items.filter((x) => 'step' in x).length
+      return { ...group, items, nodes }
+    })
+    .filter((x) => x.items.length)
+  const grouped = filter === '全部来源' && !flat && clusters.length > 0
+  const renderItem = (o: (typeof merged)[number]) => {
+    if ('step' in o)
+      return (
+        <div key={o.published} className="break-row">
+          <div className="stamp">
+            <b>{shortDate(o.published)}</b>
+            <small>{o.published.slice(0, 4)}年</small>
+          </div>
+          <CalendarClock />
+          <div>
+            <strong>方案期限已过，等待结果公告</strong>
+            <span>按已披露期限计算 · 无新公告</span>
+          </div>
+        </div>
+      )
+    const r = o.doc
+    const same = folds.get(r.family) ?? []
+    const group = same.length > 1
+    const rep = same.find((x) => x.id === selected?.id) ?? same[0]
+    const isOpen = expanded.includes(r.family)
+    if (group && !isOpen && r.id !== rep?.id) return null
+    const selectedRow = selected?.id === r.id
+    const later = rows.some((x) => x.replaces === r.id)
+    const skipYear =
+      r.published.includes(' ') && rows.every((x) => x.published.slice(0, 4) === r.published.slice(0, 4))
+    return (
+      <div key={r.id} className={'dispatch ' + (selectedRow ? 'selected' : '')}>
+        <button
+          className="dispatch-body"
+          data-testid={'row-' + r.id}
+          aria-pressed={selectedRow}
+          onClick={() => select(r)}
+        >
+          <span className="stamp" title={r.published}>
+            <b>{shortDate(r.published)}</b>
+            <small>{skipYear ? r.published.slice(11, 16) : r.published.slice(0, 4) + '年'}</small>
+            {!skipYear && r.published.length > 10 && <small>{r.published.slice(11, 16)}</small>}
+          </span>
+          <span className="node">
+            <i />
+          </span>
+          <span className="dispatch-info">
+            <strong>{r.label}</strong>
+            <span className="byline">
+              <span className={'type-' + kindLabel(r)}>{kindLabel(r)}</span>
+              <span>{r.source}</span>
+              <span title={sources[r.grade].explain}>
+                {r.local
+                  ? r.checked
+                    ? '个人核对'
+                    : r.recordedOnly
+                      ? '录入时间 · 披露待补'
+                      : '待核'
+                  : r.grade + ' · ' + sources[r.grade].label}
+              </span>
+              {later && <span className="replaced">旧版</span>}
+              {group && !isOpen && <span className="blue-text">同源 {same.length}</span>}
+            </span>
+            <ChevronRight className="chev" />
+          </span>
+        </button>
+        {group && r.id === rep?.id && (
+          <button
+            className="fold"
+            aria-expanded={isOpen}
+            onClick={() =>
+              setExpanded(isOpen ? expanded.filter((f) => f !== r.family) : [...expanded, r.family])
+            }
+          >
+            <CornerDownRight />
+            {isOpen ? '收起同源报道' : '展开 ' + same.length + ' 篇同源报道'} <ChevronDown />
+          </button>
+        )}
+      </div>
+    )
+  }
   return (
     <section className="timeline" aria-label="事件材料">
       <div className="toolbar">
@@ -238,7 +343,10 @@ export function Timeline({
               className="icon"
               title={asc ? '切换为最新在前' : '切换为最早在前'}
               aria-label={asc ? '最新在前' : '最早在前'}
-              onClick={() => setAsc((v) => !v)}
+              onClick={() => {
+                showAll(true)
+                setAsc((v) => !v)
+              }}
             >
               <ArrowUpDown />
             </button>
@@ -276,87 +384,53 @@ export function Timeline({
               )}
             </div>
           )}
-          {merged.map((o) => {
-            if ('step' in o)
-              return (
-                <div key={o.published} className="break-row">
-                  <div className="stamp">
-                    <b>{shortDate(o.published)}</b>
-                    <small>{o.published.slice(0, 4)}年</small>
-                  </div>
-                  <CalendarClock />
-                  <div>
-                    <strong>方案期限已过，等待结果公告</strong>
-                    <span>按已披露期限计算 · 无新公告</span>
-                  </div>
-                </div>
-              )
-            const r = o.doc
-            const same = folds.get(r.family) ?? []
-            const group = same.length > 1
-            const rep = same.find((x) => x.id === selected?.id) ?? same[0]
-            const isOpen = expanded.includes(r.family)
-            if (group && !isOpen && r.id !== rep?.id) return null
-            const selectedRow = selected?.id === r.id
-            const later = rows.some((x) => x.replaces === r.id)
-            const skipYear =
-              r.published.includes(' ') &&
-              rows.every((x) => x.published.slice(0, 4) === r.published.slice(0, 4))
-            return (
-              <div key={r.id} className={'dispatch ' + (selectedRow ? 'selected' : '')}>
+          {merged.length > 0 && filter === '全部来源' && (
+            <div className="key-head">
+              <strong>{grouped ? clusters[0].name : '全部进展'}</strong>
+              <span>
+                {grouped
+                  ? clusters[0].nodes + ' 个节点 · 含 ' + clusters[0].list.length + ' 份材料'
+                  : visible.length + ' 份材料'}
+              </span>
+              {clusters.length > 1 && (
                 <button
-                  className="dispatch-body"
-                  data-testid={'row-' + r.id}
-                  aria-pressed={selectedRow}
-                  onClick={() => select(r)}
-                >
-                  <span className="stamp" title={r.published}>
-                    <b>{shortDate(r.published)}</b>
-                    <small>
-                      {skipYear ? r.published.slice(11, 16) : r.published.slice(0, 4) + '年'}
-                    </small>
-                    {!skipYear && r.published.length > 10 && <small>{r.published.slice(11, 16)}</small>}
-                  </span>
-                  <span className="node">
-                    <i />
-                  </span>
-                  <span className="dispatch-info">
-                    <strong>{r.label}</strong>
-                    <span className="byline">
-                      <span className={'type-' + kindLabel(r)}>{kindLabel(r)}</span>
-                      <span>{r.source}</span>
-                      <span title={sources[r.grade].explain}>
-                        {r.local
-                          ? r.checked
-                            ? '个人核对'
-                            : r.recordedOnly
-                              ? '录入时间 · 披露待补'
-                              : '待核'
-                          : r.grade + ' · ' + sources[r.grade].label}
-                      </span>
-                      {later && <span className="replaced">旧版</span>}
-                      {group && !isOpen && <span className="blue-text">同源 {same.length}</span>}
-                    </span>
-                    <ChevronRight className="chev" />
-                  </span>
-                </button>
-                {group && r.id === rep?.id && (
-                  <button
-                    className="fold"
-                    aria-expanded={isOpen}
-                    onClick={() =>
-                      setExpanded(
-                        isOpen ? expanded.filter((f) => f !== r.family) : [...expanded, r.family],
-                      )
+                  aria-expanded={flat}
+                  onClick={() => {
+                    showAll(!flat)
+                    if (!flat) setExpanded([...folds.keys()])
+                    else {
+                      setExpanded([])
+                      setAsc(false)
                     }
-                  >
-                    <CornerDownRight />
-                    {isOpen ? '收起同源报道' : '展开 ' + same.length + ' 篇同源报道'} <ChevronDown />
-                  </button>
-                )}
-              </div>
-            )
-          })}
+                  }}
+                >
+                  {flat ? <ChevronsUp /> : <ChevronsDown />}
+                  {flat ? '只看关键' : '全部展开'}
+                </button>
+              )}
+            </div>
+          )}
+          {grouped
+            ? clusters.map((c, i) => {
+                if (i === 0)
+                  return (
+                    <div className="milestones" key={c.name}>
+                      {c.items.map(renderItem)}
+                    </div>
+                  )
+                const open = c.list.some((r) => r.id === selected?.id)
+                return (
+                  <details key={c.name} className="wire-fold" open={open || undefined}>
+                    <summary>
+                      <ChevronRight />
+                      <strong>{c.name}</strong>
+                      <span>{c.list.length} 份</span>
+                    </summary>
+                    {c.items.map(renderItem)}
+                  </details>
+                )
+              })
+            : merged.map(renderItem)}
           {openAudit && (
             <button className="isolated" onClick={openAudit}>
               <AlertTriangle />有 1 篇报道的版本时间存疑，已隔离

@@ -7,6 +7,7 @@
 | Noto Sans SC | [Google Fonts](https://fonts.google.com/noto/specimen/Noto+Sans+SC) 提供的 ExtraBold 800 简体标题子集，47 个映射字形。网站不请求外部字体 | [SIL OFL 1.1](public/fonts/OFL.txt) |
 | React、React DOM、Scheduler | [React](https://github.com/facebook/react) | [React](public/licenses/react.txt)、[DOM](public/licenses/react-dom.txt)、[Scheduler](public/licenses/scheduler.txt) |
 | Lucide React | [Lucide](https://lucide.dev/) 界面图标 | [许可](public/licenses/lucide-react.txt) |
+| fflate | [fflate 0.8.2](https://github.com/101arrowz/fflate) 读取用户选定的 XLSX 表格中的代码列 | [MIT](public/licenses/fflate.txt) |
 | PDF.js | [Mozilla PDF.js](https://github.com/mozilla/pdf.js) 的 PDF 文字提取及字符映射 | [Apache 2.0](public/licenses/pdfjs-dist.txt)、[Adobe CMaps](public/licenses/adobe-cmaps.txt) |
 
 模型文件约 24.0 MB。权重 SHA-256 为 `15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc`。其余摘要见 [编码器](src/core/encoder.ts)。软件版本由 [锁文件](package-lock.json) 固定。

@@ -1,3 +1,4 @@
+import { StockLink } from '../components/Stock'
 import { useId, useRef, useState } from 'react'
 import { ArrowRight, CalendarClock, ChevronDown, ChevronRight, Star } from 'lucide-react'
 import type { Decision, Evidence, Step, Story } from '../core/types'
@@ -129,10 +130,10 @@ function WatchItem({ info, current, onMark, onOpen, onCompare, onRemoved }: RowP
     <article className="watch-row" aria-labelledby={titleId} data-testid={'watch-' + story.id}>
       <div className="watch-identity">
         <h2 id={titleId}>
-          {story.name} <span>{story.short}</span>
+          <StockLink name={story.name} code={story.code} /> <span>{story.short}</span>
         </h2>
         <p>
-          {story.own ? '本机事件' : story.code}
+          {story.own ? '本机事件' : ''}
           <span className="watch-state" data-read={state}>
             {state}
           </span>

@@ -13,7 +13,7 @@ for (const file of ['ort-wasm-simd-threaded.wasm', 'ort-wasm-simd-threaded.mjs']
 }
 if (!existsSync(join(gen, 'cmaps')))
   cpSync('node_modules/pdfjs-dist/cmaps', join(gen, 'cmaps'), { recursive: true })
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     {
@@ -33,8 +33,15 @@ export default defineConfig({
       createHash('sha256').update(readFileSync('public/evidence.json')).digest('hex'),
     ),
   },
-  build: { target: 'es2022', sourcemap: false, chunkSizeWarningLimit: 700 },
+  build: {
+    target: 'es2022',
+    sourcemap: false,
+    chunkSizeWarningLimit: 700,
+    ...(mode === 'widget'
+      ? { copyPublicDir: false, emptyOutDir: false, rollupOptions: { input: 'verify.html' } }
+      : {}),
+  },
   optimizeDeps: { exclude: ['onnxruntime-web', 'pdfjs-dist'] },
   server: { strictPort: true },
   preview: { strictPort: true },
-})
+}))

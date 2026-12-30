@@ -31,6 +31,7 @@ const licenses = await Promise.all(
     'fonts/OFL.txt',
     'model/LICENSE.txt',
     'licenses/lucide-react.txt',
+    'licenses/fflate.txt',
     'licenses/react.txt',
     'licenses/react-dom.txt',
     'licenses/scheduler.txt',

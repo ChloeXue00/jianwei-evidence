@@ -1,3 +1,4 @@
+import { StockLink } from '../components/Stock'
 import { ArrowRight, CalendarClock, ChevronDown, ChevronRight, History, Info } from 'lucide-react'
 import { Marked, OutLink } from '../components/Shared'
 import { compareAt, comparisonQuote, type Reading } from '../core/compare'
@@ -154,9 +155,9 @@ export function ComparePage({ story, rows, until, from, to, onRange, onOpen }: C
   const heading = (
     <div className="cmp-identity">
       <h2>
-        {story.name} · {story.short}
+        <StockLink name={story.name} code={story.code} /> · {story.short}
       </h2>
-      {story.code && <span>{story.code}</span>}
+
       <small>{story.own ? '仅本机记录' : '仅公开材料'}</small>
     </div>
   )

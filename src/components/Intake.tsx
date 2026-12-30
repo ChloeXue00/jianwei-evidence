@@ -31,6 +31,7 @@ import { Marked, OutLink } from './Shared'
 const samples = [
   ['机器人订单', '群里转发说，三花智控接到了特斯拉 6.85 亿美元的人形机器人订单。这单属实吗？'],
   ['过户和付款', '有人说赛力斯在引望股权过户那天就已经付清了 115 亿元。'],
+  ['回购期限','国科微的股份回购期限届满，是否就能认定已经完成？'],
   ['业绩修正', '林州重机发布了 2025 年度业绩预告修正公告，预计净利润由盈转亏。'],
 ]
 const roles: Partial<Record<Role, string>> = {
@@ -58,16 +59,18 @@ function inputLabel(a: Analysis, text: string) {
   return '输入声称 · ' + intent
 }
 interface Props {
+  initialText?:string
+  initialCode?:string
   all: Evidence[]
   stories: Story[]
   replay?: { story?: string; at: string }
   saved: (draft: Draft, destination: string) => Promise<void>
   open: (id: string, key: string, at?: string, origin?: boolean) => void
 }
-export function Intake({ all, stories, saved, open, replay }: Props) {
+export function Intake({ all, stories, saved, open, replay, initialText, initialCode }: Props) {
   const [attempted, attempt] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [d, setDraft] = useState<Draft>(blankDraft)
+  const [d, setDraft] = useState<Draft>(()=>({...blankDraft(),text:initialText||'',code:initialCode||''}))
   const [result, resultSet] = useState<Analysis>()
   const [dest, target] = useState('')
   const [error, warn] = useState('')

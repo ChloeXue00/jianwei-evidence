@@ -206,7 +206,8 @@ export function decide(input: Evidence[], time: string): Decision {
     lead,
     status,
     tone: warn ? 'amber' : lead.role === 'complete' ? 'green' : 'blue',
-    summary: lead.detail,
+    summary:
+      lead.role === 'reported-deny' ? '媒体转述了否认说法。此时尚未收录可核对的公告原件。' : lead.detail,
     reason: lead.replaces
       ? '采用同口径的后续披露，保留旧版本。'
       : warn && level < 4

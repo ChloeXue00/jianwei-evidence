@@ -34,7 +34,7 @@ export function RecordsPage({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const { rows, counts } = personalRows(ledger.extras, stories, query, filter)
-  const hasData = !!(ledger.follows.length || ledger.extras.length)
+  const hasData = !!(ledger.follows.length || ledger.extras.length || ledger.stocks?.length)
   const filtering = query.length > 0 || filter !== 'all'
   const reset = () => {
     onQuery('')
@@ -161,6 +161,7 @@ export function RecordsPage({
         <div className="records-foot">
           <span>
             关注 {ledger.follows.length} 个事件　·　共 {ledger.extras.length} 条个人记录
+            {ledger.stocks?.length ? '　·　本机自选 ' + ledger.stocks.length + ' 只' : ''}
           </span>
           <button
             className="mini danger"
@@ -178,7 +179,8 @@ export function RecordsPage({
         <Dialog title="清空本机记录？" onClose={close}>
           <p>
             将移除 {ask.extras.length} 条个人记录、{ask.own.length} 个自建事件、{ask.follows.length}{' '}
-            个关注及阅读位置。公开档案不受影响。清空后无法撤销。
+            个关注及阅读位置、{ask.stocks?.length ?? 0}{' '}
+            个本机自选代码。公开档案不受影响。清空后无法撤销。
           </p>
           {error && <p role="alert">{error}</p>}
           <div className="records-confirm">

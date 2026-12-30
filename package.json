@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build && node tools/portable.mjs",
+    "build": "tsc --noEmit && vite build && vite build --mode widget && node tools/portable.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "test:e2e": "playwright test",
@@ -20,6 +20,7 @@
     "index:model": "node --experimental-strip-types tools/index-model.mjs"
   },
   "dependencies": {
+    "fflate": "0.8.2",
     "lucide-react": "0.577.0",
     "onnxruntime-web": "1.22.0",
     "pdfjs-dist": "5.4.624",

@@ -1,4 +1,5 @@
 import { packedCatalog } from './edition.ts'
+import { validList } from './watchlist.ts'
 import { stories } from '../data/stories.ts'
 import { grades, kinds, roles, type SourceResult, type Evidence, type Ledger } from './types.ts'
 import { parseWall, wall } from './time.ts'
@@ -156,6 +157,7 @@ export function readLedger(store: Pick<Storage, 'getItem'>): Ledger {
   if (
     !l ||
     (l.revision !== undefined && (!Number.isSafeInteger(l.revision) || l.revision < 0)) ||
+    (l.stocks !== undefined && !validList(l.stocks)) ||
     !Array.isArray(l.follows) ||
     (l.marks !== undefined &&
       (!l.marks ||

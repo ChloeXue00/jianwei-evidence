@@ -464,9 +464,19 @@
   .notice-page-preview {
     padding: 14px 0 0;
   }
-  .notice-page-preview h2,
-  .notice-page-meta {
+  .notice-page-preview h2 {
     display: none;
+  }
+  .notice-page-meta {
+    display: block;
+    margin: 3px 5px;
+    font-size: 12px;
+  }
+  .notice-page-meta .stock-link {
+    min-height: 30px;
+  }
+  .notice-page-meta .stock-link strong {
+    font-size: 14px;
   }
   .notice-page-caption {
     min-height: 26px;

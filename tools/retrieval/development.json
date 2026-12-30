@@ -1,0 +1,227 @@
+[
+  {
+    "id": "D01",
+    "kind": "content",
+    "context": "sanhua-order",
+    "story": "sanhua-order",
+    "at": "2025-10-27 08:37",
+    "q": "三花智控关于机器人订单的澄清，究竟否认了什么？",
+    "gold": [
+      "sanhua:0"
+    ]
+  },
+  {
+    "id": "D02",
+    "kind": "content",
+    "context": "sanhua-order",
+    "story": "sanhua-order",
+    "at": "2025-10-27 08:37",
+    "q": "三花智控公司有没有接受采访？",
+    "gold": [
+      "sanhua:1"
+    ]
+  },
+  {
+    "id": "D03",
+    "kind": "content",
+    "context": "sanhua-order",
+    "story": "sanhua-order",
+    "at": "2025-10-27 08:37",
+    "q": "三花传闻中的6.85亿美元最早是哪份材料提到的？",
+    "gold": [
+      "cls:0"
+    ]
+  },
+  {
+    "id": "D04",
+    "kind": "content",
+    "context": "sanhua-order",
+    "story": "sanhua-order",
+    "at": "2025-10-15 17:01:43",
+    "q": "三花智控订单，特斯拉回应说了什么？",
+    "gold": [
+      "yicai:0"
+    ]
+  },
+  {
+    "id": "D05",
+    "kind": "content",
+    "context": "sanhua-order",
+    "story": "sanhua-order",
+    "at": "2025-10-27 08:37",
+    "q": "三花智控股吧发帖的报道能算首发吗？",
+    "gold": [
+      "stcn:0",
+      "yi2:0"
+    ]
+  },
+  {
+    "id": "D06",
+    "kind": "content",
+    "context": "seres-yinwang",
+    "story": "seres-yinwang",
+    "at": "2025-09-30",
+    "q": "赛力斯签引望股权转让协议约定的总对价是多少？",
+    "gold": [
+      "se2:1"
+    ]
+  },
+  {
+    "id": "D07",
+    "kind": "content",
+    "context": "seres-yinwang",
+    "story": "seres-yinwang",
+    "at": "2025-09-30",
+    "q": "赛力斯交割和过户在同一天吗？",
+    "gold": [
+      "se4:0",
+      "finaldoc:2"
+    ]
+  },
+  {
+    "id": "D08",
+    "kind": "content",
+    "context": "seres-yinwang",
+    "story": "seres-yinwang",
+    "at": "2025-04-01",
+    "q": "赛力斯股权过户时，钱付清了吗？",
+    "gold": [
+      "se5:0",
+      "se5:1"
+    ]
+  },
+  {
+    "id": "D09",
+    "kind": "content",
+    "context": "seres-yinwang",
+    "story": "seres-yinwang",
+    "at": "2025-09-30",
+    "q": "赛力斯过户后尾款付完了吗？",
+    "gold": [
+      "finaldoc:0"
+    ]
+  },
+  {
+    "id": "D10",
+    "kind": "content",
+    "context": "seres-yinwang",
+    "story": "seres-yinwang",
+    "at": "2024-10-31",
+    "q": "赛力斯第一笔转让价款支付了多少？",
+    "gold": [
+      "se3:0"
+    ]
+  },
+  {
+    "id": "D11",
+    "kind": "content",
+    "context": "lin-earnings",
+    "story": "lin-earnings",
+    "at": "2026-04-28",
+    "q": "林州重机为什么修改业绩预告？",
+    "gold": [
+      "lin2:1"
+    ]
+  },
+  {
+    "id": "D12",
+    "kind": "content",
+    "context": "lin-earnings",
+    "story": "lin-earnings",
+    "at": "2026-06-22",
+    "q": "林州重机上调还是下调预告，区间变成多少？",
+    "gold": [
+      "lin2:0"
+    ]
+  },
+  {
+    "id": "D13",
+    "kind": "content",
+    "context": "lin-earnings",
+    "story": "lin-earnings",
+    "at": "2026-06-22",
+    "q": "林州重机最初预计归母净利润多少？",
+    "gold": [
+      "lin1:0"
+    ]
+  },
+  {
+    "id": "D14",
+    "kind": "content",
+    "context": "lin-earnings",
+    "story": "lin-earnings",
+    "at": "2026-04-29",
+    "q": "林州重机年报原表的元怎么换成万元？",
+    "gold": [
+      "lin3:0"
+    ]
+  },
+  {
+    "id": "D15",
+    "kind": "content",
+    "context": "lin-earnings",
+    "story": "lin-earnings",
+    "at": "2026-06-22",
+    "q": "林州重机质询回复重述的经审计净利润呢？",
+    "gold": [
+      "lin:0"
+    ]
+  },
+  {
+    "id": "D16",
+    "kind": "content",
+    "context": "guoke-buyback",
+    "story": "guoke-buyback",
+    "at": "2025-02-06",
+    "q": "国科微回购方案下限和上限是多少？",
+    "gold": [
+      "first:2"
+    ]
+  },
+  {
+    "id": "D17",
+    "kind": "content",
+    "context": "guoke-buyback",
+    "story": "guoke-buyback",
+    "at": "2024-10-09",
+    "q": "国科微首次回购了多少股？",
+    "gold": [
+      "first:0"
+    ]
+  },
+  {
+    "id": "D18",
+    "kind": "content",
+    "context": "guoke-buyback",
+    "story": "guoke-buyback",
+    "at": "2025-02-05",
+    "q": "国科微回购到期就算完成吗，期限怎么计算？",
+    "gold": [
+      "first:1",
+      "plan:1"
+    ]
+  },
+  {
+    "id": "D19",
+    "kind": "content",
+    "context": "guoke-buyback",
+    "story": "guoke-buyback",
+    "at": "2025-01-02",
+    "q": "国科微年末累计成交金额含交易费用吗？",
+    "gold": [
+      "guo2:0"
+    ]
+  },
+  {
+    "id": "D20",
+    "kind": "content",
+    "context": "guoke-buyback",
+    "story": "guoke-buyback",
+    "at": "2025-02-06",
+    "q": "国科微最终累计回购多少股，花了多少钱？",
+    "gold": [
+      "guo3:1",
+      "guo3:2"
+    ]
+  }
+]

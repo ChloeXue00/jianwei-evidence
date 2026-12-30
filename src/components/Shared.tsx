@@ -121,7 +121,13 @@ export function Grade({ item }: { item: Evidence }) {
     </span>
   )
 }
-export function Help({ archive }: { archive: Evidence[] }) {
+export function Help({
+  archive,
+  integration = './integration.html',
+}: {
+  archive: Evidence[]
+  integration?: string
+}) {
   const n = archive.filter((r) => r.quarantined).length
   return (
     <div className="guide">
@@ -144,11 +150,13 @@ export function Help({ archive }: { archive: Evidence[] }) {
           </details>
         </>
       ) : (
-        <p>
+        <p className="help-links">
+          <a className="outlink" href={integration} target="_blank" rel="noreferrer">
+            问财与资讯接入示例 <ArrowUpRight />
+          </a>
           <a className="outlink" href="./demo.html" target="_blank" rel="noreferrer">
             观看 106 秒演示
           </a>
-          　
           <a className="outlink" href="./offline.html" download="见微-离线体验.html">
             下载单文件离线版
           </a>
@@ -199,6 +207,10 @@ export function Help({ archive }: { archive: Evidence[] }) {
         <CircleHelp /> AI 能做什么
       </h3>
       <p>
+        点输入框上方的问题，或直接贴一条消息。后续问题会跟在最新回答下面，点击出处可读对应原句。对话仅保留到页面刷新。左侧导入或加入本机自选后，按股票代码自动寻找已收录事件。星标单独关注事件，不读写同花顺账户。
+      </p>
+      <p>
+        {' '}
         轻量模型随页面加载，在本机将字词组合映射到语义向量，再检查主体、事项、期间与措辞。
         {!portable && '可切换到 BGE 中文模型，首次需下载约 35 MB。下载或推理失败时会提示回退。'}
         信息太少时只用关键词和规则。相似度只用于检索。示例原句和证据等级预先整理，结论由公开规则重算。

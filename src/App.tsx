@@ -1,4 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { usePanels } from './components/WorkspacePanels'
+import { Dialogue, ProofFromChat, type Thread, type Selection, withinBound } from './components/Dialogue'
+import { StockPicker, StockGaps, NoPicks, type SaveStocks } from './components/StockPicker'
+import { byStocks, marketCode, pickStocks, stockAliases, stockHref, watches } from './core/watchlist'
+import { StockLink } from './components/Stock'
+import { ListPlus, Settings2, PanelRight } from 'lucide-react'
 import {
   ArrowLeft,
   Bookmark,
@@ -84,7 +90,17 @@ const workspaceParams = (page: Subpage | null) => {
   return new URLSearchParams()
 }
 type Panel =
-  'help' | 'compare' | 'library' | 'evidence' | 'add' | 'share' | 'move' | 'personal' | 'amend' | null
+  | 'stocks'
+  | 'help'
+  | 'compare'
+  | 'library'
+  | 'evidence'
+  | 'add'
+  | 'share'
+  | 'move'
+  | 'personal'
+  | 'amend'
+  | null
 function initial() {
   try {
     return { ledger: readLedger(localStorage), warning: '' }
@@ -95,8 +111,28 @@ function initial() {
     }
   }
 }
+const questions: Record<string, string> = {
+  'sanhua-order': '多家转述，算几份证据？',
+  'seres-yinwang': '过户当天，钱付清了吗？',
+  'lin-earnings': '哪一版业绩预告有效？',
+  'guoke-buyback': '回购到期就算完成吗？',
+}
 const localNow = () => wall().slice(0, 10)
 function App({ archive }: { archive: Evidence[] }) {
+  const panels = usePanels()
+  const [seed, seedWith] = useState<{ text?: string; code?: string }>({})
+  const [threads, saveThreads] = useState<Record<string, Thread>>({})
+  const [opened, chat] = useState('')
+  const chatFrames = useRef(
+    new Map<string, { key: string; top: number; right: number; draft: string; pageStart: number }>(),
+  )
+  const comeBack = useRef<{
+    key: string
+    top: number
+    right: number
+    draft: string
+    pageStart: number
+  } | null>(null)
   const [start] = useState(initial)
   const [ledger, setLedger] = useState(start.ledger)
   const [warn, warning] = useState(start.warning)
@@ -128,7 +164,19 @@ function App({ archive }: { archive: Evidence[] }) {
       ? start.ledger.extras.find((x) => x.id === window.history.state?.localRecord)
       : undefined,
   )
-  const [storyKey, setStory] = useState(location.get('s') ?? restored?.story ?? builtIn[0].id)
+  const picked = useMemo(() => byStocks(stories, ledger.stocks ?? []), [stories, ledger.stocks])
+  const autoPick =
+    !!start.ledger.stocks?.length &&
+    !restored &&
+    !page &&
+    (!location.get('s') || picked.events.some((s) => s.id === location.get('s')))
+  const [picksOnly, limitList] = useState(autoPick)
+  const [storyKey, setStory] = useState(
+    location.get('s') ??
+      restored?.story ??
+      (autoPick ? picked.events[0]?.id : undefined) ??
+      builtIn[0].id,
+  )
   const [startOrigins, preferOrigins] = useState(false)
   const [time, setTime] = useState(location.get('t') ?? restored?.askedAt ?? '')
   const [focus, setFocus] = useState(location.get('r') ?? restored?.id ?? '')
@@ -142,7 +190,7 @@ function App({ archive }: { archive: Evidence[] }) {
   const [moveTo, move] = useState('')
   const [confirm, clear] = useState(false)
   const [timing, bump] = useState(0)
-  const primary = useRef<HTMLElement>(null)
+  const primary = useRef<HTMLDivElement>(null)
   const reader = useRef<HTMLElement>(null)
   const story = stories.find((s) => s.id === storyKey) ?? builtIn[0]
   const rows = useMemo(() => all.filter((e) => e.story === story.id), [all, story])
@@ -189,9 +237,183 @@ function App({ archive }: { archive: Evidence[] }) {
   const localCount = vis.filter((x) => x.local).length
   const protectedClaim = lead && !lead.local && vis.some((e) => e.local && opposes(lead.role, e.role))
   const favorites = stories.filter((s) => ledger.follows.includes(s.id))
-  const navList = following ? favorites : stories
+  const navList = following ? favorites : picksOnly ? picked.events : stories
+  const outOfList = picksOnly && !following && !picked.events.includes(story)
+  const code = marketCode(story.code)
+  const stockSelected = !!ledger.stocks?.includes(code)
+  const chatLimit = future || question?.askedAt || at !== current?.at ? at : ''
+  const conversationKey = story.id + '@' + chatLimit
+  const thread = threads[conversationKey]
+  const chatVisible = opened === conversationKey && !page && !outOfList
+  const activeAnswer = chatVisible
+    ? thread?.turns.findLast((t) => t.answer.kind === 'answer' || t.answer.kind === 'insufficient')
+        ?.answer
+    : undefined
+  const displaySubject = stories.find((s) => s.id === activeAnswer?.storyId) ?? story
+  const publicCut = activeAnswer?.at || (!story.own && chatLimit ? at : '')
+  const knownPoint = archive.some(
+    (r) => !r.quarantined && r.story === displaySubject.id && r.published === publicCut,
+  )
+  const hostAddress =
+    './integration.html#wencai' +
+    (displaySubject.own
+      ? ''
+      : '&' +
+        new URLSearchParams({
+          s: displaySubject.id,
+          ...(knownPoint && !question?.askedAt ? { t: publicCut } : {}),
+        }).toString())
+  const citation = chatVisible && withinBound(thread?.selected, chatLimit) ? thread?.selected : undefined
+  const isMobile = () => window.matchMedia('(max-width: 800px)').matches
+  const overlay = useRef(false)
+  const sourceBefore = useRef<HTMLElement | null>(null)
+  const evidencePosition = useRef({ top: 0, right: 0 })
+  function enterChat() {
+    if (!chatVisible)
+      evidencePosition.current = {
+        top: primary.current?.scrollTop ?? 0,
+        right: reader.current?.scrollTop ?? 0,
+      }
+    play(false)
+    chat(conversationKey)
+  }
+  function exitChat() {
+    chat('')
+    requestAnimationFrame(() => {
+      primary.current?.scrollTo(0, evidencePosition.current.top)
+      reader.current?.scrollTo(0, evidencePosition.current.right)
+      document.querySelector<HTMLButtonElement>('.resume-talk')?.focus({ preventScroll: true })
+    })
+  }
+  function setThread(t: Thread) {
+    saveThreads((all) => ({ ...all, [conversationKey]: t }))
+    reader.current?.scrollTo(0, 0)
+  }
+  function inspectProof(s: Selection) {
+    if (!withinBound(s, chatLimit)) return
+    if (!panels.hasRight) {
+      if (!overlay.current) {
+        sourceBefore.current = document.activeElement as HTMLElement
+        window.history.pushState(
+          { ...window.history.state, articlePopup: true },
+          '',
+          window.location.href,
+        )
+        overlay.current = true
+      }
+      show('evidence')
+    } else {
+      panels.toggle('right', false)
+      reader.current?.scrollTo(0, 0)
+    }
+  }
+  function unhookPopup() {
+    if (!overlay.current) return
+    overlay.current = false
+    if (window.history.state?.articlePopup)
+      window.history.replaceState(
+        { ...window.history.state, articlePopup: false },
+        '',
+        window.location.href,
+      )
+  }
+  function closeEvidence() {
+    if (overlay.current && window.history.state?.articlePopup) {
+      window.history.back()
+      return
+    }
+    dismiss()
+  }
+  function toTimeline(id: string, stamp: string, key = '') {
+    unhookPopup()
+    change(id, key)
+    setTime(stamp)
+    if (key) panels.toggle('right', false)
+  }
+  function proofContent(modal = false) {
+    return citation ? (
+      <ProofFromChat
+        item={citation}
+        stories={stories}
+        records={archive}
+        modal={modal}
+        onTimeline={toTimeline}
+        onSelect={(v) => {
+          if (thread) setThread({ ...thread, selected: v })
+        }}
+      />
+    ) : chatVisible ? (
+      <div className="empty proof-empty">
+        <FileSearch />
+        <p>本次回答暂无可展示的原句</p>
+        <small>选择有出处的回答，再查看原文。</small>
+      </div>
+    ) : readerProps ? (
+      <Reader key={chosen?.id} modal={modal} {...readerProps} />
+    ) : (
+      <div className="empty">请先选择一条有来源的材料。</div>
+    )
+  }
+  function openIntake(text = '', code = '') {
+    seedWith({ text, code })
+    show('add')
+  }
+  const writeStocks: SaveStocks = async (add, remove, expected) => {
+    const next = await safeStore((fresh) => {
+      if (expected && expected.join() !== (fresh.stocks ?? []).join())
+        throw Error('自选股有变化，请重新打开后核对。')
+      return pickStocks(fresh, add, remove)
+    })
+    return next?.stocks ?? null
+  }
+  function showStockEvents(codes: string[]) {
+    const { events, hit, miss } = byStocks(stories, codes)
+    limitList(codes.length > 0)
+    tab(false)
+    search('')
+    panels.toggle('left', false)
+    if (events.length) change(events[0].id, '', true)
+    show(isMobile() ? 'library' : null)
+    if (!isMobile())
+      tell(
+        codes.length
+          ? '已匹配 ' +
+              hit.length +
+              ' / ' +
+              codes.length +
+              ' 只自选股，' +
+              events.length +
+              ' 个事件' +
+              (miss.length ? '，' + miss.length + ' 只暂未覆盖' : '')
+          : '已清空自选股，保留事件关注',
+      )
+  }
+  async function stockClick() {
+    const codes = await writeStocks(stockSelected ? [] : [code], stockSelected ? [code] : [])
+    if (!codes) return
+    if (!stockSelected) {
+      limitList(true)
+      tab(false)
+      panels.toggle('left', false)
+      search('')
+    } else if (picksOnly && !codes.length) limitList(false)
+    else if (picksOnly) {
+      const rest = byStocks(stories, codes).events
+      if (rest.length && !rest.includes(story)) change(rest[0].id, '', true)
+    }
+    tell(stockSelected ? '已移出本机自选，事件关注保持不变' : '已加到本机自选，按代码自动归集事件')
+  }
+
+  function selectPicks() {
+    limitList(true)
+    search('')
+    if (!picked.events.includes(story) && picked.events.length) {
+      change(picked.events[0].id, '', true)
+      if (isMobile()) show('library')
+    }
+  }
   const matches = navList.filter((s) =>
-    [s.name, s.short, s.code, s.question, ...s.terms]
+    [s.name, s.short, s.code, s.question, stockAliases[s.code] ?? '', ...s.terms]
       .join(' ')
       .toLowerCase()
       .includes(query.toLowerCase().trim()),
@@ -263,7 +485,7 @@ function App({ archive }: { archive: Evidence[] }) {
   }, [])
   useEffect(() => {
     if (!toast) return
-    const id = setTimeout(() => tell(''), 3600)
+    const id = setTimeout(() => tell(''), 2400)
     return () => clearTimeout(id)
   }, [toast])
   useEffect(() => {
@@ -286,6 +508,15 @@ function App({ archive }: { archive: Evidence[] }) {
   }, [panel])
   useEffect(() => {
     if (invalid || page) return
+    if (outOfList) {
+      if (window.location.hash)
+        window.history.replaceState(
+          { picks: true },
+          '',
+          window.location.pathname + window.location.search,
+        )
+      return
+    }
     if (story.own || localShare || !playing) {
       const local = new URL(window.location.href)
       local.hash = story.own || localShare ? '' : currentShare.hash
@@ -293,13 +524,28 @@ function App({ archive }: { archive: Evidence[] }) {
       if (local.href !== window.location.href || localRecord !== window.history.state?.localRecord)
         window.history.replaceState({ returnLabel, localRecord }, '', local.href)
     }
-  }, [story.id, at, chosen?.id, playing, localShare, invalid, page, returnLabel])
+  }, [story.id, at, chosen?.id, playing, localShare, invalid, page, returnLabel, outOfList])
   useEffect(() => {
     document.title = page ? titles[page.view] + ' · 见微' : '见微 · 投资事件追踪'
     if (page) pageTitle.current?.focus({ preventScroll: true })
   }, [page?.view])
   useEffect(() => {
     function onHash() {
+      if (overlay.current && !window.history.state?.articlePopup) {
+        overlay.current = false
+        show(null)
+        requestAnimationFrame(() => sourceBefore.current?.focus({ preventScroll: true }))
+        return
+      }
+      const restored = chatFrames.current.get(window.history.state?.resumeChat)
+      comeBack.current = restored ?? null
+      chat(restored?.key ?? '')
+      if (restored)
+        requestAnimationFrame(() => {
+          document.querySelector('.messages')?.scrollTo(0, restored.top)
+          reader.current?.scrollTo(0, restored.right)
+          window.scrollTo(0, restored.pageStart)
+        })
       tell('')
       const next = readPage()
       if (next?.view === 'notices')
@@ -342,7 +588,21 @@ function App({ archive }: { archive: Evidence[] }) {
       window.history.replaceState({ ...window.history.state, privatePage }, '', url)
     } else {
       if (!page) {
-        window.history.replaceState({ ...window.history.state, following }, '', window.location.href)
+        const resumeChat = chatVisible ? crypto.randomUUID() : undefined
+        if (resumeChat) {
+          chatFrames.current.set(resumeChat, {
+            key: conversationKey,
+            top: document.querySelector('.messages')?.scrollTop ?? 0,
+            right: reader.current?.scrollTop ?? 0,
+            draft: document.querySelector<HTMLInputElement>('.composer input')?.value ?? '',
+            pageStart: window.scrollY,
+          })
+        }
+        window.history.replaceState(
+          { ...window.history.state, following, resumeChat },
+          '',
+          window.location.href,
+        )
       }
       window.history.pushState(
         {
@@ -442,6 +702,11 @@ function App({ archive }: { archive: Evidence[] }) {
       return { ...empty }
     })
     if (!result) return false
+    saveThreads({})
+    chat('')
+    limitList(false)
+    chatFrames.current.clear()
+    comeBack.current = null
     setRecordFilter('all')
     setRecordQuery('')
     if (story.own || chosen?.local || window.history.state?.localRecord) {
@@ -495,6 +760,8 @@ function App({ archive }: { archive: Evidence[] }) {
     if (has && following && id === story.id && next.follows.length) change(next.follows[0], '', true)
   }
   function change(id: string, r = '', keepTab = false) {
+    chat('')
+    if (!keepTab && !picked.events.some((s) => s.id === id)) limitList(false)
     leavePage()
     play(false)
     const note = ledger.extras.find((e) => e.id === r && e.story === id)
@@ -512,6 +779,7 @@ function App({ archive }: { archive: Evidence[] }) {
   }
   function go(i: number) {
     if (i < 0 || i >= points.length) return
+    chat('')
     play(false)
     setShared('')
     setTime(i === points.length - 1 ? '' : points[i].at)
@@ -536,8 +804,11 @@ function App({ archive }: { archive: Evidence[] }) {
     setFocus(e.id)
     if (e.askedAt) setTime(e.askedAt)
     reader.current?.scrollTo(0, 0)
-    if (window.matchMedia('(max-width: 1100px)').matches) show('evidence')
-    else show(null)
+    if (!panels.hasRight) show('evidence')
+    else {
+      panels.toggle('right', false)
+      show(null)
+    }
   }
   async function saved(draft: Draft, destination: string) {
     const next = await store((fresh) => {
@@ -564,6 +835,7 @@ function App({ archive }: { archive: Evidence[] }) {
     tell('已调整归属，请重新核对来源')
   }
   function dismiss() {
+    seedWith({})
     show(null)
     clear(false)
   }
@@ -573,6 +845,9 @@ function App({ archive }: { archive: Evidence[] }) {
       return
     }
     if (page) leavePage()
+    chat('')
+    panels.toggle('left', false)
+    if (!on) limitList(false)
     tab(on)
     search('')
     if (on) {
@@ -582,8 +857,22 @@ function App({ archive }: { archive: Evidence[] }) {
   const library = (
     <>
       <div className="library-title">
+        {panels.hasLeft && panels.rail('left')}
         <h2>{following ? '我的关注' : '事件库'}</h2>
-        <span>{navList.length}</span>
+        <span>{!panels.hasLeft ? '共 ' + navList.length + ' 个事件' : navList.length}</span>
+        <button className="pick-action" onClick={() => show('stocks')}>
+          {ledger.stocks?.length ? (
+            <>
+              <Settings2 />
+              管理自选
+            </>
+          ) : (
+            <>
+              <ListPlus />
+              导入自选
+            </>
+          )}
+        </button>
       </div>
       {following && (
         <button className="watch-entry" onClick={() => navigate({ view: 'watch' })}>
@@ -597,7 +886,7 @@ function App({ archive }: { archive: Evidence[] }) {
         <input
           value={query}
           aria-label="搜索公司或事件"
-          placeholder="搜索公司或事件"
+          placeholder="股票代码、简称或事件"
           onChange={(e) => search(e.target.value)}
         />
         {query && (
@@ -606,8 +895,35 @@ function App({ archive }: { archive: Evidence[] }) {
           </button>
         )}
       </label>
+      {!following && (
+        <>
+          <div className="pick-tabs" aria-label="事件范围">
+            <button
+              onClick={() => {
+                limitList(false)
+                search('')
+              }}
+              aria-pressed={!picksOnly}
+            >
+              全部
+            </button>
+            <button onClick={selectPicks} aria-pressed={picksOnly}>
+              自选股{ledger.stocks?.length ? ' ' + ledger.stocks.length : ''}
+            </button>
+            <small>本机 · 非实时</small>
+          </div>
+          {picksOnly && !!ledger.stocks?.length && (
+            <div className="pick-review">
+              已匹配 {picked.hit.length}/{ledger.stocks.length} 只 · {picked.events.length} 个事件
+            </div>
+          )}
+        </>
+      )}
       <div className="story-list">
-        {!matches.length && (
+        {picksOnly && !following && !ledger.stocks?.length && (
+          <NoPicks select={() => limitList(false)} edit={() => show('stocks')} />
+        )}
+        {!matches.length && (following || !picksOnly || !!query) && (
           <div className="empty">
             {following && !favorites.length ? (
               <>
@@ -636,16 +952,24 @@ function App({ archive }: { archive: Evidence[] }) {
           </div>
         )}
         {matches.map((s) => {
-          const selected = story.id === s.id
-          const per = all.filter((e) => e.story === s.id)
-          const latest = stepsFor(per, date + ' 23:59:59').at(-1)
-          const chosenAt = selected ? at : (latest?.at ?? date)
-          const datePrefix =
-            selected && (future || at !== latest?.at) ? '回放至 ' : following ? '末条 ' : ''
-          const d = selected ? decision : decide(per, date + ' 23:59:59')
+          const selected = displaySubject.id === s.id
+          const per = all.filter((e) => e.story === s.id && e.kind !== '提问')
+          const publicInfo = per.filter((r) => !r.local && !r.quarantined)
+          const fromChat =
+            selected && activeAnswer?.at && parseWall(activeAnswer.at) ? activeAnswer.at : ''
+          const reading = fromChat || (selected && (future || question?.askedAt)) ? fromChat || at : ''
+          const limit = reading || date + ' 23:59:59'
+          const last = atTime(s.own ? per : publicInfo, limit).at(-1)
+          const d = fromChat ? decide(publicInfo, limit) : selected ? decision : decide(per, limit)
+          const example = s.own ? s.question : questions[s.id]
+          const association =
+            picksOnly && !following && !ledger.stocks?.includes(s.code)
+              ? ledger.stocks?.find((c) => watches(s, c))
+              : undefined
           const star = ledger.follows.includes(s.id)
           return (
             <div className={'story-item ' + (selected ? 'on' : '')} key={s.id}>
+              <StockLink name={s.name} code={s.code} className="list-stock" />
               <button
                 aria-current={selected ? 'page' : undefined}
                 className="case-button"
@@ -653,21 +977,23 @@ function App({ archive }: { archive: Evidence[] }) {
                 onClick={() => change(s.id, '', true)}
               >
                 <strong>
-                  {s.name} <span>{s.short}</span>
+                  {s.short}
+                  <span className={'state ' + d.tone}>{d.status}</span>
                 </strong>
-                <span className={datePrefix ? 'case-info dated' : 'case-info'}>
-                  {s.code || '本机事件'}
-                  <i />
-                  <span>
-                    {datePrefix}
-                    {chosenAt.slice(0, 10)}
-                  </span>
+                <span className="case-example">{example}</span>
+                <span className="case-info">
+                  {reading
+                    ? (fromChat ? '问答截至 ' : '回放至 ') + reading
+                    : last
+                      ? (s.own ? '本机记录 ' : '公开披露 ') + last.published.slice(0, 10)
+                      : '该时点暂无已收录披露'}
+                  {!s.own && per.some((x) => x.local) ? ' · 另有本机线索' : ''}
                 </span>
-                <span className={'state ' + d.tone}>
-                  <i />
-                  {d.status}
-                  {s.own ? ' · 本机' : ''}
-                </span>
+                {association && (
+                  <small>
+                    关联 {association} · {s.links.find((link) => link.code === association)?.role}
+                  </small>
+                )}
               </button>
               <button
                 className={'icon star ' + (star ? 'star-on' : '')}
@@ -681,6 +1007,13 @@ function App({ archive }: { archive: Evidence[] }) {
           )
         })}
       </div>
+      {!following && picksOnly && (
+        <StockGaps
+          codes={picked.miss.filter((c) => !query || c.includes(query.toUpperCase().trim()))}
+          add={(c) => openIntake(c + ' ', c)}
+          edit={() => show('stocks')}
+        />
+      )}
       <div className="side-end">
         <button onClick={() => show('personal')}>
           <FolderOpen />
@@ -790,6 +1123,17 @@ function App({ archive }: { archive: Evidence[] }) {
           </button>
         </nav>
         <div className="tools">
+          {!portable && (
+            <a className="example-entry" href={hostAddress} target="_blank" rel="noreferrer">
+              问财 · 资讯接入示例
+            </a>
+          )}
+          {!page && !panels.hasLeft && (
+            <button className="mini drawer-link" onClick={() => show('library')} aria-label="切换事件">
+              <PanelLeft />
+              事件库
+            </button>
+          )}
           <button
             className="icon"
             aria-label="使用说明和判定规则"
@@ -799,11 +1143,13 @@ function App({ archive }: { archive: Evidence[] }) {
             <CircleHelp />
           </button>
           <i />
-          <button className="primary add" aria-label="AI 核对线索，添加线索" onClick={() => show('add')}>
+          <button
+            className="primary add"
+            aria-label="AI 核对线索，添加线索"
+            onClick={() => openIntake()}
+          >
             <Plus />
-            <span>
-              AI 核对<span className="wide-text">线索</span>
-            </span>
+            <span>添加线索</span>
           </button>
         </div>
       </header>
@@ -898,212 +1244,328 @@ function App({ archive }: { archive: Evidence[] }) {
           </div>
         </main>
       ) : (
-        <div className="workspace">
-          <aside className="library" aria-label="事件库">
-            {library}
+        <div className={'workspace ' + (panels.dragging ? 'dragging' : '')} style={panels.sizes}>
+          <aside
+            className={'library ' + (!panels.showLeft ? 'closed' : '')}
+            id="events-panel"
+            aria-label="事件库"
+          >
+            {panels.showLeft ? library : panels.hasLeft ? panels.rail('left') : null}
           </aside>
-          <main ref={primary} className="primary-pane" key={story.id}>
-            {returnLabel && (
-              <button className="event-back" onClick={back}>
-                <ArrowLeft />
-                返回{returnLabel}
-              </button>
-            )}
-            <div className="case-heading">
-              <div className="overline">
-                <button
-                  className="mini drawer-link"
-                  onClick={() => show('library')}
-                  aria-label="切换事件"
-                >
-                  <PanelLeft />
-                  事件库
-                  <ChevronRight />
-                </button>
-                <span className="ticker">{story.code || '自建'}</span>
-                <span className="stock-name">{story.name}</span>
-                <span className="divider" />
-                <span className="history">
-                  <History />
-                  {story.own ? '本机回放' : '历史回放'}
-                </span>
-                <div className="case-tools">
-                  <button
-                    className={'icon mobile-star ' + (record ? 'star-on' : '')}
-                    aria-label={record ? '取消关注本事件' : '关注本事件'}
-                    aria-pressed={record}
-                    onClick={() => favorite(story.id)}
-                  >
-                    <Star />
-                  </button>
-                  <button
-                    className="icon"
-                    aria-label="分享与导出"
-                    title="分享与导出"
-                    onClick={() => show('share')}
-                  >
-                    <Share2 />
-                  </button>
-                </div>
-              </div>
-              <h1 className={story.own ? '' : 'case-title'}>
-                {!story.own && story.question.includes('，')
-                  ? story.question.split('，').map((chunk, i, parts) => (
-                      <span key={i} className="title-phrase">
-                        {chunk}
-                        {i + 1 < parts.length ? '，' : ''}
-                      </span>
-                    ))
-                  : story.question}
-              </h1>
-              <div className="answer" aria-live="polite">
-                <h2 className={decision.tone}>
-                  {waiting ? (
-                    decision.expiry ? (
-                      <CalendarClock />
-                    ) : decision.tone === 'warning' ? (
-                      <AlertTriangle />
-                    ) : (
-                      <PauseCircle />
-                    )
+          {panels.bar('left')}
+          <main className="desk-center">
+            {outOfList ? (
+              <div className="empty no-selected">
+                <SearchX />
+                <h1>
+                  {picked.events.length
+                    ? '选择一条自选事件'
+                    : ledger.stocks?.length
+                      ? '自选股暂无匹配事件'
+                      : '还没有本机自选股'}
+                </h1>
+                <p>
+                  {picked.events.length
+                    ? '自选股清单已有变化。'
+                    : ledger.stocks?.length
+                      ? '当前档案没有这些股票的材料。未收录不代表没有新消息。'
+                      : '支持导入清单，按股票代码自动归集已收录事件。'}
+                </p>
+                <div>
+                  {picked.events.length ? (
+                    <button className="primary" onClick={() => change(picked.events[0].id, '', true)}>
+                      查看{picked.events[0].name}
+                    </button>
                   ) : (
-                    <CircleCheck className="checked" />
-                  )}
-                  <span>
-                    <span data-testid="status">{decision.status}</span>
-                    {lead?.id === 'se5' ? '，尾款待付' : ''}
-                  </span>
-                </h2>
-                <p data-testid="summary">{decision.summary}</p>
-              </div>
-              <div className="evidence-actions">
-                {lead && (
-                  <button className="mini" onClick={() => view(lead)}>
-                    <FileSearch />
-                    查看依据{lead.number && <span className="proof-number"> · {lead.number}</span>}
-                    <ChevronRight />
-                  </button>
-                )}
-                {decision.status === '证据冲突' && decision.affected && (
-                  <button className="mini" onClick={() => view(decision.affected!)}>
-                    <ArrowLeftRight />
-                    查看另一份依据
-                  </button>
-                )}
-                {comparisons.length > 0 && (
-                  <button className="mini" onClick={() => show('compare')}>
-                    <ArrowLeftRight />
-                    说法对照 {comparisons.length}
-                  </button>
-                )}
-                {compareSteps.length >= 2 && latestReadable && (
-                  <button className="mini compare-time" onClick={() => compare(story.id, at)}>
-                    <GitCompareArrows />
-                    时点对比
-                  </button>
-                )}
-                <span className="evidence-total">
-                  {vis.length} 份材料 · {rootGroups(vis).length} 组来源
-                </span>
-                {lead?.validThrough && <span className="quiet">有效至 {lead.validThrough}</span>}
-              </div>
-              {record && (
-                <div className="mark-row">
-                  {latestReadable && (
-                    <button
-                      className="mini"
-                      aria-pressed={recorded}
-                      onClick={() => remember(story.id, recorded ? null : latestReadable.at)}
-                    >
-                      <Bookmark />
-                      {recorded ? '已记到这里' : '记到这里'}
+                    <button className="primary" onClick={() => show('stocks')}>
+                      {ledger.stocks?.length ? '管理自选' : '导入自选'}
                     </button>
                   )}
-                  <button className="mini" onClick={() => navigate({ view: 'watch' })}>
-                    查看关注变化
-                    <ChevronRight />
+                  <button className="secondary" onClick={() => limitList(false)}>
+                    浏览全部事件
                   </button>
                 </div>
-              )}
-              {sharedItem && (
-                <button className="mini shared-item" onClick={() => view(sharedItem)}>
-                  <Link2 />
-                  查看分享材料 · {sharedItem.published.slice(5, 10).replace('-', '.')}{' '}
-                  {sharedItem.source}
-                  <ChevronRight />
-                </button>
-              )}
-              {question && (
-                <button className="mini saved-question" onClick={() => view(question)}>
-                  <History />
-                  <span>
-                    {question.askedAt ? '按提问时点回看 · ' + question.askedAt : '我的提问'}
-                    <br />
-                    {question.label}
-                  </span>
-                  <ChevronRight />
-                </button>
-              )}
-              {current && at !== current.at && (
-                <p className="cutoff-note">
-                  截至 {at}，{future ? '最近节点' : '档案末条'}为 {current?.at}。
-                  {!future && '此后进展未收录。'}
-                </p>
-              )}
-              {localCount > 0 && !story.own && (
-                <p className="local-note">
-                  <Info />
-                  {protectedClaim
-                    ? '存在相反的本机说法，未覆盖已核对的披露。'
-                    : '含 ' +
-                      localCount +
-                      ' 条本机线索。' +
-                      (latestPublic
-                        ? '公开材料截至 ' +
-                          latestPublic.published.slice(0, 10) +
-                          '，判断仅针对当时的事项。'
-                        : '本时点未收录公开材料。')}
-                </p>
-              )}
-              {current ? (
-                <Player
-                  cutoff={at}
-                  points={points}
-                  index={index}
-                  go={go}
-                  latest={() => go(points.length - 1)}
-                  playing={playing}
-                  play={() => {
-                    if (!playing && index === points.length - 1) go(0)
-                    play(!playing)
-                  }}
-                />
-              ) : (
-                <button className="mini" onClick={() => go(0)}>
-                  查看首条披露
-                  <ChevronRight />
-                </button>
-              )}
-            </div>
-            <Timeline
-              key={story.id + timing}
-              startOrigins={startOrigins}
-              rows={vis}
-              selected={chosen}
-              select={view}
-              points={points}
-              index={index}
-              jump={jump}
-              story={story}
-              openAudit={held && !future ? () => view(held) : undefined}
-            />
-          </main>
-          <aside className="reader" ref={reader} aria-label="原文核对">
-            {readerProps ? (
-              <Reader key={chosen?.id} {...readerProps} />
+              </div>
             ) : (
-              <div className="empty">请先选择一条有来源的材料。</div>
+              <Dialogue
+                key={story.id}
+                initialDraft={
+                  chatVisible && comeBack.current?.key === conversationKey ? comeBack.current.draft : ''
+                }
+                story={story}
+                stories={stories}
+                records={archive}
+                limit={chatLimit}
+                labelTime={latestPublic?.published ?? at}
+                thread={thread}
+                setThread={setThread}
+                open={chatVisible}
+                onOpen={enterChat}
+                onClose={exitChat}
+                viewProof={inspectProof}
+                onTimeline={toTimeline}
+                onNote={(text) => openIntake(text)}
+              >
+                <div ref={primary} className="primary-pane" key={story.id}>
+                  {returnLabel && (
+                    <button className="event-back" onClick={back}>
+                      <ArrowLeft />
+                      返回{returnLabel}
+                    </button>
+                  )}
+                  <div className="case-heading">
+                    <div className="overline">
+                      <StockLink name={story.name} code={story.code} className="issuer" />
+                      {code && (
+                        <button
+                          className="watch-stock"
+                          aria-label={stockSelected ? '从本机自选股移除' : '加入本机自选股'}
+                          aria-pressed={stockSelected}
+                          onClick={stockClick}
+                          title={stockSelected ? '从本机自选股移除' : '加入本机自选股'}
+                        >
+                          {stockSelected ? (
+                            <>
+                              <Check />
+                              已自选
+                            </>
+                          ) : (
+                            <>
+                              <Plus />
+                              加自选
+                            </>
+                          )}
+                        </button>
+                      )}
+                      <div className="case-tools">
+                        {stockHref(story.code, 'market') && (
+                          <>
+                            <StockLink name={story.name} code={story.code} className="market-action">
+                              行情
+                            </StockLink>
+                            <StockLink
+                              name={story.name}
+                              code={story.code}
+                              className="news-action"
+                              kind="news"
+                            >
+                              资讯
+                            </StockLink>
+                            <StockLink
+                              name={story.name}
+                              code={story.code}
+                              className="filing-action"
+                              kind="filings"
+                            >
+                              F10 公告
+                            </StockLink>
+                          </>
+                        )}
+                        <button
+                          className={'icon mobile-star ' + (record ? 'star-on' : '')}
+                          aria-label={record ? '取消关注本事件' : '关注本事件'}
+                          title={record ? '取消关注本事件' : '关注本事件'}
+                          aria-pressed={record}
+                          onClick={() => favorite(story.id)}
+                        >
+                          <Star />
+                          <span>{record ? '已关注' : '关注'}</span>
+                        </button>
+                        <button
+                          className="icon"
+                          aria-label="分享与导出"
+                          title="分享与导出"
+                          onClick={() => show('share')}
+                        >
+                          <Share2 />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="historical">
+                      <History />
+                      {story.own ? '本机回放' : future || question?.askedAt ? '历史回放' : '历史档案'}
+                      <span>
+                        {future || question?.askedAt
+                          ? '回放至 ' + at
+                          : '截至 ' + (latestPublic?.published ?? at).slice(0, 10)}
+                      </span>
+                      <small className="local-only">自选仅本机</small>
+                      {!panels.hasRight && chosen && (
+                        <button onClick={() => view(chosen)}>
+                          <PanelRight />
+                          看原文
+                        </button>
+                      )}
+                    </div>
+                    <h1 className={story.own ? '' : 'case-title'}>
+                      {!story.own && story.question.includes('，')
+                        ? story.question.split('，').map((chunk, i, parts) => (
+                            <span key={i} className="title-phrase">
+                              {chunk}
+                              {i + 1 < parts.length ? '，' : ''}
+                            </span>
+                          ))
+                        : story.question}
+                    </h1>
+                    <div className="answer" aria-live="polite">
+                      <h2 className={decision.tone}>
+                        {waiting ? (
+                          decision.expiry ? (
+                            <CalendarClock />
+                          ) : decision.tone === 'warning' ? (
+                            <AlertTriangle />
+                          ) : (
+                            <PauseCircle />
+                          )
+                        ) : (
+                          <CircleCheck className="checked" />
+                        )}
+                        <span>
+                          <span data-testid="status">{decision.status}</span>
+                          {lead?.id === 'se5' ? '，尾款待付' : ''}
+                        </span>
+                      </h2>
+                      <p data-testid="summary">{decision.summary}</p>
+                    </div>
+                    <div className="evidence-actions">
+                      {lead && (
+                        <button className="mini" onClick={() => view(lead)}>
+                          <FileSearch />
+                          查看依据{lead.number && <span className="proof-number"> · {lead.number}</span>}
+                          <ChevronRight />
+                        </button>
+                      )}
+                      {decision.status === '证据冲突' && decision.affected && (
+                        <button className="mini" onClick={() => view(decision.affected!)}>
+                          <ArrowLeftRight />
+                          查看另一份依据
+                        </button>
+                      )}
+                      {comparisons.length > 0 && (
+                        <button className="mini" onClick={() => show('compare')}>
+                          <ArrowLeftRight />
+                          说法对照 {comparisons.length}
+                        </button>
+                      )}
+                      {compareSteps.length >= 2 && latestReadable && (
+                        <button className="mini compare-time" onClick={() => compare(story.id, at)}>
+                          <GitCompareArrows />
+                          时点对比
+                        </button>
+                      )}
+                      <span className="evidence-total">
+                        {vis.length} 份材料 · {rootGroups(vis).length} 组来源
+                      </span>
+                      {lead?.validThrough && <span className="quiet">有效至 {lead.validThrough}</span>}
+                    </div>
+                    {record && (
+                      <div className="mark-row">
+                        {latestReadable && (
+                          <button
+                            className="mini"
+                            aria-pressed={recorded}
+                            onClick={() => remember(story.id, recorded ? null : latestReadable.at)}
+                          >
+                            <Bookmark />
+                            {recorded ? '已记到这里' : '记到这里'}
+                          </button>
+                        )}
+                        <button className="mini" onClick={() => navigate({ view: 'watch' })}>
+                          查看关注变化
+                          <ChevronRight />
+                        </button>
+                      </div>
+                    )}
+                    {sharedItem && (
+                      <button className="mini shared-item" onClick={() => view(sharedItem)}>
+                        <Link2 />
+                        查看分享材料 · {sharedItem.published.slice(5, 10).replace('-', '.')}{' '}
+                        {sharedItem.source}
+                        <ChevronRight />
+                      </button>
+                    )}
+                    {question && (
+                      <button className="mini saved-question" onClick={() => view(question)}>
+                        <History />
+                        <span>
+                          {question.askedAt ? '按提问时点回看 · ' + question.askedAt : '我的提问'}
+                          <br />
+                          {question.label}
+                        </span>
+                        <ChevronRight />
+                      </button>
+                    )}
+                    {current && at !== current.at && (
+                      <p className="cutoff-note">
+                        截至 {at}，{future ? '最近节点' : '档案末条'}为 {current?.at}。
+                        {!future && '此后进展未收录。'}
+                      </p>
+                    )}
+                    {localCount > 0 && !story.own && (
+                      <p className="local-note">
+                        <Info />
+                        {protectedClaim
+                          ? '存在相反的本机说法，未覆盖已核对的披露。'
+                          : '含 ' +
+                            localCount +
+                            ' 条本机线索。' +
+                            (latestPublic
+                              ? '公开材料截至 ' +
+                                latestPublic.published.slice(0, 10) +
+                                '，判断仅针对当时的事项。'
+                              : '本时点未收录公开材料。')}
+                      </p>
+                    )}
+                    {current ? (
+                      <Player
+                        cutoff={at}
+                        points={points}
+                        index={index}
+                        go={go}
+                        latest={() => go(points.length - 1)}
+                        playing={playing}
+                        play={() => {
+                          if (!playing && index === points.length - 1) go(0)
+                          play(!playing)
+                        }}
+                      />
+                    ) : (
+                      <button className="mini" onClick={() => go(0)}>
+                        查看首条披露
+                        <ChevronRight />
+                      </button>
+                    )}
+                  </div>
+                  <Timeline
+                    key={story.id + timing}
+                    startOrigins={startOrigins}
+                    rows={vis}
+                    selected={chosen}
+                    select={view}
+                    points={points}
+                    index={index}
+                    jump={jump}
+                    story={story}
+                    openAudit={held && !future ? () => view(held) : undefined}
+                  />
+                </div>
+              </Dialogue>
             )}
+          </main>
+          {panels.bar('right')}
+          <aside
+            className={'reader ' + (panels.showRight ? '' : 'closed')}
+            id="evidence-panel"
+            ref={reader}
+            aria-label="原文核对"
+          >
+            {panels.hasRight && panels.rail('right')}
+            {panels.showRight &&
+              (outOfList ? (
+                <p className="empty proof-empty">选择有材料的事件后，可在此核对原文。</p>
+              ) : (
+                proofContent()
+              ))}
           </aside>
         </div>
       )}
@@ -1115,12 +1577,23 @@ function App({ archive }: { archive: Evidence[] }) {
       )}
       {panel === 'help' && (
         <Dialog title="使用说明与判定规则" onClose={dismiss}>
-          <Help archive={archive} />
+          <Help archive={archive} integration={hostAddress} />
         </Dialog>
+      )}
+      {panel === 'stocks' && (
+        <StockPicker
+          stories={stories}
+          stocks={ledger.stocks ?? []}
+          save={writeStocks}
+          apply={showStockEvents}
+          close={() => show(isMobile() ? 'library' : null)}
+        />
       )}
       {panel === 'add' && (
         <Dialog title="AI 核对线索" onClose={dismiss} size="intake">
           <Intake
+            initialText={seed.text}
+            initialCode={seed.code}
             all={all}
             stories={stories}
             replay={
@@ -1158,9 +1631,13 @@ function App({ archive }: { archive: Evidence[] }) {
           {library}
         </Dialog>
       )}
-      {panel === 'evidence' && readerProps && (
-        <Dialog title="原文核对" onClose={dismiss} size="source-dialog">
-          <Reader key={chosen?.id} modal {...readerProps} />
+      {panel === 'evidence' && (chatVisible || readerProps) && (
+        <Dialog
+          title={chatVisible ? '回答出处' : '原文核对'}
+          onClose={closeEvidence}
+          size="source-dialog"
+        >
+          {proofContent(true)}
         </Dialog>
       )}
       {panel === 'share' && (
@@ -1225,7 +1702,10 @@ function App({ archive }: { archive: Evidence[] }) {
               {ledger.extras.some((e) => e.kind === '提问') &&
                 '、' + ledger.extras.filter((e) => e.kind === '提问').length + ' 条提问'}
             </h3>
-            <p className="quiet">个人记录只在本机浏览器保存。选择线索可补充来源、调整归属或删除。</p>
+            <p className="quiet">
+              个人记录只在本机浏览器保存。选择线索可补充来源、调整归属或删除。
+              {ledger.stocks?.length ? '导出与清空将包括 ' + ledger.stocks.length + ' 只自选代码。' : ''}
+            </p>
             <button className="mini personal-all" onClick={() => navigate({ view: 'records' })}>
               <ListFilter />
               管理全部记录
@@ -1250,7 +1730,7 @@ function App({ archive }: { archive: Evidence[] }) {
               ))}
             <button
               className="secondary"
-              disabled={!ledger.extras.length && !favorites.length}
+              disabled={!ledger.extras.length && !favorites.length && !ledger.stocks?.length}
               onClick={() =>
                 saveText('见微-个人记录.json', JSON.stringify(ledger, null, 2), 'application/json')
               }
@@ -1273,7 +1753,7 @@ function App({ archive }: { archive: Evidence[] }) {
             ) : (
               <button
                 className="secondary danger"
-                disabled={!ledger.extras.length && !favorites.length}
+                disabled={!ledger.extras.length && !favorites.length && !ledger.stocks?.length}
                 onClick={() => clear(true)}
               >
                 <Trash2 />

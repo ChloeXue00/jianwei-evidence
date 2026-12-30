@@ -1,3 +1,4 @@
+import { StockLink } from '../components/Stock'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -122,7 +123,8 @@ function Preview({
         </span>
       </div>
       <p className="notice-page-meta">
-        {company.name}　{company.code}　/　{row.number}
+        <StockLink name={company.name} code={company.code} />
+        　/　{row.number}
       </p>
       <h2>{row.title}</h2>
       <dl className="notice-page-dates">

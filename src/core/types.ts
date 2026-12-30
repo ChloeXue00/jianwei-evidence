@@ -90,6 +90,8 @@ export interface Story {
   own?: boolean
 }
 export interface Ledger {
+  /** Securities chosen on this device. Subscribing to individual events is separate. */
+  stocks?: string[]
   revision?: number
   marks?: Record<string, string>
   follows: string[]

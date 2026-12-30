@@ -14,6 +14,7 @@ import type { Evidence, Story } from '../core/types'
 import { sources, kindLabel } from '../core/engine'
 import { pageFor } from '../core/data'
 import { clockTime } from '../core/time'
+import { StockLink } from './Stock'
 import { OutLink, Grade, Marked } from './Shared'
 
 export interface ReaderProps {
@@ -31,6 +32,7 @@ export interface ReaderProps {
   onAmend: (e: Evidence) => void
   onCompare?: () => void
   modal?: boolean
+  reference?: string
 }
 export function Reader({
   item: e,
@@ -47,6 +49,7 @@ export function Reader({
   onAmend,
   onCompare,
   modal,
+  reference,
 }: ReaderProps) {
   const page = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -76,24 +79,43 @@ export function Reader({
               : '相关材料'
   // Both fields are from the same original document. Reading a payment
   // question should show the unpaid amount without opening a second panel.
+  const requested =
+    reference && (reference === e.quote || e.also?.includes(reference)) ? reference : undefined
   const priority =
-    e.id === 'se4'
+    requested ??
+    (e.id === 'se4'
       ? e.also?.find((q) => q.includes('第二笔转让价款'))
       : e.id === 'se5'
         ? e.also?.find((q) => q.includes('尚需'))
         : e.role === 'update' && status.startsWith('已到期')
           ? e.also?.find((q) => q.includes('实施期限'))
-          : undefined
-  const cited = priority
-    ? {
-        ...e,
-        quote: priority,
-        mark: e.id === 'se4' ? '57.5亿元' : e.id === 'se5' ? '34.50亿元' : '12个月内',
-      }
-    : e
-  const otherQuotes = priority
-    ? [...(e.id === 'se4' ? [] : [e.quote]), ...(e.also ?? []).filter((q) => q !== priority)]
-    : e.also
+          : undefined)
+  const selectedPage = pageFor(e, priority)
+  const cited =
+    priority && priority !== e.quote
+      ? {
+          ...e,
+          quote: priority,
+          mark:
+            [
+              '6.85亿美元',
+              '递延所得税资产',
+              '57.5亿元',
+              '34.50亿元',
+              '12个月内',
+              '不属实',
+              '交割日',
+              '股权转让款',
+              '未接受',
+              '已删除',
+            ].find((token) => priority.includes(token)) ?? priority.slice(0, 22),
+        }
+      : e
+  const otherQuotes = requested
+    ? [e.quote, ...(e.also ?? [])].filter((q) => q !== requested)
+    : priority
+      ? [...(e.id === 'se4' ? [] : [e.quote]), ...(e.also ?? []).filter((q) => q !== priority)]
+      : e.also
   const reason =
     !basis && lead && e.grade !== 'A' && !e.local && !e.quarantined ? '不替代当前依据。' : ''
   const context = (
@@ -107,7 +129,9 @@ export function Reader({
         <p>
           {basis && !e.local && e.role === 'deny'
             ? '否认范围限于本次传言，不能推断公司没有机器人业务。'
-            : e.detail}{' '}
+            : e.role === 'reported-deny' && !visible.some((r) => r.role === 'deny')
+              ? '这份材料是媒体转述，当前时点尚未收录澄清公告原件。'
+              : e.detail}{' '}
           {reason}
         </p>
         {prior && (
@@ -176,7 +200,7 @@ export function Reader({
         </h2>
         <OutLink item={e} quote={cited.quote} />
       </div>
-      {(modal || later || !basis || e.role === 'forecast' || e.local || conflict) && (
+      {((modal && !reference) || later || !basis || e.role === 'forecast' || e.local || conflict) && (
         <div className={'read-context' + (later || conflict ? ' read-caution' : '')}>
           <div>
             {e.askedAt ? '提问时点' : '截至'} {at} <strong>{version}</strong>
@@ -216,6 +240,10 @@ export function Reader({
       )}
       {e.kind !== '提问' && (
         <dl className="metadata">
+          <div className="source-headline">
+            <dt>{e.number ? '公告名称' : '原文标题'}</dt>
+            <dd>{e.title}</dd>
+          </div>
           <div>
             <dt>{e.grade === 'A' ? '发布主体' : '材料来源'}</dt>
             <dd>
@@ -236,10 +264,6 @@ export function Reader({
               <dd>{e.number}</dd>
             </div>
           )}
-          <div>
-            <dt>{e.number ? '公告名称' : '原文标题'}</dt>
-            <dd>{e.title}</dd>
-          </div>
         </dl>
       )}
       <div className="quote" key={e.id}>
@@ -248,12 +272,16 @@ export function Reader({
           {e.kind === '提问' ? e.quote : <Marked item={cited} />}
           <span aria-hidden>”</span>
         </blockquote>
-        {e.id === 'se4' && priority && <p className="same-filing">{e.quote}</p>}
+        {!requested && e.id === 'se4' && priority && <p className="same-filing">{e.quote}</p>}
         <div className="quote-controls">
           <div className="quote-location">
-            {e.kind === '提问' ? '个人提问 · 不计入材料和来源' : e.location}
+            {e.kind === '提问'
+              ? '个人提问 · 不计入材料和来源'
+              : selectedPage && selectedPage !== e.page
+                ? '第 ' + selectedPage + ' 页 · 同一公告补充原文'
+                : e.location}
           </div>
-          {otherQuotes && (
+          {!!otherQuotes?.length && (
             <details className="more">
               <summary>
                 <ChevronRight />
@@ -275,72 +303,102 @@ export function Reader({
         </div>
       </div>
       {context}
-      <div className="clocks">
-        <dl>
-          {e.validThrough && (
+      {e.number === '2025-093' && story.id === 'sanhua-order' && !e.local && (
+        <a
+          className="mini backup-source"
+          href="https://notice.10jqka.com.cn/api/pdf/ea6b9e5c19439d97.pdf#page=1"
+          referrerPolicy="no-referrer"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          同花顺公告原件 · 第 1 页 <ChevronRight />
+        </a>
+      )}
+      <details className="reader-fold" open={e.local || undefined}>
+        <summary>
+          <ChevronRight />
+          时间口径{' '}
+          <span>
+            {e.recordedOnly
+              ? '披露时间待补'
+              : e.quarantined
+                ? '页面标时 ' + e.published
+                : '披露 ' + e.published}
+          </span>
+        </summary>
+        <div className="clocks">
+          <dl>
+            {e.validThrough && (
+              <div>
+                <dt>有效至</dt>
+                <dd>{e.validThrough}</dd>
+              </div>
+            )}
             <div>
-              <dt>有效至</dt>
-              <dd>{e.validThrough}</dd>
+              <dt>
+                {e.role === 'deny' && !e.local
+                  ? '公告落款'
+                  : e.occurred?.includes('年度')
+                    ? '报告期间'
+                    : '事件发生'}
+              </dt>
+              <dd>{e.occurred || '未核实'}</dd>
             </div>
-          )}
-          <div>
-            <dt>
-              {e.role === 'deny' && !e.local
-                ? '公告落款'
-                : e.occurred?.includes('年度')
-                  ? '报告期间'
-                  : '事件发生'}
-            </dt>
-            <dd>{e.occurred || '未核实'}</dd>
+            <div>
+              <dt>{e.quarantined ? '页面标时' : '对外披露'}</dt>
+              <dd>{e.recordedOnly ? '待补' : e.published}</dd>
+            </div>
+            <div>
+              <dt>{e.local ? '本机录入' : '数据抓取'}</dt>
+              <dd>{clockTime(e.capturedAt)}</dd>
+            </div>
+            <div>
+              <dt>记录更新</dt>
+              <dd>{clockTime(e.updatedAt)}</dd>
+            </div>
+          </dl>
+          <div className="clock-note">
+            <Info />
+            {e.timeNote || '均为北京时间。抓取和整理时间不参与历史披露排序。'}
           </div>
-          <div>
-            <dt>{e.quarantined ? '页面标时' : '对外披露'}</dt>
-            <dd>{e.recordedOnly ? '待补' : e.published}</dd>
-          </div>
-          <div>
-            <dt>{e.local ? '本机录入' : '数据抓取'}</dt>
-            <dd>{clockTime(e.capturedAt)}</dd>
-          </div>
-          <div>
-            <dt>记录更新</dt>
-            <dd>{clockTime(e.updatedAt)}</dd>
-          </div>
-        </dl>
-        <div className="clock-note">
-          <Info />
-          {e.timeNote || '均为北京时间。抓取和整理时间不参与历史披露排序。'}
         </div>
-      </div>
-      <section className="assets">
-        <h3>关联标的</h3>
-        {related.map((l) => {
-          const basis = visible.find((r) => r.id === l.basis)!
-          return (
-            <details key={l.name + l.code}>
-              <summary>
-                <strong>{l.name}</strong>
-                <span>{l.code || l.role}</span>
-                <ChevronRight />
-              </summary>
-              <p>
-                {l.code ? l.role + '。' : ''}
-                {l.detail}
-              </p>
-              <button className="mini" onClick={() => select(basis)}>
-                核对关系出处
-                <ChevronRight />
-              </button>
-            </details>
-          )
-        })}
-        {!related.length && (
-          <p className="quiet">
-            {story.own
-              ? story.name + ' ' + story.code + ' · 本机手动指定，关联待核。'
-              : '此时点缺少关联材料。'}
-          </p>
-        )}
-      </section>
+      </details>
+      <details className="reader-fold related">
+        <summary>
+          <ChevronRight />
+          关联标的<span>{related.length ? related.length + ' 个' : '尚待核对'}</span>
+        </summary>
+        <section className="assets">
+          {related.map((l) => {
+            const basis = visible.find((r) => r.id === l.basis)!
+            return (
+              <details key={l.name + l.code}>
+                <summary>
+                  <strong>{l.name}</strong>
+                  <span>{l.code || l.role}</span>
+                  <ChevronRight />
+                </summary>
+                <p>
+                  {l.code ? l.role + '。' : ''}
+                  {l.detail}
+                </p>
+                {!!l.code && <StockLink name={l.name} code={l.code} className="mini asset-trend" />}
+                <button className="mini" onClick={() => select(basis)}>
+                  核对关系出处
+                  <ChevronRight />
+                </button>
+              </details>
+            )
+          })}
+          {!related.length && (
+            <p className="quiet">
+              {story.own
+                ? story.name + ' ' + story.code + ' · 本机手动指定，关联待核。'
+                : '此时点缺少关联材料。'}
+            </p>
+          )}
+        </section>
+      </details>
       <details className="footnote">
         <summary>
           证据等级与文件记录 <ChevronDown />
