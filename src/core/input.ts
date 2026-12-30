@@ -69,7 +69,8 @@ export function addLocal(
   const clean = d.text.trim()
   const err = restricted([clean, d.source, d.name, d.code, d.short, d.url].join(' '))
   if (err) throw Error(err)
-  if (clean.length > 3000 || normalize(clean).length < 6) throw Error('请填写 6 至 3,000 字的有效原文。')
+  const bookmark = d.kind === '提问' && !!s && !s.own && !!d.askedAt
+  if (clean.length > 3000 || normalize(clean).length < (bookmark ? 1 : 6)) throw Error('请填写有效的原文，普通线索需要 6 至 3,000 字。')
   const published = d.published || wall(editing ? new Date(editing.capturedAt) : stamp)
   if (!parseWall(published) || published > wall(stamp))
     throw Error('请填写有效的披露时间，不能晚于现在。')
@@ -87,7 +88,7 @@ export function addLocal(
     )
   )
     throw Error('本机已有同名事件，请从归档列表选择。')
-  if (d.askedAt && !parseWall(d.askedAt)) throw Error('请确认提问的核对时点。')
+  if (d.askedAt && (!parseWall(d.askedAt) || d.askedAt>wall(stamp))) throw Error('请确认提问的核对时点。')
   if (d.checked && !confirmable(d)) throw Error('请先补充发布主体、披露时间及原文链接。')
   if (!editing && base.extras.length >= 150) throw Error('已达本机 150 条上限，请先导出并清理线索。')
   if ([d.name, d.code, d.short, d.source].some((x) => x.length > 80) || d.url.length > 1500)
@@ -107,7 +108,8 @@ export function addLocal(
     comparisons: [],
   }
   const existing = all.filter((e) => e.story === dest.id && !e.quarantined && e.id !== editing?.id)
-  if (existing.some((e) => quoteKey(clean) === quoteKey(e.quote)))
+  if (existing.some((e) => quoteKey(clean) === quoteKey(e.quote) &&
+    !(bookmark && e.kind==='提问' && !!e.askedAt && e.askedAt !== d.askedAt)))
     throw Error('此段原话已归档，不重复计入。')
   const replaced = existing.find((e) => e.id === d.replaceId)
   if (
@@ -170,12 +172,15 @@ export function addLocal(
     },
   }
 }
+import { joinPDFPages } from './extractFields.ts'
+
 export async function readPDF(file: File, records: Evidence[]) {
   if (file.size > 10 * 1024 * 1024) throw Error('PDF 超过 10 MB，请另存关键页面或直接粘贴原文。')
   const bytes = await file.arrayBuffer()
   if (new TextDecoder().decode(bytes.slice(0, 5)) !== '%PDF-') throw Error('文件没有有效的 PDF 文件头。')
   const hash = await digest(bytes)
   const existing = records.find((r) => !r.local && r.format === 'PDF' && r.sha256 === hash)
+  if (existing?.quarantined) throw Error('这份文件的版本时间尚未核清，不能作为已核验原件。')
   if (existing) return { existing }
   if (portable) throw Error('离线版仅核对已收录原件指纹。请粘贴关键原句，或使用网页版提取新 PDF。')
   const [pdf, { default: worker }] = await Promise.all([
@@ -195,24 +200,29 @@ export async function readPDF(file: File, records: Evidence[]) {
     const pieces: string[] = []
     for (let i = 1; i <= Math.min(6, doc.numPages); i++) {
       const page = await doc.getPage(i)
-      const content = await page.getTextContent()
-      pieces.push(
-        content.items
-          .map((i) => ('str' in i ? i.str : ''))
-          .join('')
-          .replace(/\s+/g, ' ')
-          .trim(),
-      )
-      page.cleanup()
+      try {
+        const content = await page.getTextContent()
+        pieces.push(
+          content.items
+            .map((item) => ('str' in item ? item.str + (item.hasEOL ? '\n' : '') : ''))
+            .join('')
+            .replace(/[^\S\n]+/g, ' ')
+            .replace(/\n+/g, '\n')
+            .trim(),
+        )
+      } finally {
+        page.cleanup()
+      }
     }
-    const text = pieces
-      .join('\n')
-      .replace(/本公司及?董事会全体成员保证[^。]{1,130}。/g, '')
-      .replace(/本公司董事会及全体董事保证[^。]{1,130}。/g, '')
-      .replace(/特此公告。[\s\S]*$/g, '特此公告。')
-      .slice(0, 3000)
-    if (normalize(text).length < 10) throw Error('无可复制文字。扫描件请先提取文字再粘贴。')
-    return { text, pages: doc.numPages }
+    return { ...joinPDFPages(pieces, doc.numPages), pages: doc.numPages }
+  } catch (e) {
+    if (e instanceof Error && e.name === 'PasswordException') {
+      throw Error('PDF 有密码保护。请在自己的设备上打开原件，复制关键原句后粘贴。')
+    }
+    if (e instanceof Error && e.name === 'InvalidPDFException') {
+      throw Error('PDF 无效或已损坏。请重新下载原件，或直接粘贴可复制的文字。')
+    }
+    throw e
   } finally {
     await task.destroy()
   }

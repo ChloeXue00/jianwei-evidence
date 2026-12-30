@@ -1,0 +1,115 @@
+.fields-preview {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--sub);
+}
+.fields-preview summary {
+  min-height: 34px;
+  color: var(--link);
+}
+.fields-preview summary small {
+  color: var(--quiet);
+  margin-left: 3px;
+  font-size: 12px;
+}
+.fields-preview[open] {
+  margin-bottom: 16px;
+}
+.fp-proof {
+  background: var(--soft);
+  padding: 8px 12px 11px;
+  border-radius: 5px;
+  text-align: left;
+}
+.fp-byline {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.fp-byline button,
+.fp-more {
+  color: var(--link);
+  font-size: 13px;
+  min-height: 32px;
+}
+.fp-byline b {
+  font-weight: 580;
+}
+.fp-fragment {
+  position: relative;
+  color: var(--ink);
+  white-space: pre-wrap;
+  max-height: 9em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.fp-fragment mark {
+  background: #ffe7a4;
+  color: var(--ink);
+}
+.fields-preview p {
+  font-size: 13px;
+  margin: 8px 0;
+}
+.fields-preview .fp-warn {
+  color: var(--gold);
+}
+.fp-options {
+  max-height: 220px;
+  overflow: auto;
+}
+.fp-options button {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  color: var(--ink);
+  font-size: 14px;
+  text-align: left;
+  gap: 12px;
+  padding: 7px 10px;
+  min-height: 38px;
+  border-bottom: 1px solid var(--rule);
+}
+.fp-options button small {
+  font-size: 12px;
+  min-width: 51px;
+  flex: none;
+}
+.fp-options button span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.fp-options button[aria-pressed='true'],
+.fp-options button:hover {
+  color: var(--link);
+  background: var(--tint);
+}
+.fp-options button[aria-pressed='true'] small {
+  color: inherit;
+}
+.fp-more {
+  display: block;
+  margin: 5px auto 2px;
+}
+@media (max-width: 490px) {
+  .fp-options button {
+    gap: 5px;
+    padding-inline: 5px;
+  }
+  .fp-options button small {
+    min-width: 45px;
+  }
+}
+.intake-body .intake-cut {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}

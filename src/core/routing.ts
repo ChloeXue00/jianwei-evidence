@@ -34,7 +34,7 @@ const detectors: Record<string, Profile> = {
   'seres-yinwang': {
     alias: /赛力斯|seres/,
     topic:
-      /引望.*(?:股权|持股|入股|收购|认购|交易|款|交割|过户|工商|协议|支付|对价|受让|入资)|(?:投资|入股|购买|买下|收购|受让|认购).*引望|华为.*(?:股权|对价|转让款|尾款)|(?:购买|收购)华为子公司(?:的)?权益款|115亿|575亿|345亿/,
+      /引望.*(?:股权|持股|入股|收购|认购|交易|款|交割|过户|工商|协议|支付|对价|受让|入资)|(?:投资|入股|购买|买下|收购|受让|认购).*引望|华为.*(?:股权|对价|转让款|尾款)|(?:购买|收购)华为子公司(?:的)?权益款|\d+亿/,
     related: /引望|股权款|收购款|收购价|工商登记|转让款|股权转让|出资|交易款|股份转让/,
     outside:
       /商标|工厂|销量|回购|分红|增持|年报|任命|董事变更|换届|人事|新任|高管|股权激励|阿维塔|长安汽车|再投|追加|新一轮|增资扩股|软件授权|软件采购|技术许可|专利许可|运维协议|服务合同/,
@@ -93,6 +93,17 @@ function unresolvedBuyer(text: string) {
   // Check the named party around the transaction verb instead of maintaining
   // a list of all possible manufacturers. Keep anonymous descriptions as clues.
   const t = text
+    // Named media in a comparison are speakers, not trading parties.
+    .replace(
+      /(?:财联社|天天基金|同花顺(?:财经)?|澎湃(?:新闻)?|第一财经|证券时报|界面新闻|每日经济新闻)(?:与|和|跟|及)(?:财联社|天天基金|同花顺(?:财经)?|澎湃(?:新闻)?|第一财经|证券时报|界面新闻|每日经济新闻)(?:的|(?:报道|转述|提到)(?:的)?|(?=都))/g,
+      ' ',
+    )
+    // “把对方的回复写成否认给…” introduces reported speech, not a new buyer.
+    // Preserve any explicitly named subject following that switch of speaker.
+    .replace(
+      /(?:回应|答复|回答|回复|表态)(?:写成|解读为|理解为|说成)(?:否认|确认|承认)(?=(?:曾|已)?(?:向|给))/,
+      ' ',
+    )
     .replace(/(?:价值|约|高达|共计)?\d+(?:亿|万|千万|百万)(?:美|人民)?元/g, '')
     .replace(
       /浙江三花智能控制股份有限公司|三花智能控制|三花智控|三花控股|三花|sanhua|002050(?:sz)?|0?2050hk/g,
@@ -163,7 +174,7 @@ export function transactionIssue(
         t,
       )
     )
-      return '澄清范围只涉及当时的大额订单传言，无法据此判断其他业务或全部合作。'
+      return '这组材料无法判断其他业务或全部合作。请具体说明是哪一笔订单。'
     const claim = /(?:签|接[到下获了]?|拿[下到]|获|下单|供货|收[到获]|确认|订购|采购|订单|大单)/.test(t)
     const past = /(?:当年|去年|当时|旧闻|旧传闻|当初|往年|之前那|旧消息|2025年10月)/.test(t)
     const originalDate = original.normalize('NFKC')
@@ -172,9 +183,11 @@ export function transactionIssue(
       at.slice(0, 10) > '2025-10-27' &&
       !/(?:截[至止]|回放|回到|站在|按.{0,6}\d{4}|以前|之前)/.test(originalDate)
     if (claim && !past && (recent || offPeriod || /(?:202[6-9]|203\d)年/.test(t)))
-      return '这条新消息暂无法核实。档案只涉及 2025 年 10 月的订单传闻，不能用当时的澄清判断新订单。'
+      return '这条新消息暂无法核实。不能用过往的材料判断另一笔订单。'
     const amounts = orderAmounts(t)
-    const headline = rows.some((e) => e.id === 'jie' && !e.local && !e.quarantined)
+    const headline =
+      amounts.includes('headline') &&
+      rows.some((e) => e.story === id && !e.local && !e.quarantined && isHeadline(e.title))
     if (amounts.some((a) => a === 'unverified' || (a === 'headline' && !headline)))
       return '金额或币种不同，或缺少明确单位。请核对原文，暂不归到同一笔订单。'
   }
@@ -184,11 +197,38 @@ export function transactionIssue(
         t,
       )
     )
-      return '这份档案只记录赛力斯受让引望 10% 股权。所问交易的方向、权利或轮次不同。'
-    const stake =
-      /(?:引望(?:公司)?(?:的)?|收购|购买|受让|持有)(\d+(?:\.\d+)?)%(?:的)?(?:股权|股份|权益)/.exec(t)
-    if (stake && Number(stake[1]) !== 10)
-      return '本次交易对应引望 10% 股权，不能据此核实另一比例的交易。'
+      return '所问交易的方向、权利或轮次不同。请核对交易对象。'
+    const originals = () =>
+      rows
+        .filter((e) => e.story === id && e.grade === 'A' && !e.local && !e.quarantined)
+        .flatMap((e) => [e.quote, ...(e.also ?? [])])
+    const stakes = Array.from(t.matchAll(/(\d+(?:\.\d+)?)%/g), (m) => Number(m[1]))
+    if (stakes.length) {
+      const visible = originals().flatMap((q) =>
+        Array.from(q.normalize('NFKC').matchAll(/(\d+(?:\.\d+)?)\s*%(?:的)?(?:股权|股份|权益)/g), (m) =>
+          Number(m[1]),
+        ),
+      )
+      if (stakes.some((n) => !visible.includes(n)))
+        return '这个股权比例缺少对应原句。请核对本次交易的披露。'
+    }
+    // A sum without an identified transaction is usable for routing only
+    // if the original amount AND its unit occur in a visible agreement.
+    if (!/引望|华为/.test(t) && /\d+(?:\.\d+)?亿/.test(t)) {
+      const amounts = Array.from(t.matchAll(/(\d+(?:\.\d+)?)亿(?!美元|美金|港币|港元|欧元)/g), (m) =>
+        Number(m[1]),
+      )
+      const visible = originals().flatMap((q) =>
+        Array.from(q.matchAll(/([\d.]+)亿元/g), (m) => Number(m[1])),
+      )
+      if (
+        !amounts.length ||
+        amounts.some((n) => !visible.includes(n)) ||
+        /贷款|融资|借款|订单|货款|营收|利润|成本|销售|采购|分成|保费|股息|红利/.test(t) ||
+        !/投资|入股|股权|收购|受让|转让|对价|付款|支付|付清|尾款|结清|交易|款项/.test(t)
+      )
+        return '不能只凭这个金额确认交易，请补充交易对象。'
+    }
   }
   if (
     id === 'guoke-buyback' &&
@@ -196,18 +236,18 @@ export function transactionIssue(
       t,
     )
   )
-    return '档案只覆盖 2024 年启动的回购方案。所问的新方案需另找披露。'
+    return '所问的新回购方案需另找披露，不能沿用这组材料。'
   if (
     id === 'lin-earnings' &&
     /单体|母公司(?:的)?(?:利润表|财务报表|报表|单独|单家|口径|本部|自身|净利润)|子公司|个别报表|合并净利润|少数股东损益/.test(
       t,
     )
   )
-    return '这组资料对照 2025 年合并口径的归母净利润，无法回答其他报表口径。'
+    return '这组材料只核对归母净利润，无法回答其他报表口径。'
   return ''
 }
 function amountQuestion(t: string) {
-  return /特斯拉|tesla/.test(t) && /685亿美元/.test(t) && /公告|金额|提到|披露|写了/.test(t)
+  return /特斯拉|tesla/.test(t) && /\d+亿美元/.test(t) && /公告|金额|提到|披露|写了/.test(t)
 }
 export function scopeIssue(id: string, t: string) {
   if (id === 'sanhua-order') {
@@ -219,7 +259,7 @@ export function scopeIssue(id: string, t: string) {
       return '本档案只核对这笔订单传闻，未收录所问的其他机器人事项。'
     if (unresolvedBuyer(t)) return '问题中的交易对手与档案所述不一致或无法核实，请先确认是否同一笔订单。'
     if (!orderAction.test(t) && !background.test(t) && !amountQuestion(t))
-      return '机器人属于同一主题，还缺少订单或采购线索，暂不套用澄清公告。'
+      return '还缺少订单或采购线索，不能只凭机器人主题归为同一笔交易。'
   }
   if (id === 'seres-yinwang') {
     if (
@@ -227,9 +267,9 @@ export function scopeIssue(id: string, t: string) {
       /(?:技术|研发|服务|采购|销售|供应|合作|设备|零部件|咨询|技术开发|授权|租赁|许可|借款|专利|技术转让|合作框架|供货|工程|运维|履约|分红|贷款|项目|联合开发|代工|广告)(?:服务|采购|开发|合作|转让|项目|框架|借款|咨询|设计|尾)?(?:协议|合同|费|款|订单|成本|支出|货款)|货款|设备|联合研发|技术服务|研发合作|销售收入|货物买卖|技术合作|合作协议/.test(
         t,
       ) ||
-      !/引望|华为|115亿|345亿|575亿/.test(t) ||
+      !/引望|华为|\d+亿/.test(t) ||
       (/引望/.test(t) &&
-        !/(?:股[份权]|转让|持股|入股|权益|对价|过户|交割|投资|受让|收购|认购|买下|买引望|购买引望|交易|入资|工商变更|工商登记|尾款|[一二三]笔|115亿|345亿|575亿)/.test(
+        !/(?:股[份权]|转让|持股|入股|权益|对价|过户|交割|投资|受让|收购|认购|买下|买引望|购买引望|交易|入资|工商变更|工商登记|尾款|[一二三]笔|\d+亿)/.test(
           t,
         ))
     )
@@ -248,7 +288,7 @@ export function scopeIssue(id: string, t: string) {
       t,
     )
   )
-    return '现有预告和年报比较的是 2025 年度归母净利润，缺少这个指标的对应记录。'
+    return '现有材料只核对归母净利润，缺少这个指标的对应记录。'
   return ''
 }
 export function compatible(

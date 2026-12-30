@@ -14,11 +14,13 @@ import {
   X,
   CircleHelp,
 } from 'lucide-react'
-import { ask, followupQuestions, type Answer, type AskCitation } from '../core/ask'
+import { scopeNotice } from '../core/finance'
+import { ask, objectiveQuery, followupQuestions, type Answer, type AskCitation } from '../core/ask'
 import type { Story, Evidence } from '../core/types'
 import { StockLink } from './Stock'
 import { parseWall, visibleKey } from '../core/time'
-import { atTime, decide } from '../core/engine'
+import { publicSnapshot, storyAt } from '../core/temporal'
+import { decide } from '../core/engine'
 import { pageFor } from '../core/data'
 import { Reader } from './Reader'
 import { Dialog } from './Shared'
@@ -52,7 +54,7 @@ type DialogueProps = {
   onClose: () => void
   viewProof: (s: Selection) => void
   onTimeline: (id: string, time: string, key?: string) => void
-  onNote?: (text: string) => void
+  onNote?: (turn: Turn) => void
   children?: ReactNode
   embed?: boolean
   initialDraft?: string
@@ -66,7 +68,8 @@ export const initialTurn = (
   previous?: Answer,
 ): Turn => {
   const answer = ask({ text, story, at, stories, records, previous })
-  return { text: answer.kind === 'blocked' ? '此条输入未用于核对' : text, answer }
+  const visible = answer.factsOnly ? objectiveQuery(text) : text
+  return { text: answer.kind === 'blocked' || !visible ? '此条输入未用于核对' : visible, answer }
 }
 export const selectedSource = (turn: Turn, idx: number, which = 0): Selection | undefined => {
   const ref = turn.answer.citations[which]
@@ -91,7 +94,7 @@ export function ProofFromChat({
   const { answer, ref, which } = item
   const subject = stories.find((s) => s.id === answer.storyId)
   const sourceRows = records.filter((x) => !x.local && !x.quarantined && x.story === answer.storyId)
-  const pool = parseWall(answer.at) ? atTime(sourceRows, answer.at) : []
+  const pool = parseWall(answer.at) ? publicSnapshot(sourceRows, answer.at) : []
   const e = pool.find((r) => r.id === ref.id && (r.quote === ref.quote || r.also?.includes(ref.quote)))
   if (!subject || !e)
     return (
@@ -109,7 +112,7 @@ export function ProofFromChat({
       </div>
       <Reader
         item={e}
-        story={subject}
+        story={storyAt(subject, pool)}
         status={decision.status}
         at={answer.at}
         visible={pool}
@@ -134,7 +137,10 @@ export function ProofFromChat({
                   },
           })
         }}
-        jump={(id) => onTimeline(subject.id, answer.at, id)}
+        jump={(id) => {
+          const item = pool.find((row) => row.id === id)
+          if (item) onTimeline(subject.id, item.published, item.id)
+        }}
         onDelete={async () => {}}
         onAmend={() => {}}
         onRelink={() => {}}
@@ -377,6 +383,7 @@ export function Dialogue({
                         a.detail
                       )}
                     </p>
+                    {a.factsOnly && <div className="answer-by">{scopeNotice}</div>}
                     {a.citations.length > 0 && (
                       <div className="source-list" aria-label="回答出处">
                         {a.citations.map((c, n) => (
@@ -424,7 +431,7 @@ export function Dialogue({
                       {bound && a.citations.length > 0 && (
                         <button onClick={() => onTimeline(a.storyId, a.at, a.citations[0].id)}>
                           <FileSearch />
-                          回到当时
+                          看回答时点
                         </button>
                       )}
                       {a.kind === 'later' && a.requestedAt && (
@@ -433,9 +440,7 @@ export function Dialogue({
                           切换到 {a.requestedAt}
                         </button>
                       )}
-                      {onNote && a.kind !== 'blocked' && (
-                        <button onClick={() => onNote(t.text)}>核对并保存</button>
-                      )}
+                      {onNote && bound && !!a.at && <button onClick={() => onNote(t)}>保存提问</button>}
                       {bound && (
                         <span>{a.method === '轻量模型' ? '本地模型' : a.method} · 仅查档案</span>
                       )}

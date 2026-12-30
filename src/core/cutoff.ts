@@ -6,8 +6,10 @@ const fullDate = /(?<!\d)(20\d{2})[-./年]\s*(\d{1,2})[-./月]\s*(\d{1,2})(?!\d)
 const marker =
   /(?:截至到?|截止到?|回到|按|站在|回放到|回放至|回溯至|(?<![接收得买签等])到)\s*(?:北京时间\s*)?$/
 const period = /^(凌晨|清晨|早晨|早上|上午|中午|下午|傍晚|晚上|晚间|夜里|夜间|午后|早|晚)/
+// Seconds require a colon or 秒. “17:30 三花…” must not eat the
+// issuer's first character and silently move the cutoff to 17:30:03.
 const clock =
-  /^([0-9零〇一二两三四五六七八九十]{1,3})\s*([:点时])(?:钟)?\s*(?:(半|一刻|三刻)|([0-9零〇一二两三四五六七八九十]{1,3})\s*分?(?:[:]?([0-9零〇一二两三四五六七八九十]{1,3})秒?)?)?/
+  /^([0-9]{1,3}|[零〇一二两三四五六七八九十]{1,3})\s*([:点时])(?:钟)?\s*(?:(半|一刻|三刻)|(\d{1,3}|[零〇一二两三四五六七八九十]{1,3}(?!花))\s*分?(?:(?::\s*(\d{1,3})\s*秒?)|(?:\s*([0-9零〇一二两三四五六七八九十]{1,3})\s*秒))?)?/
 const unknown =
   '核对时间没有读完整。请补全年、月、日和明确时刻，例如“截至2025年10月15日 17:30”（北京时间）。'
 const invalid = '核对日期或时分无效，请检查后再试。'
@@ -85,7 +87,8 @@ function readClock(input: string): { time: string; suffix: string } {
     } else if (h === 12 && part === '凌晨') h = 0
   }
   const min = m[3] ? (m[3] === '半' ? 30 : m[3] === '一刻' ? 15 : 45) : numeral(m[4] || '0')
-  const sec = m[5] ? ':' + two(numeral(m[5])) : ''
+  const second = m[5] ?? m[6]
+  const sec = second ? ':' + two(numeral(second)) : ''
   return { suffix, time: ' ' + two(h) + ':' + two(min) + sec }
 }
 function before(value: string) {
@@ -93,7 +96,14 @@ function before(value: string) {
   return wall(new Date(Date.parse(full.replace(' ', 'T') + '+08:00') - 1000))
 }
 export function parseCutoff(text: string): Cutoff | undefined {
-  const query = text.normalize('NFKC')
+  // OCR and Chinese keyboards often add spaces around date separators.
+  // Preserve ordinary spaces (e.g. between a ticker, a number and a unit).
+  const query = text
+    .normalize('NFKC')
+    .replace(/(20\d{2})\s+([年./-])(?=\s*\d{1,2}\s*[月./-])/g, '$1$2')
+    .replace(/(20\d{2}[-./年])\s*(\d{1,2})\s*([-./月])\s*(\d{1,2})(?!\d)(?:\s*([日号]))?/g, '$1$2$3$4$5')
+    .replace(/(20\d{2})\s*年\s*(\d{1,2})\s*月(?=\s*(?:末|底|披露|公告|发布|公布))/g, '$1年$2月')
+    .replace(/(\d)\s+分(?=\s*(?:\d|[，。？,?]|$))/g, '$1分')
   const dates = Array.from(query.matchAll(fullDate))
   // A user explicitly asking about a particular monthly disclosure should not
   // see a later final filing. A fiscal year on its own stays in the subject.
@@ -122,6 +132,13 @@ export function parseCutoff(text: string): Cutoff | undefined {
     const at = new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10)
     return { at, subject: query.replace(namedMonth[0], ' '), exclusive: false }
   }
+  if (
+    !dates.length &&
+    /(?:截至到?|截止到?|回到|回放[至到]|站在)\s*(?:(?:20\d\d\s*年\s*)?[一二三四五六七八九十\d]{1,2}\s*月|(?:20\d\d|[〇零一二三四五六七八九]{4})\s*年|20\d\d[./-]\s*\d)/.test(
+      query,
+    )
+  )
+    throw Error(unknown)
   const explicit = dates.filter((m) => marker.test(query.slice(0, m.index)))
   if (explicit.length > 1) throw Error('问题中有多个截止日期，请一次只核对一个时点。')
   const match = explicit[0] ?? dates[0]
@@ -146,7 +163,7 @@ export function parseCutoff(text: string): Cutoff | undefined {
     )
   if (!prefix && !bound) {
     if (
-      !stateQuestion ||
+      (!stateQuestion && !time) ||
       /^\s*(?:发布|签署|披露|刊登|出具|公告|发出|签订|发布|签约|落款|编制)(?:的|了|日)/.test(suffix)
     )
       return

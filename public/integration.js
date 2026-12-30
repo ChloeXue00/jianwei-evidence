@@ -85,18 +85,28 @@ let code = codes[0]
 let surface = 'wencai'
 let article = ''
 let upper = ''
+let chatting = false
+let badLink = false
 const ids = {
   '002050': 'sanhua-order',
   601127: 'seres-yinwang',
   '002535': 'lin-earnings',
   300672: 'guoke-buyback',
 }
-const entry = new URLSearchParams(location.hash.slice(1))
-const onPage = Object.keys(ids).find((k) => ids[k] === entry.get('s'))
-if (onPage) code = onPage
-const firstTime = entry.get('t') || ''
+const timeKey = (stamp) => stamp + ' 23:59:59'.slice(stamp.length - 10)
+const valid = (stamp) => {
+  if (!/^20\d\d-\d\d-\d\d(?: \d\d:\d\d(?::\d\d)?)?$/.test(stamp)) return false
+  const p = timeKey(stamp).replace(' ', 'T')
+  const parsed = new Date(p + '+08:00')
+  return (
+    Number.isFinite(+parsed) &&
+    +parsed <= Date.now() &&
+    new Date(+parsed + 28800000).toISOString().startsWith(p)
+  )
+}
 get('latest').onclick = () => {
   upper = ''
+  get('question').value = sample[code]?.[1] || get('question').value
   render()
 }
 const check = get('check')
@@ -113,7 +123,8 @@ function drawList() {
     }
     btn.setAttribute('aria-pressed', String(k === code))
     btn.onclick = () => {
-      if (k === code) return
+      if (k === code && !badLink) return
+      badLink = false
       code = k
       switchContext()
       btn.focus({ preventScroll: true })
@@ -122,41 +133,47 @@ function drawList() {
   }
   get('codes').value = codes.join('，')
 }
-function switchContext(stamp = '') {
+function switchContext(stamp = '', fromAnswer = false) {
   upper = stamp
   for (const [i, btn] of Array.from(get('stockset').children).entries())
     btn.setAttribute('aria-pressed', String(codes[i] === code))
   const [name, question, links, current] = sample[code] || ['', '有新的公司公告吗？', []]
-  article = links.find((id) => posts[id].published === stamp) || links[current] || 'absent'
+  article =
+    (stamp ? links.findLast((id) => timeKey(posts[id].published) <= timeKey(stamp)) : links[current]) ||
+    'absent'
   get('contextName').textContent = '自选 · ' + name + ' ' + code
-  get('question').value = question
+  if (!fromAnswer) get('question').value = question
   get('versions').replaceChildren()
   for (const ref of links) {
     const button = document.createElement('button')
-    button.textContent = posts[ref].published.replace(/-/g, '.')
+    const stampText = posts[ref].published.replace(/-/g, '.')
+    button.textContent = stampText
     button.onclick = () => {
       article = ref
+      upper = posts[ref].published
       render()
     }
     button.setAttribute('data-id', ref)
     get('versions').append(button)
   }
-  render()
+  render(fromAnswer)
 }
-function render() {
+function render(fromAnswer = false) {
   const news = surface === 'news'
   for (const key of ['news', 'wencai']) {
     if (key === surface) get('tab-' + key).setAttribute('aria-current', 'page')
     else get('tab-' + key).removeAttribute('aria-current')
   }
-  get('ask-host').hidden = news
+  get('ask-host').hidden = news || (fromAnswer && chatting)
+  get('tip').hidden = fromAnswer && chatting
   get('news-host').hidden = !news
   const post = posts[article]
   if (news) {
-    upper = post?.published || ''
+    upper = post?.published || upper
     for (const btn of get('versions').children)
       btn.setAttribute('aria-pressed', String(btn.dataset.id === article))
-    get('headline').textContent = post?.title || '当前示例中没有对应资讯'
+    get('headline').textContent =
+      post?.title || (upper ? '截至该时点未收录这只股票的资讯' : '当前示例中没有对应资讯')
     get('byline').textContent = post
       ? [post.source, post.number, post.published].filter(Boolean).join(' · ')
       : ''
@@ -176,19 +193,61 @@ function render() {
         ...(news && post ? { r: article } : {}),
       })
     : './'
+  if (fromAnswer) return
   check.context = {
     surface,
     code,
     watchlist: codes,
     ...(news
-      ? { articleId: article }
+      ? { articleId: article, ...(upper ? { at: upper } : {}) }
       : { question: get('question').value, ...(upper ? { at: upper } : {}) }),
   }
 }
 function route() {
-  surface = location.hash === '#news' ? 'news' : 'wencai'
-  render()
+  const entry = new URLSearchParams(location.hash.slice(1))
+  const selected = Object.keys(ids).find((k) => ids[k] === entry.get('s'))
+  const time = entry.get('t') || ''
+  surface = entry.has('news') ? 'news' : 'wencai'
+  if (entry.get('scope') === 'empty' && selected) {
+    code = selected
+    badLink = true
+    get('ask-host').hidden = true
+    get('news-host').hidden = true
+    get('contextName').textContent = sample[code][0] + ' ' + code
+    check.context = { surface: 'news', code, articleId: 'absent', watchlist: codes }
+    get('tip').textContent = '此前没有已披露的原件，选择其他股票或切到另一入口可重新核对。'
+    article = ''
+    return
+  }
+  if (
+    (entry.has('s') && !selected) ||
+    (entry.has('t') && !valid(time)) ||
+    entry.getAll('s').length > 1 ||
+    entry.getAll('t').length > 1
+  ) {
+    badLink = true
+    check.context = null
+    get('contextName').textContent = '链接中的标的或日期无效'
+    get('ask-host').hidden = true
+    get('news-host').hidden = true
+    get('tip').textContent = '请切换自选股或重新选择问财、资讯。'
+    return
+  }
+  badLink = false
+  if (selected) code = selected
+  if (selected || time || !article) switchContext(time)
+  else render()
 }
+check.addEventListener('jw-subject', ({ detail }) => {
+  if (surface !== 'wencai') return
+  const resolved = Object.keys(ids).find((k) => ids[k] === detail?.id)
+  const when = detail.at || upper
+  if (!resolved || (when && !valid(when)) || (upper && when && timeKey(when) > timeKey(upper))) return
+  if (resolved !== code || when !== upper) {
+    code = resolved
+    switchContext(when, true)
+  }
+})
 check.addEventListener('jw-matches', (e) => {
   const r = e.detail
   for (const [i, btn] of Array.from(get('stockset').children).entries()) {
@@ -202,8 +261,9 @@ check.addEventListener('jw-matches', (e) => {
     : '当前输入无法核对'
 })
 check.addEventListener('jw-dialogue', (e) => {
-  get('ask-host').hidden = surface === 'news' || e.detail.open
-  get('tip').hidden = e.detail.open
+  chatting = !!e.detail.open
+  get('ask-host').hidden = badLink || surface === 'news' || chatting
+  get('tip').hidden = chatting
   if (!e.detail.open && check.getBoundingClientRect().top < 12)
     get('contextName').scrollIntoView({ block: 'center' })
 })
@@ -249,6 +309,5 @@ function setList(arr) {
 }
 get('reset').onclick = () => setList([...base])
 window.addEventListener('hashchange', route)
-surface = entry.has('news') ? 'news' : 'wencai'
 drawList()
-switchContext(onPage && /^20\d\d-\d\d-\d\d(?: \d\d:\d\d(?::\d\d)?)?$/.test(firstTime) ? firstTime : '')
+route()

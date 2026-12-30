@@ -1,5 +1,4 @@
-import { atTime } from './engine.ts'
-import { isRecord } from './data.ts'
+import { publicSnapshot } from './temporal.ts'
 import { normalize } from './routing.ts'
 import { parseWall, visibleKey, wall } from './time.ts'
 import type { AskInput, Answer } from './ask.ts'
@@ -87,10 +86,7 @@ export function recommendations(series: AskSeries, run: (i: AskInput) => Answer)
     previous && parseWall(previous.at) && visibleKey(previous.at) <= visibleKey(upper)
       ? previous.at
       : upper
-  const publicRows = atTime(
-    records.filter((e) => e.story === story.id && !e.local && !e.quarantined && isRecord(e)),
-    max,
-  )
+  const publicRows = publicSnapshot(records, max).filter((e) => e.story === story.id)
   if (!publicRows.length) return []
   const roles = new Set(publicRows.map((e) => e.role))
   const seenTexts = new Set(history.map((x) => normalize(x.text)))

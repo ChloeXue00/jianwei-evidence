@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useState, useLayoutEffect, type RefObject, type CSSProperties } from 'react'
 import {
   ChevronRight,
   ChevronsDown,
@@ -162,7 +162,16 @@ export function Player({
     </div>
   )
 }
+export type TimelinePosition = {
+  story: string
+  tab: string
+  filter: string
+  asc: boolean
+  flat: boolean
+  expanded: string[]
+}
 export function Timeline({
+  position,
   startOrigins,
   rows,
   selected,
@@ -173,6 +182,7 @@ export function Timeline({
   story,
   openAudit,
 }: {
+  position: RefObject<TimelinePosition | null>
   startOrigins: boolean
   rows: Evidence[]
   selected?: Evidence
@@ -183,11 +193,15 @@ export function Timeline({
   story: Story
   openAudit?: () => void
 }) {
-  const [tab, setTab] = useState(startOrigins ? '来源追溯' : '证据时间线')
-  const [filter, setFilter] = useState('全部来源')
-  const [asc, setAsc] = useState(false)
-  const [flat, showAll] = useState(false)
-  const [expanded, setExpanded] = useState<string[]>([])
+  const [saved] = useState(() => (position.current?.story === story.id ? position.current : undefined))
+  const [tab, setTab] = useState(saved?.tab ?? (startOrigins ? '来源追溯' : '证据时间线'))
+  const [filter, setFilter] = useState(saved?.filter ?? '全部来源')
+  const [asc, setAsc] = useState(saved?.asc ?? false)
+  const [flat, showAll] = useState(saved?.flat ?? false)
+  const [expanded, setExpanded] = useState<string[]>(saved?.expanded ?? [])
+  useLayoutEffect(() => {
+    position.current = { story: story.id, tab, filter, asc, flat, expanded }
+  }, [position, story.id, tab, filter, asc, flat, expanded])
   const sorted = asc ? rows : rows.slice().reverse()
   const visible = sorted.filter(
     (r) =>
@@ -544,7 +558,7 @@ export function Comparisons({
   story: Story
   visible: Evidence[]
   decision: Decision
-  choose: (e: Evidence) => void
+  choose: (e: Evidence, quote: string) => void
 }) {
   const pairs = pairsFor(story, visible)
   return (
@@ -565,7 +579,10 @@ export function Comparisons({
                   </span>
                   <OutLink caption="原文" item={e} quote={i === 0 ? p.left : p.right} />
                 </div>
-                <button className="pair-quote" onClick={() => choose(e)}>
+                <button
+                  className="pair-quote"
+                  onClick={() => choose(e, (i === 0 ? p.left : p.right) || e.quote)}
+                >
                   “{(i === 0 ? p.left : p.right) || e.quote}”<ChevronRight />
                 </button>
                 <small>

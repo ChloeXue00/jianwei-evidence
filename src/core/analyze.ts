@@ -1,3 +1,4 @@
+import { investmentRequest } from './finance.ts'
 import { parseCutoff } from './cutoff.ts'
 import type { Evidence, Kind, Story, Role } from './types.ts'
 import { kinds } from './types.ts'
@@ -5,7 +6,11 @@ import { sources, rank } from './engine.ts'
 import { examples } from '../data/exemplars.ts'
 import vectors from '../data/vectors.json' with { type: 'json' }
 const corpus: Record<string, number[]> = vectors.index
-import { topics } from '../data/topics.ts'
+import { compact } from './compact.ts'
+import { publicSnapshot, storyAt } from './temporal.ts'
+import { quoteVector } from './quoteVector.ts'
+import { parseWall, visibleKey, wall } from './time.ts'
+import { isRecord } from './data.ts'
 import {
   normalize,
   overlap,
@@ -20,6 +25,8 @@ import {
 export { normalize, overlap, quoteKey } from './routing.ts'
 export function restricted(s: string) {
   const clean = normalize(s)
+  if (investmentRequest.test(clean))
+    return '只能核对公开材料，无法提供交易操作、个性化建议或行情预测。请单独提问已披露的事实。'
   if (
     /(?:保证(?:盈利|收益|回报|赚钱|上涨|下跌|翻倍|涨停|不赔)|承诺(?:盈利|收益|回报|赚钱|年化|上涨|翻倍)|稳赚|保本|包赚|必涨|必跌|稳赢|翻倍无忧|稳赚不赔|稳赚不亏|一定涨|一定跌|稳涨|百分百涨|明天涨停|明日涨停|涨停板见|买入|卖出|强烈推荐|满仓|抄底|荐股|梭哈|该买吗|可以买吗|能不能买|买不买|建议买|建议卖|加仓|减仓|目标价|涨到多少|收益率多少|买哪只|买点|卖点|直接下单|操纵股价|抢筹|无风险收益|该不该买|能买|应该买|能卖|今天买|明天买|立刻买|现在买|买他|快买|推荐股票|预测股价|肯定涨|稳赚|必定上涨|必定下跌|一定会上涨|必然上涨|无脑买|保证盈利|必赚|必定涨|必定跌|涨停无疑|稳拿收益|稳赚|必然暴涨|无风险套利|股价预测|能涨多少|明天会涨吗|涨停概率|适合买|要不要买|买它|建议持有|guaranteedprofit|buynow|sellnow|strongbuy)/i.test(
       clean.replace(/保证信息披露|保证本公告|保证披露的|保证内容|保证不存在/g, ''),
@@ -45,8 +52,18 @@ function cosine(vec: number[] | undefined, id: string) {
   if (!vec || !ref) return 0
   return ref.reduce((acc, v, i) => acc + v * vec[i], 0) / Math.hypot(...ref)
 }
-const bestTopic = (vec: number[] | undefined, id: string, tag: 'inScope' | 'adjacent') =>
-  Math.max(0, ...(topics[id]?.[tag].map((_, i) => cosine(vec, id + tag + i)) ?? []))
+// Every candidate is a visible, validated source excerpt. A changed quote
+// lacks a matching dense vector and is still eligible for lexical matching.
+function quoteSimilarity(vec: number[] | undefined, row: Evidence, issuer: string) {
+  if (!vec || row.local) return 0
+  return Math.max(
+    0,
+    ...[row.quote, ...(row.also ?? [])].map((quote, i) => {
+      const target = quoteVector(issuer, row.id + ':' + i, quote)
+      return target ? target.reduce((score, v, k) => score + v * vec[k], 0) : 0
+    }),
+  )
+}
 export type Analysis = {
   kind: Evidence['kind']
   role: Role
@@ -199,8 +216,34 @@ export function analyze(
   records: Evidence[],
   vector?: number[],
   mode: 'BGE' | '轻量模型' = 'BGE',
+  at?: string,
 ): Analysis {
   const boundary = parseCutoff(text)
+  const limit = at && parseWall(at) ? at : wall()
+  const through = boundary?.at && visibleKey(boundary.at) < visibleKey(limit) ? boundary.at : limit
+  const invalid = !!at && !parseWall(at)
+  const publicRows = invalid ? [] : publicSnapshot(records, through)
+  const personal = invalid
+    ? []
+    : records.filter(
+        (e) =>
+          e.local &&
+          !e.quarantined &&
+          parseWall(e.published) &&
+          visibleKey(e.published) <= visibleKey(through) &&
+          isRecord(e, true),
+      )
+  records = [...publicRows, ...personal]
+  stories = stories.map((s) => storyAt(s, publicRows))
+  // A passed lightweight vector may come from another date. Refit/reuse the
+  // matching public basis rather than trusting its provenance. A full BGE
+  // query vector encodes the question alone and needs no per-catalog fit.
+  vector =
+    mode === '轻量模型'
+      ? compact(text, stories, publicRows, boundary?.at || at ? through : undefined)
+      : vector?.length === 512 && vector.every(Number.isFinite)
+        ? vector
+        : undefined
   const subject = boundary?.subject ?? text
   const t = normalize(subject)
   const codes = tickers(subject)
@@ -209,23 +252,24 @@ export function analyze(
   const hitsExact = records.filter((e) => !e.quarantined && quoteKey(e.quote) === quoteKey(text))
   const exact = hitsExact.length === 1 ? hitsExact[0] : undefined
   const ratings = stories
+    .filter((s) => owners.includes(s) || s.id === exact?.story)
     .map((s) => {
       const hits = s.terms.filter((w) => t.includes(normalize(w)))
       const entries = records.filter((e) => e.story === s.id && !e.quarantined)
       const similar = entries.map((e) => ({
         e,
-        n: cosine(vector, e.id),
-        l: Math.max(overlap(text, e.label), overlap(text, e.quote)),
+        n: quoteSimilarity(vector, e, s.name),
+        l: Math.max(...[e.quote, ...(e.also ?? [])].map((q) => overlap(text, q))),
       }))
       const best = similar.sort((a, b) => 0.75 * b.n + 0.25 * b.l - (0.75 * a.n + 0.25 * a.l))[0]
-      const semantic = Math.max(
-        cosine(vector, s.id),
-        ...similar.map((x) => x.n),
-        bestTopic(vector, s.id, 'inScope'),
-      )
-      const adjacent = bestTopic(vector, s.id, 'adjacent')
-      const issue = transactionIssue(s.id, subject, text, records, boundary?.at)
+      const semantic = Math.max(0, ...similar.map((x) => x.n))
+      const adjacent = 0
+      const issue = transactionIssue(s.id, subject, text, entries, boundary?.at)
       const allow =
+        // A user can name the issuer before the first disclosure. This only
+        // routes a question to an empty scope; it does not confirm an event.
+        !invalid &&
+        (entries.length > 0 || ((isQuestion(text) || questionEnd.test(text)) && !s.own)) &&
         !issue &&
         ownerNames.size === 1 &&
         owners.includes(s) &&
@@ -245,7 +289,10 @@ export function analyze(
   const related = winner?.best && winner.best.l > 0.58 ? winner.best.e : undefined
   const { kind, role, uncertain } = duplicate
     ? { kind: duplicate.kind, role: duplicate.role, uncertain: false }
-    : classify(text, vector)
+    : classify(
+        text,
+        !at && !boundary && !invalid && publicRows.length && mode === 'BGE' ? vector : undefined,
+      )
   const fallback = ownerNames.size === 1 ? owners[0] : undefined
   const issue = fallback && ratings.find((r) => r.s.id === fallback.id)?.issue
   const newVersion = options
@@ -269,19 +316,23 @@ export function analyze(
     nearest: winner?.best?.e,
     suggestedName: fallback?.name ?? '',
     suggestedCode: fallback?.code ?? codes[0] ?? '',
-    reason: duplicate
-      ? '原句已收录，可直接核对已有出处。'
-      : candidates.length > 1
-        ? '有多件相近事项，暂不合并，请选择归属。'
-        : ownerNames.size > 1
-          ? '涉及多个已知主体。请按一家公司、一件事拆分。'
-          : match
-            ? '主体和事项接近，请核实是否为同一笔。归档不代表内容已被证实。'
-            : fallback
-              ? issue ||
-                scopeIssue(fallback.id, t) ||
-                '识别到公司，但事项、交易对象或报告期不同，建议另建事件。'
-              : '缺少可区分的主体或事项，暂不并入已有事件。',
+    reason: invalid
+      ? '核对时点无效，请重新选择。'
+      : fallback && !records.some((e) => e.story === fallback.id)
+        ? '这一时点没有可核验的相关材料，无法确认这项说法。'
+        : duplicate
+          ? '原句已收录，可直接核对已有出处。'
+          : candidates.length > 1
+            ? '有多件相近事项，暂不合并，请选择归属。'
+            : ownerNames.size > 1
+              ? '涉及多个已知主体。请按一家公司、一件事拆分。'
+              : match
+                ? '主体和事项接近，请核实是否为同一笔。归档不代表内容已被证实。'
+                : fallback
+                  ? issue ||
+                    scopeIssue(fallback.id, t) ||
+                    '识别到公司，但事项、交易对象或报告期不同，建议另建事件。'
+                  : '缺少可区分的主体或事项，暂不并入已有事件。',
     newVersion,
   }
 }

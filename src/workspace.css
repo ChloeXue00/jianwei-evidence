@@ -2410,3 +2410,37 @@
     font-size: 13px;
   }
 }
+
+.quote-help {
+  position: fixed;
+  z-index: 28;
+  top: 68px;
+  inset-inline-end: 14px;
+  border: 1px solid var(--line, #ccd4df);
+  border-radius: 6px;
+  box-shadow: 0 3px 14px #11254913;
+  padding: 5px 10px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px 12px;
+  max-width: calc(100% - 28px);
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--sub);
+}
+.quote-help :is(a, button) {
+  color: var(--link);
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+.quote-help button:last-child {
+  color: var(--sub);
+  margin-inline-start: auto;
+}
+.pocket .quote-help {
+  top: auto;
+  bottom: 8px;
+}

@@ -1,16 +1,20 @@
 import { analyze, restricted } from './analyze.ts'
-import { compact } from './compact.ts'
+import { publicSnapshot, storyAt } from './temporal.ts'
 import { normalize, owns, tickers, quoteKey, scopeIssue, transactionIssue } from './routing.ts'
 import { parseCutoff } from './cutoff.ts'
 import { addDay, parseWall, visibleKey } from './time.ts'
-import { atTime } from './engine.ts'
 import { locateDisclosure, lookupReference } from './lookup.ts'
 import type { Story, Evidence } from './types.ts'
 import type { Answer, AskInput } from './ask.ts'
 
 /** Do not echo sensitive text or route a trade request to a historical answer. */
 export function boundary(text: string) {
-  const rule = restricted(text)
+  // Only the past cumulative field of a repurchase is a factual request.
+  // Run the full boundary on all remaining text, including any extra instruction.
+  const fieldQuery = /回购|购回/.test(text)
+    ? text.replace(/累计买入(?:了|的)?(?=股份|股数|数量|多少股|金额|总额)/g, '累计回购')
+    : text
+  const rule = restricted(fieldQuery)
   if (rule) return rule
   const t = normalize(text)
   if (
@@ -61,7 +65,7 @@ const shared =
 const continuation =
   /^(?:那|再|在|到|就)?(?:现在|之后|以后|后来|最后|最终|当时|进度|结果|原文|来源|依据|然后|最新|目前|这个|那天|当天|回放|接下来|为什么|第几页|哪一页|哪页|几页|哪句|为啥|为什么呢|怎么回事|说清楚点|解释下|还有吗|回到末条|回到档案末条|回到当前回放|呢)?(?:呢|吗)?$/
 const startsInContext =
-  /^(?:\d|先|一条|利润|纯利|按|在|公司|上市公司|上条|同一|你|哪|何|谁|几|啥|怎|为什么|为何|有|没|到|上限|下限|前|后来|当|已经|最|成了|真假|实际|想|再|重新|重算|重查|需要|要|多|能|只|不|新|接到|一共|一份|是|他|它|请|帮|我|问|可以|看|如|说|现|会|比|和|跟|从|但|官|来|查|据|给|被|所以|无|该|传|听|群|网|就|尚|第|分|共|期|对|整|算|用|靠|额|结|证|若|等|仅|首|尾|目|完|具体|大额|明明|究竟|到底|两|三|四|五|各|客户|电话|记者|第一财经|财联社|澎湃|同花顺|天天基金|雪球|证券时报|东财|股吧|分析师|行业|后续|媒体|回复|收购|签约|出资|手上|来源|披露|直接|机构|市场|公众|案例|时间|可信|权威|回到|本次|当前|继续|董事会|累计|假设|版本|消息|进展|资金|这|那|交易|发布|计划|方案|预计|总共|付款|款项|总价|价格|金额|下单|转发|受让方|核对|核查|公告|对比|成交|疑似|原来|转述|出处|独立|初版|原|合计|相关|什么时候|买了|买的|买下|交了|转到|转至|转入|记在|登记在|还|以上|如何)/
+  /^(?:\d|先|一条|利润|纯利|按|在|公司|上市公司|上条|同一|你|哪|何|谁|几|啥|怎|为什么|为何|有|没|到|上限|下限|前|后来|当|已经|最|成了|真假|实际|想|再|重新|重算|重查|需要|要|多|能|只|不|新|接到|一共|一份|是|他|它|请|帮|我|问|可以|看|如|说|现|会|比|和|跟|从|但|官|来|查|据|给|被|所以|无|该|传|听|群|网|就|尚|第|分|共|期|对|整|算|用|靠|额|结|证|若|等|仅|首|尾|目|完|具体|大额|明明|究竟|到底|两|三|四|五|各|客户|电话|记者|第一财经|财联社|澎湃|同花顺|天天基金|雪球|证券时报|东财|股吧|分析师|行业|后续|媒体|回复|收购|签约|出资|手上|来源|披露|直接|机构|市场|公众|案例|时间|可信|权威|回到|本次|当前|继续|董事会|累计|假设|版本|消息|进展|资金|这|那|交易|发布|计划|方案|预计|总共|付款|款项|总价|价格|金额|下单|转发|受让方|核对|核查|公告|对比|成交|疑似|原来|转述|出处|独立|初版|原|合计|相关|什么时候|买了|买的|买下|交了|转到|转至|转入|记在|登记在|还|以上|如何|经审计|股票回购|正式实施结果|实施结果|董事会决议|实际支付|结果公告|预计值|原始预告|最后一笔|这一轮)/
 const unsupported =
   /电影|天气|八卦|写诗|笑话|推荐个|给我写|写个|编程|k线|走势|涨跌|股价|涨停|停牌|复牌|开盘价|盘口|市值|行情|涨幅|跌幅|资金流|龙虎榜|席位|主力|北向资金|分红|现金流|净资产|资产负债|毛利率|新能源车|业绩说明会|销量|高管|套现|董事长|减持|投资者关系|预计未来|后续预测|销售额|股权激励|质押|分拆|人事|年度分配|债券|商标|定增|新产品|技术许可|[一二三四半]季[度报]|同期增长|环比|同比|其他公司|另一家|别家公司/
 const foreign =
@@ -92,14 +96,62 @@ function offTopic(t: string, s: Story) {
 // A date in a quotation names an event. It need not be the date at which
 // the user asks us to stop reading the archive.
 const aboutDocumentDate =
-  /(?:公告|原文|文件|材料).{0,8}\d{1,2}月\d{1,2}[号日].{0,8}(?:指|是什么|哪一步|什么意思)|(?:登记|交割|过户).{0,15}\d{1,2}月\d{1,2}[号日]还是\d{1,2}月\d{1,2}[号日]/
+  /(?:公告|原文|文件|材料|文中|报告).{0,8}\d{1,2}月\d{1,2}[号日].{0,8}(?:指|是什么|哪一步|哪件事|说的是|什么意思)|(?:公司|记者|媒体|三花(?:智控)?)\d{1,2}月\d{1,2}[号日].{0,12}(?:采访|受访)|(?:登记|交割|过户).{0,15}\d{1,2}月\d{1,2}[号日]还是\d{1,2}月\d{1,2}[号日]/
 const dayShift = /^(?:那|如果)?(?:再)?(?:多看|往后看|往后推|往后|向后推|向后看)(?:一|1)天/
 const clockStart =
   /^(?:那|如果)?(?:再)?(?:提前到|回到|退到|改成|改到|截至|截止到|截止|往前到|往后到|往回调到|看到|到|看|按)?\s*(?:同一天|同日|那天|当日|当天|这天|当晚)?\s*(?=(?:[上中下]午|晚上?|凌晨|早上)?\s*[\d一二三四五六七八九十两]{1,3}[:点时])/
 const endOfDay =
   /^(?:那|如果)?(?:再)?(?:截至|截止到|按|算到|看|到|回到)?\s*(?:同一天|那天|这天|当天|当日|(\d{1,2})\s*月\s*(\d{1,2})\s*[日号])\s*(?:的)?(?:日末|结束时|结束|全天|截止|收盘后一天结束)/
-export function askCutoff(text: string, previous?: Answer) {
+function anchoredDay(raw: string, anchor: string) {
+  if (!anchor || !parseWall(anchor) || !/今[天日晚早]|昨[天日晚]/.test(raw)) return
+  // An unqualified new purchase or a new order must never inherit an old denial.
+  if (
+    /刚获|新签|又(?:签|一笔)|新接|新订单|另一笔|再次|今天.{0,10}(?:获|签|下了|收到|拿到|接到)/.test(raw)
+  )
+    return
+  if (
+    /20\d{2}[-./年]\d{1,2}[-./月]\d{1,2}|\d{1,2}月\d{1,2}[号日]|前天|上周|刚刚|明天|今年|去年/.test(raw)
+  )
+    return
+  const day = anchor.slice(0, 10)
+  const lastNight = /昨[天日晚]/.test(raw)
+  const today = /今[天日晚早]/.test(raw)
+  // A reported expiry yesterday can be the premise for a question today.
+  // Multiple different cutoffs otherwise require an explicit choice.
+  if (lastNight && today && !/昨[天日晚].{0,5}(?:到期|届满|期满).{0,5}今[天日]/.test(raw)) return
+  const reference = today
+    ? day
+    : new Date(Date.parse(day + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10)
+  const point =
+    /(?:截至|截止到?|到|回到)?(今[早晚天日]|昨[晚天日])\s*(?=(?:[上中下]午|晚上?|早上)?\s*[\d一二三四五六七八九十两]{1,3}[:点时])/.exec(
+      raw,
+    )
+  if (point) {
+    if (lastNight && today) return
+    const part = point[1].includes('晚') ? '晚' : point[1].includes('早') ? '早' : ''
+    const parsed = parseCutoff(
+      raw.slice(0, point.index) +
+        '截至' +
+        reference +
+        ' ' +
+        part +
+        raw.slice(point.index + point[0].length),
+    )
+    // If the question repeats the minute visible on a second-precision page,
+    // intersect it with the page limit. Do not unlock the rest of that minute.
+    if (parsed?.at.length === 16 && anchor.startsWith(parsed.at + ':')) return { ...parsed, at: anchor }
+    return parsed
+  }
+  if (/今早|早盘|盘中|午盘|收盘|上午|今[天日]下午|北京时间|[:点]\d/.test(raw)) return
+  if (/今晚/.test(raw) && visibleKey(anchor).slice(11) < '18:00:00') return
+  const subject = raw.replace(/(?:截至|截止到?|回到|到)?今[天日晚]|昨[天日晚]/g, ' ')
+  return { subject, at: today ? anchor : reference, exclusive: false }
+}
+
+export function askCutoff(text: string, previous?: Answer, pageAt = '') {
   const raw = text.normalize('NFKC').trim()
+  const relative = anchoredDay(raw, previous?.queryAt || pageAt)
+  if (relative) return relative
   if (previous && parseWall(previous.at)) {
     const day = previous.at.slice(0, 10)
     const clock = raw.match(clockStart)
@@ -121,11 +173,22 @@ export function askCutoff(text: string, previous?: Answer) {
     /^20\d{2}[-./年]\d{1,2}[-./月]\d{1,2}[日号]?(?:\s*\d{1,2}:\d{2}(?::\d{2})?)?(?:呢)?[?？]?$/.test(raw)
   )
     return parseCutoff('截至' + raw)
+  if (
+    aboutDocumentDate.test(normalize(raw)) &&
+    !/截至|截止|回放|回到|提前到|\d{1,2}\s*[:点时]\s*\d/.test(raw)
+  )
+    return
   const parsed = parseCutoff(text)
   if (parsed) return parsed
-  if (aboutDocumentDate.test(normalize(raw)) && !/截至|截止|回放|回到|提前到/.test(raw)) return
   if (
-    /(?:截[止至]|回[到放]|到|站在|当时|那天)?\s*\d{1,2}月\d{1,2}[日号]|(?<![0-9])\d{1,2}:\d\d|(?:今天|今早|昨天|昨日|昨晚|明天|上周|上个月|今年|去年|刚刚|刚公布|今日|本周|最近一周|实时|刚发|刚接|上月|第二天|次日|前天|前一晚|(?<!最)后一天)/.test(
+    /20\d{2}\s*(?:年|[-./])\s*\d{1,2}\s*(?:月|[-./])\s*\d{1,2}(?:\s*[日号])?(?!(?:公告|发布|披露|发出))/u.test(
+      raw,
+    ) &&
+    /截至|截止|回到|回放|看当时|\d+[点时:]/.test(raw)
+  )
+    throw Error('没有读清核对时点，请使用完整日期和北京时间。')
+  if (
+    /(?:截[止至]|回[到放]|到|站在|当时|那天)?\s*\d{1,2}月\d{1,2}[日号]|(?<![0-9])\d{1,2}:\d\d|(?:今天|今早|今晚|昨天|昨日|昨晚|明天|上周|上个月|今年|去年|刚刚|刚公布|今日|本周|最近一周|实时|刚发|刚接|上月|第二天|次日|前天|前一晚|(?<!最)后一天)/.test(
       raw,
     )
   )
@@ -151,9 +214,56 @@ export function resolveStory(
   explicit?: string,
 ): Match | Failure {
   const { text, stories, story: current, vector } = input
+  // Other callers can provide the original text directly. Resolve its date
+  // before issuer lookup, including short follow-ups relative to the last turn.
+  if (!explicit && subject.trim() === text.trim()) {
+    try {
+      const when = askCutoff(subject, input.previous, input.at)
+      if (when) {
+        explicit = when.at
+        subject = when.subject
+      }
+    } catch {
+      return { issue: '请明确核对时点。' }
+    }
+  }
+  if (
+    !parseWall(upper) ||
+    (explicit && (!parseWall(explicit) || visibleKey(explicit) > visibleKey(upper)))
+  )
+    return { issue: '所问时间超过当前回放时点。' }
   const t = normalize(subject)
-  const available = stories.filter((s) => !s.own && profiles[s.id])
+  const candidatesById = stories.filter((s) => !s.own && profiles[s.id])
   const codes = tickers(subject)
+  // Choose the bound before looking at any quote, linked security or document
+  // id. An explicit primary issuer can open a different conversation, whereas
+  // an exact later quote must not reset an earlier date behind the user's back.
+  const named = candidatesById.filter((s) => owns(storyAt(s, []), t, codes))
+  const last = input.previous
+  const prior =
+    last &&
+    parseWall(last.at) &&
+    visibleKey(last.at) <= visibleKey(upper) &&
+    (!named.length || named.some((s) => s.id === last.storyId))
+      ? last
+      : undefined
+  const hasMoved =
+    /回到末条|最新(?:情况|进展|结论|披露|版本|公告)|后来|现在呢|到现在|最后呢|接下来|那最终|最终(?:结果|付清|数据)|之后呢|再往后/.test(
+      t,
+    )
+  // A question can tighten the page scope. A bare “后来呢” can leave an
+  // inferred milestone, but only a new date or “回到末条” lifts an explicit date.
+  const inherited = prior?.queryAt
+  const reset = /回到末条|回到档案末条|回到当前回放/.test(t)
+  const savedBound =
+    inherited && parseWall(inherited) && visibleKey(inherited) <= visibleKey(upper)
+      ? inherited
+      : undefined
+  const queryAt = explicit ?? (reset ? undefined : savedBound)
+  const implied = !hasMoved && prior && !reset ? prior.at : upper
+  const limit = explicit ?? (queryAt && visibleKey(queryAt) < visibleKey(implied) ? queryAt : implied)
+  const clean = publicSnapshot(records, limit)
+  const available = candidatesById.map((s) => storyAt(s, clean))
   // The general router recognises A shares and the known dual listing. An
   // explicit foreign code must not fall through to the currently open issuer.
   const foreignCode =
@@ -162,41 +272,26 @@ export function resolveStory(
   const candidates = available.filter((s) => owns(s, t, codes))
   if (candidates.length > 1 || codes.some((c) => !candidates.some((s) => owns(s, '', [c]))))
     return { issue: '请一次核对一个已收录的股票代码和一件事。' }
-  const exact = atTime(records, explicit ?? upper).find((e) => quoteKey(e.quote) === quoteKey(text))
-  const story = candidates[0] ?? (exact && available.find((s) => s.id === exact.story)) ?? current
+  const exact = clean.find((e) => quoteKey(e.quote) === quoteKey(text))
+  const story =
+    candidates[0] ?? (exact && available.find((s) => s.id === exact.story)) ?? storyAt(current, clean)
   if (story.own || !profiles[story.id])
     return { issue: '个人线索未经过独立核验。请选择有公开依据的事件。' }
-  const previous = input.previous?.storyId === story.id ? input.previous : undefined
-  const hasMoved =
-    /回到末条|最新(?:情况|进展|结论|披露|版本|公告)|后来|现在呢|到现在|最后呢|接下来|那最终|最终(?:结果|付清|数据)|之后呢|再往后/.test(
-      t,
-    )
-  // A question can tighten the page scope. A bare “后来呢” can leave an
-  // inferred milestone, but only a new date or “回到末条” lifts an explicit date.
-  const inherited = previous?.queryAt
-  const reset = /回到末条|回到档案末条|回到当前回放/.test(t)
-  const savedBound =
-    inherited && parseWall(inherited) && visibleKey(inherited) <= visibleKey(upper)
-      ? inherited
-      : undefined
-  const queryAt = explicit ?? (reset ? undefined : savedBound)
-  const limit = explicit ?? (!hasMoved && previous && !reset ? previous.at : (queryAt ?? upper))
-  const clean = atTime(records, limit)
+  const previous = prior?.storyId === story.id ? prior : undefined
   const rows = clean.filter((e) => e.story === story.id)
   const context = { story, rows, limit, previous, queryAt }
   const raw = (candidates.length ? '' : story.name + ' ') + subject.trim().replace(/^[:，,、]\s*/, '')
   const doc = locateDisclosure(raw, rows) ?? lookupReference(raw, rows)
-  if (doc) return { ...context, method: '关键词', documents: doc.matches }
+  if (doc) {
+    if (offTopic(t, story)) return { issue: '编号与提及的主体或所问事项无法对应。' }
+    if (doc.byNumber && transactionIssue(story.id, subject, text, rows))
+      return { issue: '公告编号只能定位文件，所问事项与档案不符。' }
+    return { ...context, method: '关键词', documents: doc.matches }
+  }
   if (/20\d{2}-\d{3,5}(?!\d)/.test(subject)) return { issue: '请用公司名和一个完整的公告编号查原文。' }
   const embed = vector?.length === 512 && vector.every(Number.isFinite) ? vector : undefined
-  const analysis = analyze(
-    text,
-    available,
-    clean,
-    embed ?? compact(text, available),
-    embed ? 'BGE' : '轻量模型',
-  )
-  if (exact && rows.includes(exact) && analysis.match?.id === story.id)
+  const analysis = analyze(subject, available, clean, embed, embed ? 'BGE' : '轻量模型', limit)
+  if (exact && exact.story === story.id && analysis.match?.id === story.id)
     return { ...context, method: analysis.method }
   const issue = transactionIssue(story.id, subject, text, rows, explicit)
   if (issue)
@@ -213,10 +308,6 @@ export function resolveStory(
       !/^(?:自己|公司|受让方|赛力斯(?:汽车)?|其|它|他|买方|该公司|本公司)(?:的)?$/.test(holder)
     )
       return { issue: '所提到的登记对象无法与本次股权交易对应。' }
-    const percentages = Array.from(subject.normalize('NFKC').matchAll(/(\d+(?:\.\d+)?)\s*%/g), (m) =>
-      Number(m[1]),
-    )
-    if (percentages.some((v) => v !== 10)) return { issue: '这组档案只跟踪引望 10% 的股权交易。' }
   }
   if (offTopic(t, story)) return { issue: '这个问题超出当前档案范围。请核对公司名、事项和报告期。' }
   if (analysis.match?.id === story.id) return { ...context, method: analysis.method }
@@ -239,7 +330,8 @@ export function resolveStory(
   const scoped = story.name + ' ' + profile.anchor + ' ' + question
   const scope = scopeIssue(story.id, normalize(scoped))
   if (scope) return { issue: scope }
-  const fallback = analyze(scoped, available, clean, compact(scoped, available), '轻量模型')
+  if (!rows.length) return { ...context, method: '关键词' }
+  const fallback = analyze(scoped, available, clean, undefined, '轻量模型', limit)
   if (fallback.match?.id !== story.id) return { issue: analysis.reason }
   return { ...context, method: fallback.method }
 }

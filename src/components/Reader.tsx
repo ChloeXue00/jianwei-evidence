@@ -54,7 +54,7 @@ export function Reader({
   const page = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     if (modal) page.current?.closest('.dialog-body')?.scrollTo({ top: 0 })
-  }, [modal, e.id])
+  }, [modal, e.id, reference])
   const [check, setCheck] = useState(false)
   const related = story.links.filter((l) => visible.some((x) => x.id === l.basis))
   const same = visible.filter((x) => x.id !== e.id && e.family === x.family)
@@ -148,16 +148,18 @@ export function Reader({
         )}
         {e.local && (
           <div className="note-actions">
-            {!e.checked && (
+            {!e.checked && e.kind !== '提问' && (
               <button onClick={() => onAmend(e)}>
                 <FileText />
                 补充来源
               </button>
             )}
-            <button onClick={() => onRelink(e)}>
-              <Link2 />
-              调整归属
-            </button>
+            {e.kind !== '提问' && (
+              <button onClick={() => onRelink(e)}>
+                <Link2 />
+                调整归属
+              </button>
+            )}
             {check ? (
               <>
                 <button className="danger" onClick={() => onDelete(e)}>
@@ -198,7 +200,7 @@ export function Reader({
           <FileText />
           {e.kind === '提问' ? '本机提问' : modal ? '证据详情' : '原文核对'}
         </h2>
-        <OutLink item={e} quote={cited.quote} />
+        {e.kind !== '提问' && <OutLink item={e} quote={cited.quote} />}
       </div>
       {((modal && !reference) || later || !basis || e.role === 'forecast' || e.local || conflict) && (
         <div className={'read-context' + (later || conflict ? ' read-caution' : '')}>
@@ -266,6 +268,7 @@ export function Reader({
           )}
         </dl>
       )}
+      {e.kind === '提问' && e.title !== '待查问题' && <p className="note-topic">核对主题 · {e.title}</p>}
       <div className="quote" key={e.id}>
         <blockquote>
           <span aria-hidden>“</span>
@@ -314,114 +317,120 @@ export function Reader({
           同花顺公告原件 · 第 1 页 <ChevronRight />
         </a>
       )}
-      <details className="reader-fold" open={e.local || undefined}>
-        <summary>
-          <ChevronRight />
-          时间口径{' '}
-          <span>
-            {e.recordedOnly
-              ? '披露时间待补'
-              : e.quarantined
-                ? '页面标时 ' + e.published
-                : '披露 ' + e.published}
-          </span>
-        </summary>
-        <div className="clocks">
-          <dl>
-            {e.validThrough && (
-              <div>
-                <dt>有效至</dt>
-                <dd>{e.validThrough}</dd>
+      {e.kind === '提问' ? (
+        <p className="quiet note-time">本机保存于 {clockTime(e.capturedAt)}。按提问时点核对公开材料。</p>
+      ) : (
+        <>
+          <details className="reader-fold" open={e.local || undefined}>
+            <summary>
+              <ChevronRight />
+              时间口径{' '}
+              <span>
+                {e.recordedOnly
+                  ? '披露时间待补'
+                  : e.quarantined
+                    ? '页面标时 ' + e.published
+                    : '披露 ' + e.published}
+              </span>
+            </summary>
+            <div className="clocks">
+              <dl>
+                {e.validThrough && (
+                  <div>
+                    <dt>有效至</dt>
+                    <dd>{e.validThrough}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>
+                    {e.role === 'deny' && !e.local
+                      ? '公告落款'
+                      : e.occurred?.includes('年度')
+                        ? '报告期间'
+                        : '事件发生'}
+                  </dt>
+                  <dd>{e.occurred || '未核实'}</dd>
+                </div>
+                <div>
+                  <dt>{e.quarantined ? '页面标时' : '对外披露'}</dt>
+                  <dd>{e.recordedOnly ? '待补' : e.published}</dd>
+                </div>
+                <div>
+                  <dt>{e.local ? '本机录入' : '数据抓取'}</dt>
+                  <dd>{clockTime(e.capturedAt)}</dd>
+                </div>
+                <div>
+                  <dt>记录更新</dt>
+                  <dd>{clockTime(e.updatedAt)}</dd>
+                </div>
+              </dl>
+              <div className="clock-note">
+                <Info />
+                {e.timeNote || '均为北京时间。抓取和整理时间不参与历史披露排序。'}
               </div>
-            )}
-            <div>
-              <dt>
-                {e.role === 'deny' && !e.local
-                  ? '公告落款'
-                  : e.occurred?.includes('年度')
-                    ? '报告期间'
-                    : '事件发生'}
-              </dt>
-              <dd>{e.occurred || '未核实'}</dd>
             </div>
-            <div>
-              <dt>{e.quarantined ? '页面标时' : '对外披露'}</dt>
-              <dd>{e.recordedOnly ? '待补' : e.published}</dd>
-            </div>
-            <div>
-              <dt>{e.local ? '本机录入' : '数据抓取'}</dt>
-              <dd>{clockTime(e.capturedAt)}</dd>
-            </div>
-            <div>
-              <dt>记录更新</dt>
-              <dd>{clockTime(e.updatedAt)}</dd>
-            </div>
-          </dl>
-          <div className="clock-note">
-            <Info />
-            {e.timeNote || '均为北京时间。抓取和整理时间不参与历史披露排序。'}
-          </div>
-        </div>
-      </details>
-      <details className="reader-fold related">
-        <summary>
-          <ChevronRight />
-          关联标的<span>{related.length ? related.length + ' 个' : '尚待核对'}</span>
-        </summary>
-        <section className="assets">
-          {related.map((l) => {
-            const basis = visible.find((r) => r.id === l.basis)!
-            return (
-              <details key={l.name + l.code}>
-                <summary>
-                  <strong>{l.name}</strong>
-                  <span>{l.code || l.role}</span>
-                  <ChevronRight />
-                </summary>
-                <p>
-                  {l.code ? l.role + '。' : ''}
-                  {l.detail}
+          </details>
+          <details className="reader-fold related">
+            <summary>
+              <ChevronRight />
+              关联标的<span>{related.length ? related.length + ' 个' : '尚待核对'}</span>
+            </summary>
+            <section className="assets">
+              {related.map((l) => {
+                const basis = visible.find((r) => r.id === l.basis)!
+                return (
+                  <details key={l.name + l.code}>
+                    <summary>
+                      <strong>{l.name}</strong>
+                      <span>{l.code || l.role}</span>
+                      <ChevronRight />
+                    </summary>
+                    <p>
+                      {l.code ? l.role + '。' : ''}
+                      {l.detail}
+                    </p>
+                    {!!l.code && <StockLink name={l.name} code={l.code} className="mini asset-trend" />}
+                    <button className="mini" onClick={() => select(basis)}>
+                      核对关系出处
+                      <ChevronRight />
+                    </button>
+                  </details>
+                )
+              })}
+              {!related.length && (
+                <p className="quiet">
+                  {story.own
+                    ? story.name + ' ' + story.code + ' · 本机手动指定，关联待核。'
+                    : '此时点缺少关联材料。'}
                 </p>
-                {!!l.code && <StockLink name={l.name} code={l.code} className="mini asset-trend" />}
-                <button className="mini" onClick={() => select(basis)}>
-                  核对关系出处
-                  <ChevronRight />
-                </button>
-              </details>
-            )
-          })}
-          {!related.length && (
-            <p className="quiet">
-              {story.own
-                ? story.name + ' ' + story.code + ' · 本机手动指定，关联待核。'
-                : '此时点缺少关联材料。'}
+              )}
+            </section>
+          </details>
+          <details className="footnote">
+            <summary>
+              证据等级与文件记录 <ChevronDown />
+            </summary>
+            <p>{sources[e.grade].explain}</p>
+            <p>
+              抓取 {clockTime(e.capturedAt)} · 更新 {clockTime(e.updatedAt)}，北京时间。
             </p>
+            {e.sha256 && (
+              <>
+                <p>本次抓取文件的 SHA-256 指纹。动态网页的内容可能随访问变化。</p>
+                <code>{e.sha256}</code>
+              </>
+            )}
+            <p>
+              原始链接由发布方维护。若外站暂时无法打开，可按公告编号或原文标题检索，当前摘录仅代表抓取时的版本。
+            </p>
+          </details>
+          {!e.quarantined && (
+            <button className="mini time-jump" onClick={() => jump(e.id)}>
+              <Clock3 />
+              {e.recordedOnly ? '回到这条线索录入时' : '回到这条材料披露时'}
+            </button>
           )}
-        </section>
-      </details>
-      <details className="footnote">
-        <summary>
-          证据等级与文件记录 <ChevronDown />
-        </summary>
-        <p>{sources[e.grade].explain}</p>
-        <p>
-          抓取 {clockTime(e.capturedAt)} · 更新 {clockTime(e.updatedAt)}，北京时间。
-        </p>
-        {e.sha256 && (
-          <>
-            <p>本次抓取文件的 SHA-256 指纹。动态网页的内容可能随访问变化。</p>
-            <code>{e.sha256}</code>
-          </>
-        )}
-        <p>
-          原始链接由发布方维护。若外站暂时无法打开，可按公告编号或原文标题检索，当前摘录仅代表抓取时的版本。
-        </p>
-      </details>
-      {!e.quarantined && (
-        <button className="mini time-jump" onClick={() => jump(e.id)}>
-          <Clock3 />
-          {e.recordedOnly ? '回到这条线索录入时' : '回到这条材料披露时'}
-        </button>
+        </>
       )}
     </div>
   )

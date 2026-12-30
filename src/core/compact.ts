@@ -1,16 +1,16 @@
-import type { Story } from './types.ts'
+import type { Story, Evidence } from './types.ts'
+import { parseCutoff } from './cutoff.ts'
+import { quoteVector } from './quoteVector.ts'
+import { publicSnapshot } from './temporal.ts'
+import { parseWall, visibleKey, wall } from './time.ts'
 import { examples } from '../data/exemplars.ts'
 import { topics } from '../data/topics.ts'
 import { normalize } from './routing.ts'
 import vectors from '../data/vectors.json' with { type: 'json' }
 
-/**
- * Small, offline student of the BGE index. Learn a multi-output ridge regression
- * from character TF-IDF to BGE space, using only the four event descriptions,
- * scope probes and example statements. No held-out queries, documents or user
- * content are part of training. The kernel is linear; solve in the dual because
- * there are many more n-grams than anchors. Fit once per browser tab.
- */
+// Historical fitting is isolated from legacy, unbounded topic exercises.
+// The model learns a projection to BGE space, never a truth or trust score.
+type Anchor = { text: string; vector: number[] }
 type Bag = Map<string, number>
 const anchors: Record<string, number[]> = vectors.index
 const grams = (s: string) => {
@@ -32,7 +32,7 @@ function dot(x: Bag, y: Bag) {
   })
   return total
 }
-function fit(stories: Story[]) {
+function tutorial(stories: Story[]) {
   const texts = [
     ...stories.filter((s) => !s.own && anchors[s.id]).map((s) => [s.id, s.description]),
     ...Object.entries(topics).flatMap(([key, group]) =>
@@ -40,7 +40,10 @@ function fit(stories: Story[]) {
     ),
     ...Object.entries(examples).flatMap(([tag, lines]) => lines.map((t, i) => [tag + i, t])),
   ]
-  const bags = texts.map(([, v]) => grams(v))
+  return fit(texts.map(([id, text]) => ({ text, vector: anchors[id] })))
+}
+function fit(basis: Anchor[]) {
+  const bags = basis.map((x) => grams(x.text))
   const N = bags.length
   const freq: Bag = new Map()
   for (const b of bags) b.forEach((_, g) => freq.set(g, 1 + (freq.get(g) ?? 0)))
@@ -67,7 +70,7 @@ function fit(stories: Story[]) {
       L[i][j] = i === j ? Math.sqrt(v) : v / L[j][j]
     }
   }
-  const Y = texts.map(([id]) => anchors[id])
+  const Y = basis.map((x) => x.vector)
   return (text: string): number[] | undefined => {
     const x = features(grams(text))
     if (x.size < 3) return
@@ -87,8 +90,56 @@ function fit(stories: Story[]) {
     return norm > 0 && Number.isFinite(norm) ? out.map((v) => v / norm) : undefined
   }
 }
-let project: ReturnType<typeof fit> | undefined
-export function compact(text: string, stories: Story[]) {
-  project ??= fit(stories)
-  return project(text)
+
+type Project = ReturnType<typeof fit>
+let exercise: Project | undefined
+const cache = new Map<string, Project>()
+
+function currentLimit(text: string, at?: string) {
+  const cut = parseCutoff(text)?.at
+  return cut && (!at || visibleKey(cut) < visibleKey(at)) ? cut : at
+}
+
+// A request with any publication boundary uses only individual visible original
+// sentences. No topic prompts, eventual event descriptors, examples, stored
+// summaries or personal records enter this fit. Caches hold only the public
+// basis, never the prompt or a user's private materials.
+export function compact(text: string, stories: Story[], records?: Evidence[], at?: string) {
+  let bound: string | undefined
+  try {
+    bound = currentLimit(text, at)
+  } catch {
+    return
+  }
+  if (!records) {
+    if (bound) return
+    // Compatibility with the original unbounded educational comparison.
+    exercise ??= tutorial(stories)
+    return exercise(text)
+  }
+  const until = bound || wall()
+  if (!parseWall(until)) return
+  const names = new Map(stories.filter((s) => !s.own).map((s) => [s.id, s.name]))
+  const visible = publicSnapshot(records, until).filter((r) => names.has(r.story))
+  if (!visible.length) return
+  const key = JSON.stringify([
+    bound || 'all',
+    visible.map((r) => [r.story, names.get(r.story), r.id, r.published, r.sha256, r.quote, r.also]),
+  ])
+  let model = cache.get(key)
+  if (!model) {
+    const data: Anchor[] = []
+    for (const r of visible) {
+      const issuer = names.get(r.story)!
+      for (const [i, quote] of [r.quote, ...(r.also ?? [])].entries()) {
+        const vector = quoteVector(issuer, r.id + ':' + i, quote)
+        if (vector) data.push({ text: issuer + ' ' + quote, vector })
+      }
+    }
+    if (!data.length) return
+    model = fit(data)
+    if (cache.size >= 10) cache.delete(cache.keys().next().value!)
+    cache.set(key, model)
+  }
+  return model(text)
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight,
   Check,
@@ -17,23 +17,63 @@ import {
 import type { Story, Evidence, NoteKind, Role } from '../core/types'
 import { noteKinds } from '../core/types'
 import { reviewEvidence, askedTime } from '../core/review'
-import { visibleKey } from '../core/time'
-import { chronicle } from '../core/engine'
+import { parseCutoff } from '../core/cutoff'
+import { publicSnapshot, storyAt } from '../core/temporal'
+import { parseWall, visibleKey, wall } from '../core/time'
+import { chronicle, stepsFor } from '../core/engine'
 import { analyze, isQuestion, normalize, restricted, type Analysis } from '../core/analyze'
 import { locateDisclosure, lookupReference, type Lookup } from '../core/lookup'
 import { loadEncoder } from '../core/model'
 import { portable } from '../core/edition'
-import { compact } from '../core/compact'
 import { blankDraft, readPDF, confirmable, type Draft } from '../core/input'
 import { notices, type ImportedNotice } from '../core/notices'
 import { Marked, OutLink } from './Shared'
+import { FieldsPreview } from './FieldsPreview'
+import { pdfHeader, type PageRange } from '../core/extractFields'
+import { owns, tickers, quoteKey } from '../core/routing'
 
 const samples = [
   ['机器人订单', '群里转发说，三花智控接到了特斯拉 6.85 亿美元的人形机器人订单。这单属实吗？'],
   ['过户和付款', '有人说赛力斯在引望股权过户那天就已经付清了 115 亿元。'],
-  ['回购期限','国科微的股份回购期限届满，是否就能认定已经完成？'],
+  ['回购期限', '国科微的股份回购期限届满，是否就能认定已经完成？'],
   ['业绩修正', '林州重机发布了 2025 年度业绩预告修正公告，预计净利润由盈转亏。'],
 ]
+const replaySamples = [
+  ['sanhua-order', '机器人订单', '三花智控机器人订单传闻有什么依据？'],
+  ['seres-yinwang', '投资引望', '赛力斯入股引望，披露了哪些进展？'],
+  ['guoke-buyback', '股份回购', '国科微回购进展如何？'],
+  ['lin-earnings', '业绩预告', '林州重机业绩预告怎么说？'],
+]
+const canLoadBGE = !portable && typeof WebAssembly !== 'undefined' && !!globalThis.crypto?.subtle
+function sampleBound(text: string, replay?: string) {
+  try {
+    const requested = askedTime(text)
+    if (requested && visibleKey(requested) > visibleKey(wall())) return 'invalid'
+    if (replay && (!requested || visibleKey(requested) > visibleKey(replay))) return replay
+    return requested ?? ''
+  } catch {
+    return 'invalid'
+  }
+}
+function visibleAt(rows: Evidence[], at: string) {
+  if (!parseWall(at)) return []
+  const through = visibleKey(at)
+  return chronicle([
+    ...publicSnapshot(rows, at),
+    ...rows.filter(
+      (e) => e.local && !e.quarantined && parseWall(e.published) && visibleKey(e.published) <= through,
+    ),
+  ])
+}
+function hasPublicBasis(text: string, rows: Evidence[], stories: Story[]) {
+  const codes = tickers(text)
+  const normalized = normalize(text)
+  const owners = stories.filter((s) => !s.own && owns(storyAt(s, rows), normalized, codes))
+  if (codes.length && !owners.length) return false
+  return rows.some((row) => !row.local && (!owners.length || owners.some((s) => s.id === row.story)))
+}
+type CheckedInput = { result: Analysis; at: string; vector?: number[] }
+
 const roles: Partial<Record<Role, string>> = {
   update: '补充进展',
   pending: '未获确认',
@@ -59,8 +99,8 @@ function inputLabel(a: Analysis, text: string) {
   return '输入声称 · ' + intent
 }
 interface Props {
-  initialText?:string
-  initialCode?:string
+  initialText?: string
+  initialCode?: string
   all: Evidence[]
   stories: Story[]
   replay?: { story?: string; at: string }
@@ -70,8 +110,13 @@ interface Props {
 export function Intake({ all, stories, saved, open, replay, initialText, initialCode }: Props) {
   const [attempted, attempt] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [d, setDraft] = useState<Draft>(()=>({...blankDraft(),text:initialText||'',code:initialCode||''}))
-  const [result, resultSet] = useState<Analysis>()
+  const [d, setDraft] = useState<Draft>(() => ({
+    ...blankDraft(),
+    text: initialText || '',
+    code: initialCode || '',
+  }))
+  const [checked, resultSet] = useState<CheckedInput>()
+  const result = checked?.result
   const [dest, target] = useState('')
   const [error, warn] = useState('')
   const [notice, say] = useState('')
@@ -80,6 +125,7 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
   const [fallback, quick] = useState(false)
   const [form, edit] = useState(false)
   const [uploaded, verified] = useState<Evidence>()
+  const [pageRanges, setPageRanges] = useState<PageRange[]>()
   const [lookup, showLookup] = useState<Lookup>()
   const [full, setFull] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -88,17 +134,87 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
   const area = useRef<HTMLTextAreaElement>(null)
   const container = useRef<HTMLDivElement>(null)
   const generation = useRef(0)
-  const story = stories.find((s) => s.id === dest)
-  const rows = chronicle(all.filter((e) => e.story === dest))
   const [when, reviewAt] = useState('')
-  const boundaryFor = (id: string) => (replay && (!replay.story || replay.story === id) ? replay.at : '')
-  const cut = boundaryFor(dest)
-  const check = reviewEvidence(result ? d.text : '', rows, when, cut)
+  const [manualCut, setCut] = useState<string>()
+  const [moreTimes, showTimes] = useState(false)
+  const [requested, request] = useState('')
+  const cut = manualCut ?? replay?.at ?? ''
+  const uploadedLater = uploaded && cut && visibleKey(uploaded.published) > visibleKey(cut)
+  const header = d.format === 'PDF' ? pdfHeader(d.text, pageRanges) : undefined
+  const previewAt = when || (header ? cut : sampleBound(d.text, cut))
+  const canRelease = cut && (header || !sampleBound(d.text))
+  const bound = previewAt || wall()
+  const previewRows = useMemo(() => visibleAt(all, bound), [all, bound])
+  const visibleStories = useMemo(
+    () =>
+      stories
+        .filter(
+          (s) => !previewAt || previewRows.some((e) => e.story === s.id) || s.id === result?.match?.id,
+        )
+        .map((s) => storyAt(s, previewRows)),
+    [stories, previewAt, previewRows, result?.match?.id],
+  )
+  const story = visibleStories.find((s) => s.id === dest)
+  const availableDocs = docs.filter(
+    (x) => parseWall(bound) && visibleKey(x.published) <= visibleKey(bound),
+  )
+  const examples = previewAt
+    ? replaySamples
+        .filter(([id]) => previewRows.some((e) => !e.local && e.story === id))
+        .map(([, label, q]) => [label, previewAt === cut ? q : '截至' + previewAt + '，' + q])
+    : samples
+  const textForReview = result ? d.text : ''
+  const horizon = checked?.at || (parseWall(bound) ? bound : wall())
+  const rows = previewRows.filter((e) => e.story === dest)
+  const range = reviewEvidence(textForReview, rows, when, cut, horizon)
+  const asOf = range.at
+  const sliced = visibleAt(rows, asOf)
+  const check = {
+    ...reviewEvidence(textForReview, sliced, when, cut, asOf),
+    note: range.note,
+    intraday: range.intraday,
+  }
+  // Only enumerate other dates after an explicit request. The list itself
+  // does not unlock any text, embeddings or citations.
+  const choices = moreTimes
+    ? stepsFor(
+        visibleAt(
+          all.filter((e) => e.story === dest && (!e.local || e.story.startsWith('local-'))),
+          wall(),
+        ),
+        wall(),
+      )
+    : check.steps
+  const canCompare =
+    canLoadBGE && !header && hasPublicBasis(d.text, result?.match ? sliced : previewRows, stories)
   const { decision, lead: source, excerpt } = check
-  const version = rows.filter((e) => e.local && e.checked && e.published < d.published)
+  const version = sliced.filter((e) => e.local && e.checked && e.published < d.published)
   const candidate =
     result?.nearest && check.use.some((e) => e.id === result.nearest?.id) ? result.nearest : undefined
   const matched = story && story.id === result?.match?.id
+  // An entry can have been saved after the last public filing. Detect an
+  // identical local entry only for the save action, never as public evidence.
+  // Leave room for a user to bookmark the same question at a different date.
+  const original = result && dest ? quoteKey(d.text) : ''
+  const duplicate =
+    result?.duplicate ??
+    (original
+      ? all.find(
+          (e) =>
+            e.local &&
+            !e.quarantined &&
+            e.story === dest &&
+            quoteKey(e.quote) === original &&
+            !(
+              matched &&
+              !story.own &&
+              d.kind === '提问' &&
+              e.kind === '提问' &&
+              e.askedAt &&
+              e.askedAt !== check.at
+            ),
+        )
+      : undefined)
   const rumorSource =
     matched &&
     !check.origin &&
@@ -108,9 +224,11 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
   const update = (patch: Partial<Draft>) => setDraft((prev) => ({ ...prev, ...patch }))
   const clear = () => {
     transfer.current?.abort()
+    request('')
     quick(false)
     attempt(false)
     reviewAt('')
+    showTimes(false)
     resultSet(undefined)
     warn('')
     say('')
@@ -130,7 +248,15 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
   useEffect(() => {
     if (error) container.current?.querySelector('[role=alert]')?.scrollIntoView({ block: 'nearest' })
   }, [error])
-  async function run(text = d.text, useBGE = full) {
+  function releaseCut() {
+    setCut('')
+    showLookup(undefined)
+    warn('')
+    request('')
+    if (lookup) void run(d.text, full, false, '')
+  }
+  async function run(text = d.text, useBGE = full, changeBound = false, scope = cut) {
+    request('')
     const clean = text.trim()
     const guard = restricted(clean)
     if (guard || normalize(clean).length < 6 || clean.length > 3000) {
@@ -139,21 +265,49 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
     }
     let until: string | undefined
     try {
-      until = askedTime(clean)
+      until = when || (header ? undefined : askedTime(clean))
     } catch (e) {
       warn((e as Error).message)
+      return
+    }
+    if (until && visibleKey(until) > visibleKey(wall())) {
+      warn('目前只能核对历史披露。请改用已经过去的日期和时刻。')
+      return
+    }
+    if (!changeBound && until && scope && visibleKey(until) > visibleKey(scope)) {
+      request(until)
+      warn('问题中的时间晚于当前回放 ' + scope + '。尚未使用之后的材料。')
       return
     }
     warn('')
     const key = ++generation.current
     transfer.current?.abort()
-    const candidates = all.filter((e) => {
-      const boundary = until || boundaryFor(e.story)
-      return !boundary || visibleKey(e.published) <= visibleKey(boundary)
-    })
-    const hit =
-      locateDisclosure(clean, candidates, d.format === '扶摇' ? d.published : undefined) ??
-      lookupReference(clean, candidates, until)
+    if (until) setCut(until)
+    const horizon = until || scope || wall()
+    const candidates = visibleAt(all, horizon)
+    let hit: Lookup | undefined
+    if (header) {
+      const issuer = stories.find((s) => !s.own && s.code.split('.')[0] === header.code)
+      if (!issuer || issuer.name !== header.name) {
+        busy('')
+        warn(
+          issuer
+            ? 'PDF 首页的证券代码和简称不一致。请核对原件，或粘贴一条明确的说法。'
+            : '当前档案没有收录 PDF 首页的主体。请核对代码，或粘贴关键原句单独记录。',
+        )
+        return
+      }
+      hit = locateDisclosure(issuer.code + ' ' + header.number, candidates)
+      if (!hit) {
+        busy('')
+        warn('未能按首页编号查找。请核对代码、简称和编号，或粘贴关键原句。')
+        return
+      }
+    } else {
+      hit =
+        locateDisclosure(clean, candidates, d.format === '扶摇' ? d.published : undefined) ??
+        lookupReference(clean, candidates, until)
+    }
     if (hit) {
       resultSet(undefined)
       busy('')
@@ -167,6 +321,8 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
     transfer.current = ctrl
     setProgress(0)
     let vec: number[] | undefined
+    // A successful model download cannot manufacture a visible document.
+    useBGE = useBGE && canLoadBGE && hasPublicBasis(clean, candidates, stories)
     let useLite = !useBGE
     if (useBGE) {
       busy('正在本机比对语义…')
@@ -182,11 +338,37 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
       }
     }
     if (key !== generation.current) return
-    if (useLite) vec = compact(clean, stories)
     quick(useBGE && useLite)
-    const a = analyze(clean, stories, candidates, vec, useLite ? '轻量模型' : 'BGE')
-    resultSet(a)
     busy('')
+    compare(clean, candidates, horizon, when, vec, useLite)
+    requestAnimationFrame(() => container.current?.querySelector('.intake-scroll')?.scrollTo({ top: 0 }))
+  }
+  function compare(
+    clean: string,
+    candidates: Evidence[],
+    horizon: string,
+    selected: string,
+    vec: number[] | undefined,
+    lite: boolean,
+  ) {
+    candidates = candidates.filter((e) => !e.local || e.story.startsWith('local-'))
+    const subject = selected ? (parseCutoff(clean)?.subject ?? clean) : clean
+    const mode = lite ? '轻量模型' : 'BGE'
+    let a = analyze(subject, stories, candidates, vec, mode, horizon)
+    // A question about an earlier stage (e.g. the day of registration)
+    // narrows the candidate set before presenting similarities or duplicates.
+    const at =
+      selected ||
+      reviewEvidence(
+        clean,
+        candidates.filter((e) => e.story === a.match?.id),
+        '',
+        cut,
+        horizon,
+      ).at
+    if (a.match && visibleKey(at) < visibleKey(horizon))
+      a = analyze(subject, stories, visibleAt(candidates, at), vec, mode, at)
+    resultSet({ result: a, at: horizon, vector: vec })
     target(a.match?.id ?? '')
     update({
       text: clean,
@@ -197,24 +379,41 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
       checked: false,
       replaceId: '',
     })
-    requestAnimationFrame(() => container.current?.querySelector('.intake-scroll')?.scrollTo({ top: 0 }))
+  }
+  function moveTo(at: string) {
+    if (!checked || !parseWall(at) || visibleKey(at) > visibleKey(wall())) return
+    // Only a query embedding may be reused. Document matches, routing,
+    // deduplication and the lightweight projection must all be recomputed.
+    const candidates = visibleAt(all, at)
+    setCut(at)
+    reviewAt(at)
+    showTimes(false)
+    warn('')
+    request('')
+    compare(d.text, candidates, at, at, checked.vector, !checked.vector)
   }
   function chooseSample(s: string) {
     clear()
+    setDocs([])
     setDraft({ ...blankDraft(), text: s })
+    setPageRanges(undefined)
     requestAnimationFrame(() => area.current?.focus())
   }
   async function importFile(file?: File) {
     if (!file) return
     clear()
     setDraft(blankDraft())
+    setPageRanges(undefined)
     setDocs([])
     const key = generation.current
     try {
       busy('正在本机读取文件…')
       if (file.name.toLowerCase().endsWith('.json')) {
         if (file.size > 800000) throw Error('公告索引超过 800 KB。')
-        const list = notices(await file.text())
+        const list = notices(await file.text()).filter(
+          (item) => visibleKey(item.published) <= visibleKey(cut || wall()),
+        )
+        if (!list.length) throw Error('当前时点没有可见的公告标题。请核对披露时间，或切换时点后再读。')
         if (key === generation.current) {
           setDocs(list)
           say('已读取扶摇公告索引。只把标题当作线索，请打开原件核对。')
@@ -224,13 +423,19 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
         if (generation.current !== key) return
         if (f.existing) {
           verified(f.existing)
-          say('文件指纹与已核验的公开原件完全一致。该材料已在档案中，无需重复添加。')
+          if (!cut || visibleKey(f.existing.published) <= visibleKey(cut))
+            say('文件指纹与已核验的公开原件完全一致。该材料已在档案中，无需重复添加。')
         } else if (f.text) {
           update({ format: 'PDF', text: f.text })
+          setPageRanges(f.pageRanges)
+          const missing = f.unreadablePages.length
+            ? '第 ' + f.unreadablePages.join('、') + ' 页未读到正文。'
+            : ''
           say(
-            '已提取本机 PDF 前 ' +
-              Math.min(6, f.pages) +
-              ' 页（最多 3,000 字）。请校读后只保留一条关键陈述，核对披露日期。',
+            '已提取本机 PDF ' +
+              (f.truncated ? '部分文字（前 6 页内，最多 3,000 字）。' : '文字。') +
+              missing +
+              '文件指纹未匹配，按待核线索处理。请核对页码、表头及披露日。',
           )
         }
       }
@@ -275,7 +480,7 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
     attempt(false)
     warn('')
     target(id)
-    reviewAt('')
+    showTimes(false)
     update({ replaceId: '', checked: false })
     if (id === '') edit(true)
   }
@@ -301,6 +506,16 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                 ? '离线版 · 使用本机轻量模型。可粘贴消息、识别已收录的 PDF 原件。'
                 : '粘贴一条消息，核对它和已有事件的关系。文字和文件只在浏览器处理。'}
             </p>
+            {cut && !uploaded && (
+              <p className="intake-cut">
+                仅核对截至 {parseWall(previewAt) ? previewAt : cut} 的披露
+                {canRelease && (
+                  <button type="button" className="mini" disabled={!!phase} onClick={releaseCut}>
+                    切换到档案末条
+                  </button>
+                )}
+              </p>
+            )}
             <label className="text-box">
               <span>待核实的原话</span>
               <textarea
@@ -308,10 +523,15 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                 maxLength={3000}
                 rows={4}
                 ref={area}
-                placeholder="例如，网传三花智控接到了特斯拉的机器人订单……"
+                placeholder={
+                  previewAt
+                    ? '输入公司名称或代码及需要核实的说法'
+                    : '例如，网传三花智控接到了特斯拉的机器人订单……'
+                }
                 onChange={(e) => {
                   clear()
-                  update({ text: e.target.value })
+                  if (pageRanges) setPageRanges(undefined)
+                  update({ text: e.target.value, ...(d.format === 'PDF' ? { format: '摘录' } : {}) })
                 }}
                 onKeyDown={(e) => {
                   if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') void run()
@@ -319,16 +539,32 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
               />
               <small>{d.text.length} / 3000</small>
             </label>
+            {d.format !== '扶摇' && !!d.text.trim() && !phase && (
+              <FieldsPreview
+                text={d.text}
+                names={visibleStories.filter((s) => !s.own).map((s) => s.name)}
+                pageRanges={pageRanges}
+                locate={({ start, end }) => {
+                  const editor = area.current
+                  if (!editor) return
+                  editor.focus({ preventScroll: true })
+                  editor.setSelectionRange(start, end)
+                  editor.scrollIntoView({ block: 'nearest' })
+                }}
+              />
+            )}
           </>
         )}
-        <div className="samples">
-          <span>试一条</span>
-          {samples.map(([k, v]) => (
-            <button key={k} disabled={!!phase} onClick={() => chooseSample(v)}>
-              {k}
-            </button>
-          ))}
-        </div>
+        {!!examples.length && !header && !uploaded && (
+          <div className="samples">
+            <span>试一条</span>
+            {examples.map(([k, v]) => (
+              <button key={k} disabled={!!phase} onClick={() => chooseSample(v)}>
+                {k}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="file-options" style={result ? { display: 'none' } : undefined}>
           <label className="file-label">
             <Paperclip />
@@ -355,10 +591,27 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                 ? '离线版可核对 10 MB 内的已收录 PDF。其他材料请粘贴文本。'
                 : '可在本机读取文字 PDF（10 MB 内）。文件与收录原件指纹一致时直接定位原文，其他文件都标为待核。'}
             </p>
-            <p>
-              还可以输入公司和公告编号，例如「三花智控 2025-093」。输入「601127.SH
-              关于重大资产购买的进展公告」可按日期选同名版本。
-            </p>
+            {previewAt ? (
+              <p>输入公司名和公告编号可查当时已披露的原件。标题相同时，请再核对公告编号和日期。</p>
+            ) : (
+              <p>
+                还可以输入公司和公告编号，例如「三花智控 2025-093」。输入「601127.SH
+                关于重大资产购买的进展公告」可按日期选同名版本。
+              </p>
+            )}
+            {header ? (
+              <p>本机文件仅按首页编号查找同名原件。报告期或正文所提日期不会用作回放时间。</p>
+            ) : (
+              !portable && (
+                <p>
+                  {canCompare
+                    ? 'BGE 首次使用约需下载 35 MB，只在本机比较可见原句。语义相近不代表消息属实。'
+                    : !canLoadBGE
+                      ? '当前浏览器不支持完整 BGE，可继续使用轻量模型。'
+                      : '还没有可供语义比对的公开摘句，请核对披露时点。'}
+                </p>
+              )
+            )}
             <p>
               扶摇需独立授权。克隆源码，在本机设置 FUYAO_API_KEY，运行{' '}
               <code>npm run fuyao -- 002050.SZ</code>，选择生成的
@@ -366,7 +619,7 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
             </p>
           </div>
         )}
-        {docs.length > 0 && (
+        {availableDocs.length > 0 && !result && (
           <label>
             选择一项公告
             <select
@@ -378,7 +631,7 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                   setDraft(blankDraft())
                   return
                 }
-                const item = docs[Number(e.target.value)]
+                const item = availableDocs[Number(e.target.value)]
                 clear()
                 setDraft({
                   ...blankDraft(),
@@ -394,7 +647,7 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
               <option value="" disabled>
                 请选择
               </option>
-              {docs.map((x, i) => (
+              {availableDocs.map((x, i) => (
                 <option key={i} value={i}>
                   {x.published} · {x.title}
                 </option>
@@ -415,16 +668,20 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                 ? '未定位到对应公告'
                 : lookup.matches.length > 1
                   ? '有 ' + lookup.matches.length + ' 份同名公告，请按披露日选版本'
-                  : '找到一份对应公告'}
+                  : header
+                    ? '找到一份同号公告'
+                    : '找到一份对应公告'}
             </h3>
             <p>
               {lookup.issuer} · {lookup.byNumber ? '按公司和编号查找' : '按公司和标题查找'}
               {lookup.date ? ' · ' + lookup.date : ''}
-              {lookup.cutoff && ' · 截至 ' + lookup.cutoff}
+              {(lookup.cutoff || cut) && ' · 截至 ' + (lookup.cutoff || cut)}
             </p>
             <p>
               {lookup.matches.length
-                ? '只检索当前可见的文档。点击回到该版披露时点，核对公告原句。'
+                ? header
+                  ? '仅按首页代码、简称和编号查找，不能证明本机文件与原件一致。请打开公开原件逐句对照。'
+                  : '只检索当前可见的文档。点击回到该版披露时点，核对公告原句。'
                 : '该时点的档案中没有同时满足条件的原件。请核对日期、编号或粘贴原句。'}
             </p>
             {lookup.matches.map((e) => (
@@ -444,6 +701,18 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
               </button>
             ))}
           </section>
+        ) : uploaded && uploadedLater ? (
+          <section className="match">
+            <h3>原件晚于当前回放时点</h3>
+            <p>当前仅核对至 {cut}，这份文件未用于判断。切换到其披露时点后可看原句。</p>
+            <button
+              className="primary"
+              onClick={() => open(uploaded.story, uploaded.id, uploaded.published)}
+            >
+              切换到原件披露时
+              <ArrowRight />
+            </button>
+          </section>
         ) : uploaded ? (
           <section className="match">
             <h3>
@@ -451,11 +720,6 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
               已核对原件 · {uploaded.number}
             </h3>
             <p>{uploaded.title}</p>
-            {replay &&
-              boundaryFor(uploaded.story) &&
-              visibleKey(uploaded.published) > visibleKey(replay.at) && (
-                <p className="caution">这份文件晚于当前回放时点。打开后将切换至其披露日。</p>
-              )}
             <blockquote>
               <Marked item={uploaded} />
             </blockquote>
@@ -470,7 +734,11 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
         ) : (
           <>
             <div className="run">
-              {result ? (
+              {header ? (
+                <small>
+                  {header.name} · {header.number}
+                </small>
+              ) : result ? (
                 <small>
                   <Cpu />
                   {result.method === 'BGE' ? 'BGE 中文模型' : result.method} · 本机运行
@@ -485,21 +753,31 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                   <Cpu />
                   <select
                     aria-label="核对模型"
-                    value={full ? 'bge' : 'compact'}
+                    disabled={!!phase || !canCompare}
+                    value={full && canCompare ? 'bge' : 'compact'}
                     onChange={(e) => setFull(e.target.value === 'bge')}
                   >
                     <option value="compact">轻量模型 · 本机运行</option>
-                    {!portable && <option value="bge">BGE 中文模型 · 约 35 MB</option>}
+                    {canCompare && <option value="bge">BGE 中文模型 · 约 35 MB</option>}
                   </select>
                 </span>
               )}
               {!result && (
                 <button className="primary" disabled={!!phase} onClick={() => void run()}>
                   <ScanSearch />
-                  {phase || 'AI 核对'}
+                  {phase || (header ? '按编号查原件' : 'AI 核对')}
                 </button>
               )}
             </div>
+            {!result && !phase && !portable && !canCompare && !header && (
+              <small>
+                {canLoadBGE
+                  ? previewAt === 'invalid'
+                    ? '日期或时点不明确。请保留一个截止时点，或粘贴需要核对的一句原文。'
+                    : '当前范围没有可比对的相关公开摘句，暂不用完整 BGE。请核对主体和日期。'
+                  : '当前浏览器不支持完整 BGE。可用轻量模型核对。'}
+              </small>
+            )}
             {!result && phase.includes('比对') && (
               <button
                 className="mini"
@@ -518,9 +796,11 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                     <AlertCircle />
                     BGE 加载或推理失败。
                     {result.method === '轻量模型' ? '本次改用轻量模型，建议核实归属。' : ''}
-                    <button className="mini" disabled={!!phase} onClick={() => void run(d.text, true)}>
-                      重试 BGE
-                    </button>
+                    {canCompare && (
+                      <button className="mini" disabled={!!phase} onClick={() => void run(d.text, true)}>
+                        重试 BGE
+                      </button>
+                    )}
                   </p>
                 )}
                 {result.method === '关键词' && (
@@ -528,8 +808,10 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                 )}
                 <div className="match-title">
                   <span>
-                    {result.duplicate
-                      ? '已收录该原话'
+                    {duplicate
+                      ? duplicate.local
+                        ? '本机已收录该原话'
+                        : '已收录该原话'
                       : result.match
                         ? '建议归入已有事件'
                         : '建议另建事件'}
@@ -542,16 +824,25 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                     : result.match?.question || '暂未找到可确认的同一事件'}
                 </h3>
                 <p className={matched ? 'match-advice' : undefined}>
-                  {matched ? '请确认归属，保存仅影响本机记录。' : result.reason}
+                  {duplicate
+                    ? duplicate.local
+                      ? '仅在本机保存过，不重复添加，不计入公开证据。打开已有出处将进入本机记录。'
+                      : '可直接核对原件，不重复添加。'
+                    : matched
+                      ? '请确认归属，保存仅影响本机记录。'
+                      : result.reason}
                 </p>
-                {result.nearby && (
+                {result.nearby && previewRows.some((e) => !e.local && e.story === result.nearby?.id) && (
                   <details className="past-event">
                     <summary>
                       相近历史事件 · {result.nearby.short}
                       <ChevronDown />
                     </summary>
                     <p>仅供比对，不能据此判断当前说法。要保留本条消息，请先另建事件。</p>
-                    <button className="mini" onClick={() => open(result.nearby!.id, '')}>
+                    <button
+                      className="mini"
+                      onClick={() => open(result.nearby!.id, '', previewAt || undefined)}
+                    >
                       单独打开历史档案
                       <ChevronRight />
                     </button>
@@ -565,27 +856,35 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                       <select
                         value={check.at}
                         aria-label="核对时点"
-                        onChange={(e) => reviewAt(e.target.value)}
+                        onChange={(e) =>
+                          e.target.value === 'more' ? showTimes(true) : moveTo(e.target.value)
+                        }
                       >
-                        {!check.steps.some((p) => p.at === check.at) && (
+                        {!choices.some((p) => p.at === check.at) && (
                           <option value={check.at}>
                             {check.at}
                             {check.at.length === 10 ? ' · 日末' : ''}
                           </option>
                         )}
-                        {check.steps.map((p) => (
+                        {choices.map((p) => (
                           <option key={p.at} value={p.at}>
                             {p.at}
-                            {p.type === 'expiry' ? ' · 到期' : p.at.length === 10 ? ' · 日末' : ''}
+                            {p.at.length === 10 ? ' · 日末' : ''}
                           </option>
                         ))}
+                        {!moreTimes &&
+                          (previewAt ||
+                            check.note.startsWith('按该阶段') ||
+                            check.note.startsWith('按所问')) && (
+                            <option value="more">查看其他披露时点…</option>
+                          )}
                       </select>
-                      <span className="asof-note">{check.note}</span>
+                      <span className="asof-note">
+                        {moreTimes ? '已列出全部收录时点，请选择' : check.note}
+                      </span>
                     </label>
                     {check.beyond && (
-                      <p className="caution">
-                        档案只覆盖到 {check.last}。以下为历史判断，无法据此确认后续进展。
-                      </p>
+                      <p className="caution">当前可见材料截至 {check.last}。此后进展仍需核实。</p>
                     )}
                     <div>
                       <strong className={decision.tone}>
@@ -678,19 +977,19 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                   </summary>
                   <p>
                     {result.method === 'BGE'
-                      ? 'BGE 比较文本和事件描述、原句的语义距离，叠加主体与事项检查。'
+                      ? 'BGE 在本机比较输入与当时可见的原句，再核对主体、事项和期间。'
                       : result.method === '轻量模型'
-                        ? '轻量模型根据字词组合估计语义向量，参照 BGE 编码的样例，再检查主体、事项与期间。'
+                        ? '轻量模型利用当时可见的原句估计文本相似性，再核对主体、事项和期间。'
                         : '关键词与主体、事项规则匹配。'}
                     {result.hits.length > 0 && '命中 ' + result.hits.join('、') + '。'}
                   </p>
                   {result.semantic !== undefined && (
                     <p>
                       语义相似度 {result.semantic.toFixed(3)}
-                      ，取事件描述、检索短句和可用材料中的最高余弦相似度。它只用于找相关内容，不是真实概率。
+                      ，取可见原句中的最高余弦相似度。只衡量内容接近程度，不能用来判断真实性。
                     </p>
                   )}
-                  {!portable && result.method !== 'BGE' && !fallback && (
+                  {canCompare && result.method !== 'BGE' && !fallback && (
                     <button
                       className="mini"
                       onClick={() => {
@@ -706,12 +1005,10 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                     <p>文字与一条材料相近。请核对消息是否转述自同一来源。</p>
                   )}
                 </details>
-                {result.duplicate ? (
+                {duplicate ? (
                   <button
                     className="secondary"
-                    onClick={() =>
-                      open(result.duplicate!.story, result.duplicate!.id, result.duplicate!.published)
-                    }
+                    onClick={() => open(duplicate.story, duplicate.id, duplicate.published)}
                   >
                     <Link2 />
                     打开已有出处
@@ -722,7 +1019,7 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                       <label>
                         归档到
                         <select value={dest} onChange={(e) => changeStory(e.target.value)}>
-                          {stories.map((s) => (
+                          {visibleStories.map((s) => (
                             <option key={s.id} value={s.id}>
                               {s.name} · {s.short}
                             </option>
@@ -821,10 +1118,15 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
           <p role="alert" className="caution">
             <AlertCircle />
             {error}
+            {requested && (
+              <button className="mini" onClick={() => run(d.text, full, true)}>
+                切换到 {requested} 核对
+              </button>
+            )}
           </p>
         )}
       </div>
-      {result && !result.duplicate && (
+      {result && !duplicate && (
         <div className="actionbar">
           <small>仅存本机 · {story ? story.name + ' ' + story.short : '另建事件'}</small>
           <button className="secondary" onClick={() => clear()}>

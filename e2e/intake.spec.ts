@@ -43,9 +43,12 @@ test('09 新建自己的事件，再补一条更正，同一时间线保留旧�
   await p.reload()
   await expect(p.locator('.case-button')).toHaveCount(5)
   await p.locator('.side-end button').click()
-  await expect(p.getByRole('dialog')).toContainText('保存 2 条线索')
+  await expect(p.locator('h1')).toHaveText('本机记录')
+  await expect(p.locator('.records-foot')).toContainText('共 2 条个人记录')
   await exact(p, '清空记录').click()
   await exact(p, '确认清空线索和关注').click()
+  await expect(p.locator('.records-item')).toHaveCount(0)
+  await exact(p, '事件追踪').click()
   await expect(p.locator('.case-button')).toHaveCount(4)
 })
 test('10 伪 PDF、坏索引和符合约定的测试索引，对标题不冒充正文', async ({ page: p }) => {
@@ -140,6 +143,10 @@ if (workerPath) {
     const txt = await p.locator('textarea').inputValue()
     expect(txt.replace(/\s+/g, '')).toContain('以上关于三花智控获得机器人大额订单的传言不属实')
     await expect(p.getByText('文件指纹与已核验的公开原件完全一致。', { exact: false })).toHaveCount(0)
+    await exact(p, '按编号查原件').click()
+    await expect(p.getByTestId('notice-matches')).toContainText('不能证明本机文件与原件一致')
+    await expect(p.locator('.notice-link')).toContainText('2025-093')
+    await expect(p.locator('.intake-body')).not.toContainText('已核对原件')
   })
 }
 
@@ -221,7 +228,147 @@ test('19 真实公告同题三版可选，回放中隐去之后披露的文件',
   await expect(p.locator('.notice-lookup')).toContainText('未定位到对应公告')
   await p.locator('textarea').fill('三花智控 2025-093')
   await exact(p, 'AI 核对').click()
+  // The replay bound is shared across companies. A missing document must
+  // not unlock later evidence until the user deliberately changes scope.
+  await expect(p.locator('.notice-lookup')).toContainText('未定位到对应公告')
+  await expect(p.locator('.notice-link')).toHaveCount(0)
+  await expect(p.locator('.notice-lookup')).not.toContainText('2025-10-16')
+  await exact(p, '切换到档案末条').click()
+  await expect(p.locator('.notice-link')).toHaveCount(1)
+  await expect(p.locator('.notice-link')).toContainText('2025-093')
   await p.locator('.notice-link').click()
   await expect(p.locator('.reader .metadata')).toContainText('2025-093')
   await expect(p.locator('.asof')).toContainText('2025-10-16')
+})
+
+test('回拨时点后重算同句和相似材料，主动展开其他日期后才能跨日', async ({ page: p }) => {
+  await ready(p)
+  await enter(p, '以上关于三花智控获得机器人大额订单的传言不属实')
+  const at = p.getByLabel('核对时点')
+  const body = p.getByTestId('analysis')
+  await expect(body).toContainText('已收录该原话')
+  await expect(exact(p, '打开已有出处')).toBeVisible()
+  await at.selectOption('2025-10-15 17:01:43')
+  await expect(body).not.toContainText('已收录该原话')
+  await expect(exact(p, '打开已有出处')).toHaveCount(0)
+  await expect(body).not.toContainText('公司公告否认')
+  await expect(body).not.toContainText('2025-093')
+  await expect(at.locator('option[value="2025-10-16"]')).toHaveCount(0)
+  await expect(p.locator('.match-proof')).toContainText('尚未证实')
+  // Opening the list reveals dates only. The old answer is still in effect.
+  await at.selectOption('more')
+  await expect(at.locator('option[value="2025-10-16"]')).toHaveCount(1)
+  await expect(body).not.toContainText('2025-093')
+  await expect(p.locator('.match-proof')).toContainText('尚未证实')
+  await at.selectOption('2025-10-16')
+  await expect(body).toContainText('已收录该原话')
+  await expect(body).toContainText('公司已否认')
+  await expect(exact(p, '打开已有出处')).toBeVisible()
+  await at.selectOption('2025-10-15 17:01:43')
+  await expect(body).not.toContainText('已收录该原话')
+  await expect(body).not.toContainText('2025-093')
+})
+test('日期上限、手动放开和编辑后复查均不自动使用新披露', async ({ page: p }) => {
+  await ready(p)
+  await enter(p, '三花智控机器人订单属实吗？')
+  const at = p.getByLabel('核对时点')
+  await at.selectOption('2025-10-15 17:01:43')
+  await exact(p, '修改待核实的原话').click()
+  await exact(p, '接入说明').click()
+  await expect(p.locator('.intake-body')).not.toContainText('2025-093')
+  await expect(p.locator('.intake-body')).not.toContainText('业绩修正')
+  await p.locator('textarea').fill('截至2025-10-16，三花智控机器人订单属实吗？')
+  await exact(p, 'AI 核对').click()
+  await expect(p.getByRole('alert')).toContainText('尚未使用之后的材料')
+  await expect(p.locator('.match-proof')).toHaveCount(0)
+  await exact(p, '切换到 2025-10-16 核对').click()
+  await expect(p.locator('.match-proof')).toContainText('公司已否认')
+  // A date in the submitted text must not override a later manual selection.
+  await at.selectOption('2025-10-15 17:01:43')
+  await expect(p.locator('.match-proof')).toContainText('尚未证实')
+  await expect(p.getByTestId('analysis')).not.toContainText('2025-093')
+  await at.selectOption('more')
+  await at.selectOption('2025-10-18 09:54:54')
+  await expect(at).toHaveValue('2025-10-18 09:54:54')
+  await expect(p.locator('.match-proof')).toContainText('公司已否认')
+})
+test('库中没有可见摘句时不提供完整模型，不预告后续案例或公告', async ({ page: p }) => {
+  await ready(p)
+  await p.locator('.add').click()
+  await p.locator('textarea').fill('截至2025年4月1日，三花智控机器人订单有公告吗？')
+  // Other issuers have records by now. None of those is evidence for this one.
+  await expect(p.getByLabel('核对模型')).toBeDisabled()
+  await p.locator('textarea').fill('截至2020年1月1日，三花智控机器人订单有公告吗？')
+  await expect(p.getByLabel('核对模型')).toBeDisabled()
+  await expect(p.getByLabel('核对模型').locator('option[value="bge"]')).toHaveCount(0)
+  await expect(p.locator('.samples')).toHaveCount(0)
+  await exact(p, '接入说明').click()
+  await expect(p.locator('.how')).not.toContainText('2025-093')
+  await exact(p, 'AI 核对').click()
+  await expect(p.getByTestId('analysis')).not.toContainText('2025-093')
+  await expect(p.getByTestId('analysis')).not.toContainText('2025-10-16')
+  await expect(p.getByRole('button', { name: /用 BGE 重新核对/ })).toHaveCount(0)
+})
+if (workerPath)
+  test('回放时输入后续版本 PDF 或标题索引，核对前不显示后来的原文与标题', async ({ page: p }) => {
+    await ready(p)
+    await enter(p, '截至2025年10月15日17:30，三花智控的机器人订单属实吗？')
+    await exact(p, '在时间线核对').click()
+    await p.locator('.add').click()
+    const upload = p.getByLabel('读取 PDF 或扶摇索引')
+    await upload.setInputFiles({
+      name: 'test.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(
+        JSON.stringify({
+          provider: 'fuyao',
+          schema: 1,
+          thscode: '002050.SZ',
+          items: [
+            {
+              seq: '10001',
+              url: 'https://news.10jqka.com.cn/fixture',
+              date: '2025-10-16',
+              title: '只有未来才出现的测试标题',
+            },
+          ],
+        }),
+      ),
+    })
+    await expect(p.getByRole('alert')).toContainText('当前时点没有可见的公告标题')
+    await expect(p.locator('.intake-body')).not.toContainText('只有未来才出现的测试标题')
+    await upload.setInputFiles({
+      name: 'local.pdf',
+      mimeType: 'application/pdf',
+      buffer: await readFile(workerPath),
+    })
+    await expect(p.locator('.match')).toContainText('原件晚于当前回放时点')
+    await expect(p.locator('.intake-body')).not.toContainText('2025-093')
+    await expect(p.locator('.intake-body')).not.toContainText('传言不属实')
+    await exact(p, '切换到原件披露时').click()
+    await expect(p.locator('.reader .metadata')).toContainText('2025-093')
+    await expect(p.locator('.asof')).toContainText('2025-10-16')
+  })
+test('本机同句只影响保存，不覆盖公开判断，也不重复写入', async ({ page: p }) => {
+  await ready(p)
+  const text = '听说三花智控的机器人订单传言尚未证实。'
+  await enter(p, text)
+  const proof = p.locator('.match-proof')
+  await expect(proof).toContainText('公司已否认')
+  const original = await proof.locator('blockquote').first().innerText()
+  await exact(p, '保存到此事件').click()
+  await expect(p.locator('.local-note')).toContainText('1 条本机线索')
+  await p.reload()
+  await enter(p, text)
+  await expect(p.getByTestId('analysis')).toContainText('本机已收录该原话')
+  await expect(p.getByTestId('analysis')).toContainText('不计入公开证据')
+  await expect(exact(p, '保存到此事件')).toHaveCount(0)
+  await expect(proof).toContainText('公司已否认')
+  await expect(proof.locator('blockquote').first()).toHaveText(original)
+  await p.getByLabel('核对时点').selectOption('2025-10-15 17:01:43')
+  await expect(proof).toContainText('尚未证实')
+  await expect(proof).not.toContainText('2025-093')
+  await expect(exact(p, '保存到此事件')).toHaveCount(0)
+  await p.keyboard.press('Escape')
+  await expect(p.locator('.local-note')).toContainText('1 条本机线索')
 })

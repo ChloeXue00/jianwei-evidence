@@ -1,12 +1,26 @@
 import type { Story, Evidence, Decision } from './types.ts'
-import { rootGroups, pairsFor, sources, kindLabel } from './engine.ts'
-import { wall, clockTime } from './time.ts'
+import { decide, atTime, rootGroups, pairsFor, sources, kindLabel } from './engine.ts'
+import { publicSnapshot, storyAt } from './temporal.ts'
+import { wall, clockTime, parseWall, visibleKey } from './time.ts'
 import { citationLink, pageFor } from './data.ts'
 
 const safe = (s: string) => s.replace(/[\r\n]+/g, ' ').replace(/([\\*_[\]<>#\x60|~!])/g, '\\$1')
-export function report(story: Story, input: Evidence[], dec: Decision, at: string) {
-  const rows = input.filter((r) => r.kind !== '提问')
-  const questions = input.filter((r) => r.kind === '提问')
+export function report(story: Story, input: Evidence[], _decision: Decision, at: string) {
+  if (!parseWall(at) || visibleKey(at) > visibleKey(wall())) throw Error('核对报告需要有效的历史时点。')
+  const subject = input.filter((r) => r.story === story.id && !r.quarantined)
+  const rows = atTime(
+    [...publicSnapshot(subject, at), ...subject.filter((r) => r.local && r.kind !== '提问')],
+    at,
+  )
+  const questions = subject.filter(
+    (r) =>
+      r.local &&
+      r.kind === '提问' &&
+      (r.askedAt ? visibleKey(r.askedAt) === visibleKey(at) : visibleKey(r.published) <= visibleKey(at)),
+  )
+  // Never trust the caller's last rendered status across a time change.
+  const dec = decide(rows, at)
+  story = storyAt(story, rows)
   const number = (e?: Evidence) => (e ? rows.findIndex((r) => r.id === e.id) + 1 : 0)
   const lead = number(dec.lead),
     other = number(dec.affected)
@@ -92,7 +106,7 @@ export function report(story: Story, input: Evidence[], dec: Decision, at: strin
           '',
         ]
       : []),
-    '只收录给定时点可用的材料，按披露日期重建。发生时间不等于披露时间。无可核对修订时间的可疑报道不纳入。个人记录不属于公开核验集。本报告不构成投资建议。',
+    '索引覆盖收录的原文摘录。只采用给定时点可用的材料，按公开披露时间重建。抓取、更新是核对记录，不代表系统当时已采集。未收录不代表未发生。发生时间不等于披露时间。无可核对修订时间的可疑报道不纳入。个人记录不属于公开核验集。本报告不构成投资建议。',
   ]
   return data.join('\n')
 }

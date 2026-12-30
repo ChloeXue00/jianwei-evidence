@@ -118,8 +118,8 @@ test('23 同源两页同时保存、交叉关注和删除，刷新不丢记录�
   for (const p of [a, b]) {
     await p.reload()
     await p.locator('.side-end button').click()
-    await expect(dialog(p)).toContainText('关注 2 个事件，保存 2 条线索')
-    await expect(dialog(p)).not.toContainText(q2)
+    await expect(p.locator('.records-foot')).toContainText(/关注 2 个事件.*共 2 条个人记录/)
+    await expect(p.locator('.records-page')).not.toContainText(q2)
   }
 })
 test('24 本机断言无出处时不出现在事实里，补充来源保留原话和首次录入时间', async ({ page: p }) => {
@@ -308,9 +308,7 @@ test('31 盘中提问保存、刷新、从本机记录打开、导出都停在�
   await button(p, '回到末条').click()
   await expect(p.getByTestId('status')).toHaveText('对价已付清')
   await p.locator('.side-end button').click()
-  await dialog(p)
-    .getByRole('button', { name: /我的提问.*2025-04-01/ })
-    .click()
+  await p.locator('.records-item').filter({ hasText: '2025-04-01' }).click()
   await verify()
   await button(p, '查看当时依据').click()
   await expect(p.locator('.reader')).toContainText('2025-023')

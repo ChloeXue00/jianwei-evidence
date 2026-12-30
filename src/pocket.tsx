@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { fetchSet } from './core/data'
 import { parseContext, pocketCase, pocketMatch, newsChange, type Context } from './core/pocket'
 import type { Evidence } from './core/types'
+import { StockLink, QuoteHelp } from './components/Stock'
+import { stockHref } from './core/watchlist'
 import { PocketCard } from './components/PocketCard'
 import './style.css'
 import './workspace.css'
@@ -38,13 +40,30 @@ function Notice({ children, error }: { children: ReactNode; error?: boolean }) {
     </p>
   )
 }
-function Display({ context, archive }: { context: Context; archive: Evidence[] }) {
+function Display({ context, archive, seq }: { context: Context; archive: Evidence[]; seq: number }) {
   const [more, show] = useState(false)
   const entry = pocketCase(context, archive)
-  if (!entry.company) return <Notice>{entry.error}</Notice>
+  if (!entry.company)
+    return (
+      <Notice>
+        {entry.error}{' '}
+        {stockHref(context.code, 'filings') && (
+          <StockLink name={context.code} code={context.code} kind="filings">
+            查同花顺公告
+          </StockLink>
+        )}
+      </Notice>
+    )
   const { company, limit, time, visible, row } = entry
   const storyProps = { company, limit, time, archive }
-  if (!row) return <PocketDialogue {...storyProps} question={context.question} />
+  if (!row)
+    return (
+      <PocketDialogue
+        {...storyProps}
+        question={context.question}
+        onSubject={(id, at) => send('jw:subject', { seq, id, at })}
+      />
+    )
   const change = newsChange(visible, row)
   if (!change) return <Notice error>本条资讯暂时不能核对。</Notice>
   const card = (open: () => void, count = 0) => (
@@ -117,7 +136,10 @@ function Pocket() {
   }, [attempt])
   useEffect(() => {
     if (msg && archive)
-      send('jw:matches', { seq: msg.seq, result: msg.context ? pocketMatch(msg.context) : null })
+      send('jw:matches', {
+        seq: msg.seq,
+        result: msg.context ? pocketMatch(msg.context, archive) : null,
+      })
   }, [msg, archive])
   if (window.parent === window)
     return (
@@ -143,12 +165,13 @@ function Pocket() {
   if (!msg.context) return <Notice error>股票、问题或时点无法识别，未生成结论。</Notice>
   return (
     <Suspense fallback={<Notice>正在检索已收录的原句…</Notice>} key={msg.seq}>
-      <Display context={msg.context} archive={archive} />
+      <Display context={msg.context} archive={archive} seq={msg.seq} />
     </Suspense>
   )
 }
 createRoot(root).render(
   <ReadingGuard>
     <Pocket />
+    <QuoteHelp />
   </ReadingGuard>,
 )

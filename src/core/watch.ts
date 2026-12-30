@@ -1,3 +1,4 @@
+import { publicSnapshot, storyAt } from './temporal.ts'
 import { atTime, decide, rootGroups, stepsFor } from './engine.ts'
 import { trackedRows } from './navigation.ts'
 import { wall } from './time.ts'
@@ -19,7 +20,8 @@ export function watchSummary(
     rows.filter((row) => row.story === story.id && row.kind !== '提问'),
     through,
   )
-  const material = trackedRows(story, available)
+  const tracked = trackedRows(story, available)
+  const material = story.own ? tracked : publicSnapshot(tracked, through)
   const steps = stepsFor(material, through)
   const last = steps.at(-1)
   const index = steps.findIndex((step) => step.at === mark)
@@ -28,7 +30,7 @@ export function watchSummary(
   const latest = last ? decide(material, last.at) : undefined
   const state: WatchFilter = !saved ? '未记录' : next ? '有变化' : '已读'
   const info = {
-    story,
+    story: story.own || through === wall().slice(0, 10) ? story : storyAt(story, material),
     material,
     steps,
     last,
@@ -40,7 +42,7 @@ export function watchSummary(
     personalCount: story.own ? 0 : available.length - material.length,
   }
   if (!saved || !next || !latest) return { ...info, changes: undefined }
-  const previous = atTime(material, saved.at)
+  const previous = story.own ? atTime(material, saved.at) : publicSnapshot(tracked, saved.at)
   const before = decide(previous, saved.at)
   const added = material.length - previous.length
   const sources = rootGroups(material).length - rootGroups(previous).length

@@ -37,6 +37,13 @@
               })
           }
         }
+        if (
+          data.type === 'jw:subject' &&
+          data.seq === this.seq &&
+          typeof data.id === 'string' &&
+          typeof data.at === 'string'
+        )
+          this.dispatchEvent(new CustomEvent('jw-subject', { detail: { id: data.id, at: data.at } }))
         if (data.type === 'jw:matches' && data.seq === this.seq)
           this.dispatchEvent(new CustomEvent('jw-matches', { detail: data.result }))
       }

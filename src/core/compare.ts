@@ -1,3 +1,4 @@
+import { publicSnapshot } from './temporal.ts'
 import { atTime, chronicle, dateOrder, decide, rootGroups, stepsFor } from './engine.ts'
 import { parseWall, visibleKey, wall } from './time.ts'
 import type { Decision, Evidence, Step, Story } from './types.ts'
@@ -78,11 +79,16 @@ function describe(first: Decision, last: Decision, records: Evidence[], groups: 
   return last.lead?.label ?? last.summary
 }
 
+// The decision for the earlier column must never reuse later annotations.
+function readingAt(rows: Evidence[], at: string) {
+  return rows[0]?.local ? atTime(rows, at) : publicSnapshot(rows, at)
+}
+
 function compareRange(rows: Evidence[], steps: Step[], start: number, end: number): Comparison {
   const first = steps[start],
     last = steps[end]
-  const before = atTime(rows, first.at)
-  const after = atTime(rows, last.at)
+  const before = readingAt(rows, first.at)
+  const after = readingAt(rows, last.at)
   const reading = (step: Step, list: Evidence[]): Reading => ({
     step,
     decision: decide(list, step.at),
@@ -95,12 +101,16 @@ function compareRange(rows: Evidence[], steps: Step[], start: number, end: numbe
   // One step may contain several simultaneous disclosures, or just expiry.
   // Count the rows in (start, end], never the dots on the replay bar.
   const added = after.slice(before.length)
-  const seen = new Set(before.map((r) => r.family))
+  // An attributed report and a new original can be linked only now.
+  const seen = new Set(after.slice(0, before.length).map((r) => r.family))
   const known = new Map(after.map((r) => [r.id, r]))
   const changes: Change[] = added.map((r) => {
     const replaced = r.replaces ? known.get(r.replaces) : undefined
     // A direct predecessor can still have a broken history of its own.
-    const previous = replaced && dateOrder(replaced, r) < 0 && !decide(after, r.published).missing
+    const previous =
+      replaced &&
+      dateOrder(replaced, r) < 0 &&
+      !decide(readingAt(rows, r.published), r.published).missing
     const reason = r.replaces
       ? previous
         ? r.role === 'correct'
@@ -180,8 +190,10 @@ export function compareAt(
           end < 0 ? '原回放时点还没有可用披露。' : '截至原回放时点只有一条记录，尚无更早的节点可对比。',
         recovery: [points[0].at, points[1].at],
       }
-    const status = decide(rows, points[end].at).status
-    start = points.slice(0, end).findLastIndex((p) => decide(rows, p.at).status !== status)
+    const status = decide(readingAt(rows, points[end].at), points[end].at).status
+    start = points
+      .slice(0, end)
+      .findLastIndex((p) => decide(readingAt(rows, p.at), p.at).status !== status)
     if (start < 0) start = end - 1
   }
   return { points, range: compareRange(rows, points, start, end), defaultEnd: points[anchor]?.at }

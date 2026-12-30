@@ -155,7 +155,7 @@ export function Help({
             问财与资讯接入示例 <ArrowUpRight />
           </a>
           <a className="outlink" href="./demo.html" target="_blank" rel="noreferrer">
-            观看 106 秒演示
+            观看操作演示
           </a>
           <a className="outlink" href="./offline.html" download="见微-离线体验.html">
             下载单文件离线版

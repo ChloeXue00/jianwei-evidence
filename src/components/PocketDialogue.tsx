@@ -1,5 +1,7 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState, useEffect, type ReactNode } from 'react'
 import { stories } from '../data/stories'
+import { scopeNotice } from '../core/finance'
+import { publicSnapshot } from '../core/temporal'
 import { followupQuestions } from '../core/ask'
 import { detailURL } from '../core/pocket'
 import type { Evidence, Story } from '../core/types'
@@ -20,9 +22,18 @@ interface Props {
   limit: string
   time: string
   question?: string
+  onSubject?: (id: string, at: string) => void
   renderNews?: (open: () => void, count: number) => ReactNode
 }
-export default function PocketDialogue({ company, archive, limit, time, question, renderNews }: Props) {
+export default function PocketDialogue({
+  company,
+  archive,
+  limit,
+  time,
+  question,
+  renderNews,
+  onSubject,
+}: Props) {
   const [first] = useState(() =>
     question ? initialTurn(question, company, limit, stories, archive) : undefined,
   )
@@ -35,6 +46,10 @@ export default function PocketDialogue({ company, archive, limit, time, question
   const turns = thread.turns
   const last = turns.at(-1)?.answer
   const subject = stories.find((s) => s.id === last?.storyId) ?? company
+  useEffect(() => {
+    if (!onSubject || !last || (last.kind !== 'answer' && last.kind !== 'insufficient')) return
+    onSubject(subject.id, last.queryAt || (last.at && (limit || last.at !== time) ? last.at : ''))
+  }, [onSubject, last, subject.id, time, limit])
   const next = useMemo(
     () => followupQuestions({ story: subject, stories, records: archive, turns, at: limit })[0],
     [subject, turns, archive, limit],
@@ -54,8 +69,9 @@ export default function PocketDialogue({ company, archive, limit, time, question
     if (!first) return <>{renderNews?.(() => show(true), turns.length)}</>
     const claim = first.answer
     const refs: CardRef[] = []
+    const allowed = publicSnapshot(archive, claim.at)
     for (const c of claim.citations) {
-      const item = archive.find(
+      const item = allowed.find(
         (r) =>
           r.id === c.id &&
           r.story === claim.storyId &&
@@ -71,7 +87,7 @@ export default function PocketDialogue({ company, archive, limit, time, question
         company={stories.find((s) => s.id === claim.storyId) ?? company}
         time={claim.at || time}
         title={claim.title}
-        summary={claim.detail}
+        summary={claim.detail + (claim.factsOnly ? ' ' + scopeNotice : '')}
         refs={refs}
         onChat={enter}
         resume={(!!turns.length && turns[0] !== first) || turns.length > 1}

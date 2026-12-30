@@ -1,8 +1,10 @@
+import { factualOnly } from './finance.ts'
 import type { Evidence, Story } from './types.ts'
-import { isRecord } from './data.ts'
 import { normalize } from './routing.ts'
-import { atTime, decide, stepsFor } from './engine.ts'
+import { publicSnapshot } from './temporal.ts'
+import { decide, stepsFor } from './engine.ts'
 import { parseWall, visibleKey, wall } from './time.ts'
+import { documentFinding } from './askDocument.ts'
 import { reviewEvidence } from './review.ts'
 import { askCutoff, boundary, resolveStory } from './askScope.ts'
 import { recommendations, covered, type AskSeries } from './askNext.ts'
@@ -12,6 +14,7 @@ import {
   finding,
   gap,
   countSources,
+  compoundFinding,
   orderFinding,
   dealFinding,
   earningsFinding,
@@ -36,6 +39,7 @@ export interface Answer {
   citations: AskCitation[]
   followups: string[]
   method: '轻量模型' | 'BGE' | '关键词'
+  factsOnly?: boolean
   requestedAt?: string
   intent: string
   /** Explicit date set in chat, separate from a version's inferred display date. */
@@ -58,8 +62,12 @@ export function followupQuestions(input: AskSeries): string[] {
   return recommendations(input, runAsk)
 }
 
-export function ask(input: AskInput): Answer {
+export const objectiveQuery = (text: string) => factualOnly(text, boundary)
+export function ask(raw: AskInput): Answer {
+  const clean = objectiveQuery(raw.text)
+  const input = clean ? { ...raw, text: clean, vector: undefined } : raw
   const out = runAsk(input)
+  if (clean) out.factsOnly = true
   if (out.kind === 'answer' && out.storyId === input.story.id) {
     const prev = input.previous?.storyId === out.storyId ? input.previous : undefined
     out.asked = [...new Set([...(prev?.asked ?? []), ...covered(out)])]
@@ -123,6 +131,8 @@ function answerVisible(
     }
   if (/新闻原文|新闻报道原文|媒体报道原句/.test(t) && !use.some((row) => row.grade !== 'A'))
     return gap('news', '该时点只有公司披露，未收录对应的新闻原文。')
+  const compound = compoundFinding(t, review)
+  if (compound) return compound
   if (
     /(?:哪一?句|原话|原句|哪一?段|原文).*(?:公司|发行人).*(?:说|写|披露|自己|表态)|(?:公司|发行人).*(?:自己|亲自|原文).*(?:哪一?句|哪段|原话|原文)/.test(
       t,
@@ -251,7 +261,7 @@ function runAsk(input: AskInput): Answer {
     )
   let when
   try {
-    when = askCutoff(text, previous)
+    when = askCutoff(text, previous, input.at)
   } catch (error) {
     return stop('clarify', '请明确核对时点', error instanceof Error ? error.message : '请补充具体日期。')
   }
@@ -265,8 +275,7 @@ function runAsk(input: AskInput): Answer {
   }
   const subject = when?.subject ?? text
   let t = normalize(subject)
-  const visible = input.records.filter((r) => !r.local && !r.quarantined && isRecord(r))
-  const result = resolveStory({ ...input, previous }, subject, visible, base, when?.at)
+  const result = resolveStory({ ...input, previous }, subject, input.records, base, when?.at)
   if ('issue' in result)
     return stop(
       'clarify',
@@ -299,14 +308,20 @@ function runAsk(input: AskInput): Answer {
         kind: 'clarify',
       })
     const doc = documents[0]
-    return finish(finding('document', '公告 ' + doc.number, doc.title, cite(doc, '公告原句')))
+    return finish(documentFinding(subject, doc, story, at))
   }
   if (!rows.length) return finish(gap('empty', '该事件在所选时点没有收录可用的公开材料。'))
   // The event date, filing date and cash settlement date can differ.
   // “办到名下那一刻” asks for the same milestone as “过户时”.
   const transferMoment =
     story.id === 'seres-yinwang' &&
-    (/(?:股权登记|过户|登记|工商变更)(?:完|后还|那时|当时|那一刻|那天|当日|的?时候)/.test(t) ||
+    (/(?:股权登记|工商变更|股份过户|完成登记|登记|过户|记入名下).{0,10}(?:代表|意味着|等[于同]|说明|就[算能已是]|能否证明|能证明|算不算|同步|同时|当天|同一天).{0,10}(?:付|款|钱|结清|到账|买断)/.test(
+      t,
+    ) ||
+      /(?:付清|结清|尾款|价款|付款).{0,10}(?:等同|等于|同步|同时|同一天|就是|算不算).{0,9}(?:过户|登记)/.test(
+        t,
+      ) ||
+      /(?:股权登记|过户|登记|工商变更)(?:完|后还|那时|当时|那一刻|那天|当日|的?时候)/.test(t) ||
       /(?:到|至|在|记入|转入|转成|转为|登记|转)[^，。]{0,14}名下(?:的?那|当|时|之时|后|完|就|的?时候|这一刻)/.test(
         t,
       ) ||
@@ -352,7 +367,7 @@ function runAsk(input: AskInput): Answer {
     visibleKey(review.at) < visibleKey(at)
       ? review.at
       : at
-  const scoped = reviewEvidence(target, atTime(rows, point), point, '', at)
+  const scoped = reviewEvidence(target, publicSnapshot(rows, point), point, '', at)
   const reply = answerVisible(t, scoped, result.previous)
   if (story.id === 'guoke-buyback' && ['quantity', 'fees'].includes(reply.intent)) {
     // A pasted count or amount must match a visible quote, not just the topic.

@@ -1,49 +1,12 @@
-import { pageFor } from './data.ts'
 import { rootGroups } from './engine.ts'
 import { focusFields } from './fields.ts'
 import { orderAmounts } from './orderAmount.ts'
-import type { Evidence, Role } from './types.ts'
-import type { reviewEvidence } from './review.ts'
-import type { Answer, AskCitation } from './ask.ts'
-
-type Review = ReturnType<typeof reviewEvidence>
-export type Finding = Pick<Answer, 'title' | 'detail' | 'intent' | 'citations' | 'kind'>
-type Ref = AskCitation | undefined
-export function cite(row: Evidence | undefined, label: string, quote = row?.quote): Ref {
-  if (
-    !row ||
-    row.local ||
-    row.quarantined ||
-    !quote ||
-    !(quote === row.quote || row.also?.includes(quote))
-  )
-    return
-  return {
-    id: row.id,
-    quote,
-    page: pageFor(row, quote),
-    source: row.source,
-    published: row.published,
-    label,
-  }
-}
-export function finding(intent: string, title: string, detail: string, ...refs: Ref[]): Finding {
-  const citations = refs.filter(
-    (x, i): x is AskCitation =>
-      !!x && refs.findIndex((y) => y?.id === x.id && y.quote === x.quote) === i,
-  )
-  return { intent, title, detail, citations, kind: citations.length ? 'answer' : 'insufficient' }
-}
-export function gap(intent: string, detail: string, ...refs: Ref[]): Finding {
-  return { ...finding(intent, '现有材料还不能确认', detail, ...refs), kind: 'insufficient' }
-}
-const role = (r: Review, k: Role) => r.use.findLast((x) => x.role === k)
-const field = (row: Evidence | undefined, re: RegExp) =>
-  row && [row.quote, ...(row.also ?? [])].find((x) => re.test(x))
-function line(row: Evidence | undefined, re: RegExp, label: string) {
-  const q = field(row, re)
-  return q && row ? cite(row, label, q) : undefined
-}
+import { approvalDate } from './askCompound.ts'
+import type { Evidence } from './types.ts'
+import type { AskCitation } from './ask.ts'
+import { cite, finding, gap, role, field, line, type Review, type Finding } from './askCitations.ts'
+export { cite, finding, gap, type Finding } from './askCitations.ts'
+export { compoundFinding } from './askCompound.ts'
 
 export function countSources(t: string, rows: Evidence[]) {
   const groups = rootGroups(rows)
@@ -90,7 +53,13 @@ export function countSources(t: string, rows: Evidence[]) {
     return finding(
       'groups',
       family.length + ' 份材料只计 1 组来源',
-      family.map((e) => e.source).join('、') + description + '重复转述不增加独立依据。',
+      family
+        .slice(0, 3)
+        .map((e) => e.source)
+        .join('、') +
+        (family.length > 3 ? '等' : '') +
+        description +
+        '重复转述不增加独立依据。',
       ...family.slice(0, 3).map((e) => cite(e, e.grade === 'A' ? '原件' : '同一出处')),
     )
   }
@@ -192,10 +161,21 @@ export function orderFinding(t: string, r: Review): Finding | undefined {
       )
     const missing = traces.find((e) => /删除/.test(e.quote))
     const comparison = traces.find((e) => /股吧/.test(e.quote))
+    const stamp = field(missing, /发帖/)?.match(/\d+月\d+日\s*\d{1,2}:\d{2}/)?.[0]
+    const history =
+      missing && stamp
+        ? missing.source +
+          '追溯到 ' +
+          stamp.replace('日', '日 ') +
+          ' 的发帖，原帖已删除。' +
+          (comparison
+            ? comparison.source + '提到“' + comparison.quote + '”，无法排定两者先后或认定首发。'
+            : '缺少原帖，不能确认首发者。')
+        : r.decision.summary
     return finding(
       'origin',
       r.decision.status,
-      r.decision.summary,
+      history,
       ...(missing
         ? [line(missing, /发帖/, '发帖时间'), cite(missing, '原帖状态'), cite(comparison, '另一条线索')]
         : [cite(report, '最早收录的转述'), cite(comparison, '另一条线索')]),
@@ -213,9 +193,10 @@ export function orderFinding(t: string, r: Review): Finding | undefined {
     return finding(
       'interview',
       '公司称当天未接受媒体采访',
-      phone
-        ? '报道记录了电话答复。仅凭来电和答复，无法确认对方代表媒体采访。'
-        : '公告只说明所列日期的采访情况。',
+      (phone ? phone.source + '转述公司仍在核实。' : '') +
+        '公告称“' +
+        statement.quote +
+        '”。不能由此推断公司从未接听电话。',
       statement,
       cite(phone, '电话答复'),
     )
@@ -374,6 +355,125 @@ export function dealFinding(t: string, r: Review): Finding | undefined {
   const pending = line(transfer, /尚需.*支付/, '待付尾款')
   const registered = line(complete, /办理完毕.*过户/, '工商登记日期') ?? filing
   const { a, b, c, total, agreement, first, second, third } = installments(r)
+  const register = /过户|工商|登记|名下/.test(t)
+  const asksPaid = /结清|还差|尾款|付清|付完|付齐|款项|钱|还要付|未付|付没付|剩余|到位/.test(t)
+  const wantsStatement = /公告|文件|原文|文中|进展|约定/.test(t)
+  const asksDate = /哪天|哪日|时间|几号|日子|日期|\d月\d{1,2}[号日]/.test(t)
+  const plan = role(r, 'plan')
+  if (
+    /投资额|投资金额|交易价|交易方式|定价|交易条件|总价/.test(t) &&
+    (/最早|意向|提示性|打算|筹划|最初|一开始/.test(t) || !agreement)
+  ) {
+    const proposed = line(plan, /最终交易文件/, '筹划阶段的条件')
+    if (!proposed) return gap('plan', '没有可核对的意向文件，无法确定最初披露的交易条件。')
+    return finding('plan', '意向披露时交易条件尚未敲定', proposed.quote + '。', proposed)
+  }
+  const participants = /签约|谁签|谁跟谁|谁和谁|谁与谁|签署|哪几家|各方|交易双方|签了/.test(t)
+  const conditions = /生效|附带条件|前置条件|附条件/.test(t)
+  const terms = /比例|多大|总价|金额|多少股权|买多少|总对价|交易价|多少亿/.test(t)
+  if (conditions || (participants && terms && !asksPaid)) {
+    const contract = r.use.find((e) => e.grade === 'A' && field(e, /签署.*股权转让协议/))
+    const signature = line(contract, /签署.*股权转让协议/, '签署方与生效条件')
+    const price = line(contract, /股权.*交易金额/, '股权比例与对价')
+    if (!signature || !price)
+      return gap('agreement', '现有原句不足以同时核对签署方、股权比例与交易对价。', signature, price)
+    const conditional = /附条件生效/.test(signature.quote)
+    const signers = signature.quote.replace(/^同日[，,]/, '').split('签署')[0]
+    const qualifier = conditional
+      ? '协议附条件生效，签字本身不能证明条件已满足。'
+      : '这段原文没有列出生效条件。'
+    return finding(
+      'agreement',
+      price.quote.replace('交易金额为', '对价'),
+      signers + '签署股权转让协议。' + qualifier,
+      signature,
+      price,
+    )
+  }
+  if (
+    /交割/.test(t) &&
+    register &&
+    (!transfer || /当时|交割时|这份进展|这份公告|同一份|交割当天/.test(t)) &&
+    !asksPaid
+  ) {
+    const day = cite(delivery, '约定交割日')
+    const registration = line(delivery, /尽快办理.*登记/, '同份公告中的登记进度')
+    if (!day || !registration || !delivery?.occurred)
+      return gap('delivery', '目前缺少能同时核对交割日和登记进度的原句。', day, registration)
+    return finding(
+      'delivery',
+      '约定交割日为 ' + delivery.occurred,
+      '同份公告只说“' + registration.quote + '”，不能认定届时已完成过户。',
+      day,
+      registration,
+    )
+  }
+  if (
+    register &&
+    asksPaid &&
+    transfer &&
+    filing &&
+    pending &&
+    (!complete || /过户时|登记时|那一刻|当时|那天/.test(t)) &&
+    !/页码|哪一?页|第几页/.test(t)
+  ) {
+    const rest = pending.quote.match(/剩余(第.{1,3}期).*?([\d.]+亿元)/)
+    const holder = filing.quote.replace('标的公司', '').replace(/\.0+%/, '%')
+    if (rest)
+      return finding(
+        'payment',
+        '过户时仍有尾款待付',
+        holder + '，' + rest[1] + '还需支付人民币 ' + rest[2].replace('亿元', ' 亿元') + '。',
+        pending,
+        filing,
+      )
+  }
+  if (register && asksPaid && transfer && !pending && (!complete || /过户时|登记时|当时|那天/.test(t)))
+    return gap('payment', '已看到登记信息，但缺少过户时的剩余价款原句，无法确认当时是否结清。', filing)
+  const breakdown = /三笔|分几笔|各笔|逐笔|每笔|前两笔.{0,8}尾款|分别|各是多少/.test(t)
+  if (breakdown && (register || (asksDate && wantsStatement)) && !/页码|哪一?页|第几页|哪一期/.test(t)) {
+    const registration = line(complete, /办理完毕.*过户/, '同份公告中的过户日')
+    const day = registration?.quote.match(/\d{4}年\d{1,2}月\d{1,2}日/)?.[0]
+    if (
+      !complete ||
+      !third ||
+      !first ||
+      !second ||
+      !a ||
+      !b ||
+      !c ||
+      !day ||
+      !registration ||
+      first.id !== complete.id ||
+      first.quote !== second.quote
+    )
+      return gap('settlement', '当前没有能同时核实全部期款和过户日期的结清原文。', pending, filing)
+    const stamp = t.match(/(\d{1,2}月\d{1,2}[号日])/)?.[1]?.replace('号', '日')
+    if (stamp && !day.endsWith(stamp))
+      return gap('documentDate', '问题中的日期与该公告列出的过户日不一致。', registration)
+    const paid = /已支付完毕.*全部对价/.test(third.quote)
+    const sum = Number((Number(a) + Number(b) + Number(c)).toFixed(8))
+    return finding(
+      'settlement',
+      paid ? '三笔对价合计 ' + sum + ' 亿元，已付清' : '三笔对价合计 ' + sum + ' 亿元，是否付清待核',
+      '依次为人民币 ' +
+        [a, b, c].join('、') +
+        ' 亿元。' +
+        registration.quote +
+        '。这一日期不能当作付清日。',
+      { ...first, label: '前两笔转让款' },
+      third,
+      registration,
+    )
+  }
+  if (first && a && !second && /支付完毕|全部对价|哪一笔/.test(t) && !/收款|打给|付给/.test(t)) {
+    return finding(
+      'payment',
+      '仅能确认第一笔已付',
+      '披露的第一笔为人民币 ' + a + ' 亿元，不能由此认定全部对价已结清。',
+      first,
+    )
+  }
   // Match a date *in* a filing against a visible, dated statement. The
   // document date is not itself a request to move the replay clock.
   const mentionedDate =
@@ -534,7 +634,7 @@ export function dealFinding(t: string, r: Review): Finding | undefined {
     if (!transfer)
       return gap(
         'transfer',
-        '目前没有完成过户的原句。',
+        '目前没有完成过户的原句。协议或付款披露不能代替登记凭证，实际办理状态仍待核实。',
         line(delivery, /尽快办理/, '登记进度') ?? cite(delivery, '交割公告'),
       )
     return finding(
@@ -767,7 +867,7 @@ export function earningsFinding(t: string, r: Review): Finding | undefined {
       ? finding(
           'revisedAt',
           '修正公告披露于 ' + change.published,
-          '修正日按公告披露日期记录，业绩对应报告期为 2025 年度。',
+          '按公告披露日期记录。' + (change.occurred ? '本次修正对应 ' + change.occurred + '。' : ''),
           revised,
           original,
         )
@@ -779,7 +879,7 @@ export function earningsFinding(t: string, r: Review): Finding | undefined {
     return finding(
       'reason',
       '公司解释了预告为何由盈转亏',
-      '公司称，税率变化对递延所得税资产的影响预估不足。这是公司对本次预告修正的说明，不能用来推断全部经营变化。',
+      '公司称，' + explanation.quote.replace(/。?$/, '。') + '这项说明仅涉及本次预告修正。',
       explanation,
       revised,
     )
@@ -813,8 +913,9 @@ export function earningsFinding(t: string, r: Review): Finding | undefined {
     return finding(
       'revision',
       '预告从盈利改为亏损',
-      '同为 2025 年度归母净利润。初版 ' +
-        initial?.mark +
+      (change.occurred ?? '本期') +
+        '归母净利润。初版 ' +
+        initial.mark +
         ' 万元，修正为 ' +
         change.mark +
         ' 万元。' +
@@ -834,7 +935,7 @@ export function buybackFinding(t: string, r: Review): Finding | undefined {
   const progress = r.use.filter((e) => e.role === 'update' || e.role === 'complete').at(-1)
   const limit = line(first, /不低于.*不超过/, '回购资金范围')
   const term = line(first, /实施期限/, '方案期限')
-  const start = line(plan, /^\d{4}年\d+月\d+日$/, '董事会决议日')
+  const start = approvalDate(plan)
   const done = cite(complete, '终期结果')
   const expiry = first?.validThrough
   if (
@@ -856,7 +957,7 @@ export function buybackFinding(t: string, r: Review): Finding | undefined {
     return finding(
       'first',
       '首次回购 ' + initial.mark,
-      initial.occurred + ' 为首次实施日，' + initial.published + ' 为披露日。后续累计数已经包含这一笔。',
+      initial.occurred + ' 为首次实施日，' + initial.published + ' 为披露日。股数不能用作成交金额。',
       cite(initial, '首次回购'),
     )
   }

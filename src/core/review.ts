@@ -17,7 +17,14 @@ export function reviewEvidence(text: string, rows: Evidence[], chosen = '', curr
   const material = chronicle(rows.filter((e) => !e.local || e.story.startsWith('local-')))
   const steps = stepsFor(material, now)
   const t = normalize(text)
-  const stage = milestones.find(([re]) => re.test(t))?.[1]
+  // An earlier version mentioned for comparison is not a request to hide
+  // the annual report or the final payment being compared against it.
+  const compareVersions =
+    (/年报|年度报告|实绩|最终结果|最终数/.test(t) &&
+      /比较|相比|对比|和|跟|与|差多少|区间|有没有超/.test(t) &&
+      !/截至|当时|当天|那天|那时/.test(t)) ||
+    (/过户|登记/.test(t) && /及至|后来|末笔|最终公告|结清公告|全部对价|最后一份/.test(t))
+  const stage = !compareVersions && milestones.find(([re]) => re.test(t))?.[1]
   // A query can name a version rather than asking for today's outcome.
   const target = material.find(
     (e) =>
@@ -31,7 +38,9 @@ export function reviewEvidence(text: string, rows: Evidence[], chosen = '', curr
           /首次回购|第一次回购|头一笔回购/.test(t) &&
           /首次回购/.test(e.quote))),
   )
-  const milestone = target ?? (stage && material.find((e) => e.role === stage))
+  const milestone = compareVersions
+    ? undefined
+    : (target ?? (stage ? material.find((e) => e.role === stage) : undefined))
   const last = steps.at(-1)?.at
   const parsed = parseCutoff(text)
   const asked = parsed?.at

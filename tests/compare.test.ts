@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { publicSnapshot } from '../src/core/temporal'
 import { compareAt, comparisonQuote } from '../src/core/compare'
 import { citationLink } from '../src/core/data'
 import { stepsFor, atTime, rootGroups, decide } from '../src/core/engine'
@@ -23,8 +24,10 @@ describe('时点对比', () => {
       for (const [i, a] of points.entries())
         for (const b of points.slice(i + 1)) {
           const { range } = compareAt({ id: rows[0].story }, archive, after, a.at, b.at, after)
-          const start = atTime(rows, a.at),
-            end = atTime(rows, b.at)
+          const start = publicSnapshot(rows, a.at),
+            end = publicSnapshot(rows, b.at)
+          expect(start.map((r) => r.id)).toEqual(atTime(rows, a.at).map((r) => r.id))
+          expect(end.map((r) => r.id)).toEqual(atTime(rows, b.at).map((r) => r.id))
           expect(range?.earlier.decision).toEqual(decide(start, a.at))
           expect(range?.later.decision).toEqual(decide(end, b.at))
           expect(range?.added).toBe(end.length - start.length)

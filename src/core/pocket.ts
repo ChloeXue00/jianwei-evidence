@@ -1,8 +1,9 @@
 import { byStocks, marketCode, maxSecurities, watches } from './watchlist.ts'
 import type { Evidence, Story } from './types.ts'
-import { atTime, decide } from './engine.ts'
+import { decide } from './engine.ts'
 import { parseWall, visibleKey, wall } from './time.ts'
 import { stories } from '../data/stories.ts'
+import { publicSnapshot, storyAt } from './temporal.ts'
 import { excerpts, fieldLabel } from './passages.ts'
 
 export type Context = {
@@ -25,8 +26,7 @@ export function parseContext(raw: unknown): Context | null {
     !marketCode(code)
   )
     return null
-  if (at !== undefined && (!parseWall(at) || visibleKey(at) > visibleKey(wall().slice(0, 10))))
-    return null
+  if (at !== undefined && (!parseWall(at) || visibleKey(at) > visibleKey(wall()))) return null
   if (
     surface === 'wencai' &&
     (typeof question !== 'string' || !question.trim() || question.length > 1000)
@@ -50,8 +50,21 @@ export function parseContext(raw: unknown): Context | null {
   }
 }
 
-export function pocketMatch(c: Context) {
-  const matched = byStocks(stories, c.watchlist ?? [])
+function availableStories(selected: Evidence[]) {
+  return stories.filter((s) => selected.some((x) => x.story === s.id)).map((s) => storyAt(s, selected))
+}
+function contextLimit(c: Context, archive: Evidence[]) {
+  // Discover the timestamp without inspecting the text of a future document.
+  const upper = c.at || wall()
+  if (c.surface === 'news') {
+    const published = archive.find((r) => !r.local && !r.quarantined && r.id === c.articleId)?.published
+    if (published && parseWall(published) && visibleKey(published) <= visibleKey(upper)) return published
+  }
+  return upper
+}
+export function pocketMatch(c: Context, archive: Evidence[]) {
+  const visible = publicSnapshot(archive, contextLimit(c, archive))
+  const matched = byStocks(availableStories(visible), c.watchlist ?? [])
   return {
     matched: matched.hit.length,
     events: matched.events.map((s) => ({ name: s.name, code: s.code, id: s.id, topic: s.short })),
@@ -59,30 +72,23 @@ export function pocketMatch(c: Context) {
 }
 
 export function pocketCase(c: Context, archive: Evidence[]) {
-  const candidates = stories.filter((s) => watches(s, c.code))
-  if (!candidates.length) return { error: '这只股票暂无收录事件。未收录不代表没有消息。' }
-  const clean = archive.filter((x) => !x.quarantined && !x.local)
+  const clean = publicSnapshot(archive, contextLimit(c, archive))
+  const candidates = availableStories(clean).filter((s) => watches(s, c.code))
   const row = c.surface === 'news' ? clean.find((x) => x.id === c.articleId) : undefined
   const company = row ? candidates.find((s) => s.id === row.story) : candidates[0]
   if (c.surface === 'news' && (!row || !company))
-    return { error: '未找到与当前股票相符的原始材料。请核对资讯编号和股票。' }
-  if (!company) return { error: '未能确认当前标的。' }
-  if (row && c.at && visibleKey(c.at) < visibleKey(row.published))
-    return { error: '所选时点还没有这条披露。' }
-  const all = clean.filter((x) => x.story === company.id)
-  // A news item is always read at publication time, never at the later time of opening.
+    return { error: '该时点未找到与当前股票相符的原始材料。请核对资讯编号、股票与披露日期。' }
+  if (!company) return { error: '这只股票暂无收录事件。未收录不代表没有消息。请核对股票和时点。' }
+  // A news item is read at publication, even if opened much later.
   const limit = row?.published || c.at || ''
-  const visible = atTime(all, limit || wall().slice(0, 10))
+  const visible = clean.filter((x) => x.story === company.id)
   const time = limit || visible.at(-1)?.published
   if (!time || !visible.length) return { error: '这个时点尚无可核对的披露。' }
-  return { company, limit, time, visible, row }
+  return { company, limit, time, visible, row: row && visible.find((r) => r.id === row.id) }
 }
 
 export function newsChange(rows: Evidence[], row: Evidence) {
-  const visible = atTime(
-    rows.filter((x) => x.story === row.story && !x.local),
-    row.published,
-  )
+  const visible = publicSnapshot(rows, row.published).filter((x) => x.story === row.story)
   if (row.quarantined || row.local || !visible.some((x) => x.id === row.id)) return
   const prior = visible.filter((r) => visibleKey(r.published) < visibleKey(row.published))
   const old = prior.length ? decide(prior, row.published) : undefined

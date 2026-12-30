@@ -98,7 +98,7 @@ export function ExcerptReview({ turn, index, company, records, open }: Props) {
             <ChevronRight />
             相关原文 {nearby.length} 条
           </summary>
-          <p>这些摘录与问题相关，未用来支持上面的回答。同源转述只列一份。</p>
+          <p>这些摘录与问题相关，未用来支持上面的回答。同源材料按一组计算。</p>
           {nearby.map((p) => quote(p, -1))}
         </details>
       )}

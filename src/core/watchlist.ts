@@ -37,7 +37,10 @@ export function stockHref(code: string, kind: 'market' | 'news' | 'filings', mob
   if (!/^(?:[03]\d{5}\.SZ|6\d{5}\.SH|[489]\d{5}\.BJ)$/.test(full)) return ''
   const digits = full.split('.')[0]
   if (kind === 'filings') return 'https://basic.10jqka.com.cn/' + digits + '/news.html'
-  if (mobile) return 'https://m.10jqka.com.cn/stockpage/hs_' + digits + '/'
+  if (mobile)
+    return (
+      'https://m.10jqka.com.cn/stockpage/hs_' + digits + '/' + (kind === 'news' ? '#&atab=geguNews' : '')
+    )
   return 'https://stockpage.10jqka.com.cn/' + digits + (kind === 'news' ? '/news/' : '/')
 }
 export const stockAliases: Record<string, string> = {

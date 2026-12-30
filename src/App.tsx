@@ -1,16 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { usePanels } from './components/WorkspacePanels'
-import { Dialogue, ProofFromChat, type Thread, type Selection, withinBound } from './components/Dialogue'
+import {
+  Dialogue,
+  ProofFromChat,
+  type Thread,
+  type Turn,
+  type Selection,
+  withinBound,
+} from './components/Dialogue'
 import { StockPicker, StockGaps, NoPicks, type SaveStocks } from './components/StockPicker'
 import { byStocks, marketCode, pickStocks, stockAliases, stockHref, watches } from './core/watchlist'
-import { StockLink } from './components/Stock'
+import { StockLink, QuoteHelp } from './components/Stock'
 import { ListPlus, Settings2, PanelRight } from 'lucide-react'
 import {
   ArrowLeft,
   Bookmark,
   GitCompareArrows,
-  ListFilter,
-  BookOpenCheck,
   CircleHelp,
   Plus,
   Search,
@@ -30,15 +35,13 @@ import {
   Info,
   Share2,
   FolderOpen,
-  Trash2,
-  Clipboard,
   Link2,
   X,
 } from 'lucide-react'
 import { stories as builtIn } from './data/stories'
 import type { Evidence, Ledger } from './core/types'
 import { empty, readLedger, STORAGE } from './core/data'
-import { addLocal, type Draft } from './core/input'
+import { addLocal, blankDraft, type Draft } from './core/input'
 import {
   updateLedger,
   setCheckpoint,
@@ -50,11 +53,12 @@ import {
   type Edit,
 } from './core/ledger'
 import { decide, stepsFor, pairsFor, atTime, opposes, rootGroups } from './core/engine'
+import { publicSnapshot, storyAt } from './core/temporal'
 import { wall, parseWall, visibleKey } from './core/time'
 import { portable, webHome } from './core/edition'
 import { report, saveText } from './core/export'
 import { Dialog, Help } from './components/Shared'
-import { Player, Timeline, Comparisons } from './components/Timeline'
+import { Player, Timeline, Comparisons, type TimelinePosition } from './components/Timeline'
 import { Reader } from './components/Reader'
 import { Intake, AmendSource } from './components/Intake'
 import { ComparePage } from './pages/ComparePage'
@@ -98,7 +102,7 @@ type Panel =
   | 'add'
   | 'share'
   | 'move'
-  | 'personal'
+  | 'save-turn'
   | 'amend'
   | null
 function initial() {
@@ -121,6 +125,9 @@ const localNow = () => wall().slice(0, 10)
 function App({ archive }: { archive: Evidence[] }) {
   const panels = usePanels()
   const [seed, seedWith] = useState<{ text?: string; code?: string }>({})
+  const [bookmark, setBookmark] = useState<Turn>()
+  const [noteError, setNoteError] = useState('')
+  const [noteBusy, setNoteBusy] = useState(false)
   const [threads, saveThreads] = useState<Record<string, Thread>>({})
   const [opened, chat] = useState('')
   const chatFrames = useRef(
@@ -180,6 +187,10 @@ function App({ archive }: { archive: Evidence[] }) {
   const [startOrigins, preferOrigins] = useState(false)
   const [time, setTime] = useState(location.get('t') ?? restored?.askedAt ?? '')
   const [focus, setFocus] = useState(location.get('r') ?? restored?.id ?? '')
+  const [fragment, selectFragment] = useState(() => ({
+    id: location.get('r') ?? '',
+    ix: location.has('f') ? Number(location.get('f')) : -1,
+  }))
   const [editing, setEditing] = useState<Evidence>()
   const [shared, setShared] = useState(location.get('r') ?? '')
   const [panel, show] = useState<Panel>(null)
@@ -188,8 +199,10 @@ function App({ archive }: { archive: Evidence[] }) {
   const [playing, play] = useState(false)
   const [toast, tell] = useState('')
   const [moveTo, move] = useState('')
-  const [confirm, clear] = useState(false)
   const [timing, bump] = useState(0)
+  // This state lives only in this tab, never in the share URL. A new event
+  // clears it. Returning from an announcement or comparison restores the view.
+  const readingPosition = useRef<TimelinePosition | null>(null)
   const primary = useRef<HTMLDivElement>(null)
   const reader = useRef<HTMLElement>(null)
   const story = stories.find((s) => s.id === storyKey) ?? builtIn[0]
@@ -208,15 +221,20 @@ function App({ archive }: { archive: Evidence[] }) {
       : -1
   const invalid = !stories.some((s) => s.id === storyKey)
     ? '该事件不在当前档案内。'
-    : time && !parseWall(time)
+    : time && (!parseWall(time) || visibleKey(time) > visibleKey(wall()))
       ? '链接中的回放时间无效。'
       : index < 0 && !question?.askedAt
         ? '该时点之前没有可用的披露。'
         : ''
   const current = points[index]
   const at = time && parseWall(time) ? time : (current?.at ?? date)
-  const vis = atTime(material, at)
   const future = index < points.length - 1
+  const vis = useMemo(
+    () => atTime([...publicSnapshot(material, at), ...material.filter((x) => x.local)], at),
+    [material, at],
+  )
+  const asOfStory = useMemo(() => storyAt(story, vis), [story, vis])
+  const heading = future || question?.askedAt || at !== current?.at ? asOfStory : story
   const decision = decide(vis, at)
   const lead = decision.lead
   const held = rows.find((e) => e.quarantined)
@@ -225,8 +243,12 @@ function App({ archive }: { archive: Evidence[] }) {
     vis.find((e) => e.id === focus) ??
     (held && held.id === focus && !future ? held : undefined) ??
     lead
+  const excerpt =
+    chosen && !chosen.local && chosen.id === fragment.id && Number.isInteger(fragment.ix)
+      ? [chosen.quote, ...(chosen.also ?? [])][fragment.ix]
+      : undefined
   const sharedItem = vis.find((e) => !e.local && e.id === shared && e.id !== lead?.id)
-  const comparisons = pairsFor(story, vis)
+  const comparisons = pairsFor(asOfStory, vis)
   const record = ledger.follows.includes(story.id)
   const comparable = useMemo(() => trackedRows(story, all), [all, story])
   const compareSteps = useMemo(() => stepsFor(comparable, date), [comparable, date])
@@ -238,7 +260,7 @@ function App({ archive }: { archive: Evidence[] }) {
   const protectedClaim = lead && !lead.local && vis.some((e) => e.local && opposes(lead.role, e.role))
   const favorites = stories.filter((s) => ledger.follows.includes(s.id))
   const navList = following ? favorites : picksOnly ? picked.events : stories
-  const outOfList = picksOnly && !following && !picked.events.includes(story)
+  const outOfList = following ? !record : picksOnly && !picked.events.includes(story)
   const code = marketCode(story.code)
   const stockSelected = !!ledger.stocks?.includes(code)
   const chatLimit = future || question?.askedAt || at !== current?.at ? at : ''
@@ -254,6 +276,16 @@ function App({ archive }: { archive: Evidence[] }) {
   const knownPoint = archive.some(
     (r) => !r.quarantined && r.story === displaySubject.id && r.published === publicCut,
   )
+  // Link only public archive milestones. For a private question between
+  // disclosures, choose the last available public step, never a later one.
+  const hostRow =
+    publicCut && parseWall(publicCut)
+      ? stepsFor(
+          archive.filter((r) => r.story === displaySubject.id && !r.quarantined),
+          publicCut,
+        ).at(-1)
+      : undefined
+  const linkCut = publicCut ? hostRow?.at : undefined
   const hostAddress =
     './integration.html#wencai' +
     (displaySubject.own
@@ -261,7 +293,7 @@ function App({ archive }: { archive: Evidence[] }) {
       : '&' +
         new URLSearchParams({
           s: displaySubject.id,
-          ...(knownPoint && !question?.askedAt ? { t: publicCut } : {}),
+          ...(linkCut ? { t: linkCut } : publicCut ? { scope: 'empty' } : {}),
         }).toString())
   const citation = chatVisible && withinBound(thread?.selected, chatLimit) ? thread?.selected : undefined
   const isMobile = () => window.matchMedia('(max-width: 800px)').matches
@@ -405,6 +437,7 @@ function App({ archive }: { archive: Evidence[] }) {
   }
 
   function selectPicks() {
+    tab(false)
     limitList(true)
     search('')
     if (!picked.events.includes(story) && picked.events.length) {
@@ -412,18 +445,25 @@ function App({ archive }: { archive: Evidence[] }) {
       if (isMobile()) show('library')
     }
   }
-  const matches = navList.filter((s) =>
-    [s.name, s.short, s.code, s.question, stockAliases[s.code] ?? '', ...s.terms]
+  const matches = navList.filter((item) => {
+    const s =
+      displaySubject.id === item.id && publicCut
+        ? storyAt(item, publicSnapshot(archive, publicCut))
+        : item
+    return [s.name, s.short, s.code, s.question, stockAliases[s.code] ?? '', ...s.terms]
       .join(' ')
       .toLowerCase()
-      .includes(query.toLowerCase().trim()),
-  )
+      .includes(query.toLowerCase().trim())
+  })
   const currentShare = new URL(portable ? webHome : window.location.href)
   currentShare.search = ''
   currentShare.hash = new URLSearchParams({
     s: story.id,
     t: at,
-    ...(chosen && !chosen.local ? { r: chosen.id } : {}),
+    ...(excerpt ? { f: String(fragment.ix) } : {}),
+    ...(chosen && !chosen.local && !chosen.quarantined && vis.some((e) => e.id === chosen.id)
+      ? { r: chosen.id }
+      : {}),
   }).toString()
   const localShare = !!(story.own || localCount || question)
   const waiting = decision.tone === 'amber' || decision.tone === 'warning' || decision.tone === 'muted'
@@ -439,7 +479,6 @@ function App({ archive }: { archive: Evidence[] }) {
         setRecordQuery('')
         setRecordFilter('all')
       }
-      clear(false)
       setLedger(fresh.ledger)
       warning('')
       const state = window.history.state
@@ -507,7 +546,7 @@ function App({ archive }: { archive: Evidence[] }) {
     if (panel) play(false)
   }, [panel])
   useEffect(() => {
-    if (invalid || page) return
+    if (invalid || page || overlay.current) return
     if (outOfList) {
       if (window.location.hash)
         window.history.replaceState(
@@ -524,7 +563,33 @@ function App({ archive }: { archive: Evidence[] }) {
       if (local.href !== window.location.href || localRecord !== window.history.state?.localRecord)
         window.history.replaceState({ returnLabel, localRecord }, '', local.href)
     }
-  }, [story.id, at, chosen?.id, playing, localShare, invalid, page, returnLabel, outOfList])
+  }, [
+    story.id,
+    at,
+    chosen?.id,
+    excerpt,
+    playing,
+    localShare,
+    invalid,
+    page,
+    returnLabel,
+    outOfList,
+    panel,
+  ])
+  // Push after the URL has settled, so mobile Back closes the top sheet
+  // without losing the replay position or returning to the referring site.
+  useEffect(() => {
+    const sheet = !page && (panel === 'library' || panel === 'compare' || panel === 'evidence')
+    if (sheet && !overlay.current && window.innerWidth <= 1100) {
+      sourceBefore.current = document.activeElement as HTMLElement
+      window.history.pushState({ ...window.history.state, articlePopup: true }, '', window.location.href)
+      overlay.current = true
+    } else if (overlay.current && (!panel || page)) {
+      unhookPopup()
+      if (!page && !invalid && !localShare && !outOfList)
+        window.history.replaceState({ returnLabel }, '', currentShare.href)
+    }
+  }, [panel, page])
   useEffect(() => {
     document.title = page ? titles[page.view] + ' · 见微' : '见微 · 投资事件追踪'
     if (page) pageTitle.current?.focus({ preventScroll: true })
@@ -561,10 +626,10 @@ function App({ archive }: { archive: Evidence[] }) {
       setTime(q.get('t') || local?.askedAt || '')
       setFocus(q.get('r') || local?.id || '')
       setShared(q.get('r') ?? '')
+      selectFragment({ id: q.get('r') ?? '', ix: q.has('f') ? Number(q.get('f')) : -1 })
       preferOrigins(false)
       tab(window.history.state?.following === true)
       show(null)
-      clear(false)
     }
     window.addEventListener('hashchange', onHash)
     window.addEventListener('popstate', onHash)
@@ -574,6 +639,7 @@ function App({ archive }: { archive: Evidence[] }) {
     }
   }, [])
   function navigate(next: Subpage, replace = false) {
+    unhookPopup()
     if (!replace && page?.view === next.view) return
     if (!replace && next.view === 'notices') setNoticeQuery('')
     tell('')
@@ -583,7 +649,10 @@ function App({ archive }: { archive: Evidence[] }) {
     const privatePage =
       (next.view === 'compare' || next.view === 'notices') && next.local ? next : undefined
     const localRecord = chosen?.local ? chosen.id : undefined
-    const workspace = localRecord || story.own ? undefined : { s: story.id, t: at, r: chosen?.id ?? '' }
+    const workspace =
+      localRecord || story.own
+        ? undefined
+        : { s: story.id, t: at, r: chosen?.id ?? '', ...(excerpt ? { f: String(fragment.ix) } : {}) }
     if (replace) {
       window.history.replaceState({ ...window.history.state, privatePage }, '', url)
     } else {
@@ -606,7 +675,7 @@ function App({ archive }: { archive: Evidence[] }) {
       }
       window.history.pushState(
         {
-          parent: page ? titles[page.view] : following ? '我的关注' : '事件追踪',
+          parent: page ? titles[page.view] : '事件追踪',
           privatePage,
           localRecord,
           workspace,
@@ -760,6 +829,8 @@ function App({ archive }: { archive: Evidence[] }) {
     if (has && following && id === story.id && next.follows.length) change(next.follows[0], '', true)
   }
   function change(id: string, r = '', keepTab = false) {
+    unhookPopup()
+    selectFragment({ id: '', ix: -1 })
     chat('')
     if (!keepTab && !picked.events.some((s) => s.id === id)) limitList(false)
     leavePage()
@@ -771,6 +842,7 @@ function App({ archive }: { archive: Evidence[] }) {
     setFocus(r)
     setStory(id)
     search('')
+    readingPosition.current = null
     bump((x) => x + 1)
     if (!keepTab) tab(false)
     show(null)
@@ -782,6 +854,7 @@ function App({ archive }: { archive: Evidence[] }) {
     chat('')
     play(false)
     setShared('')
+    selectFragment({ id: '', ix: -1 })
     setTime(i === points.length - 1 ? '' : points[i].at)
     setFocus(i === points.length - 1 || points[i].type === 'expiry' ? '' : points[i].key)
     reader.current?.scrollTo(0, 0)
@@ -799,7 +872,8 @@ function App({ archive }: { archive: Evidence[] }) {
       window.scrollTo(0, 0)
     }
   }
-  function view(e: Evidence) {
+  function view(e: Evidence, quote?: string) {
+    selectFragment({ id: e.id, ix: quote ? [e.quote, ...(e.also ?? [])].indexOf(quote) : -1 })
     play(false)
     setFocus(e.id)
     if (e.askedAt) setTime(e.askedAt)
@@ -834,31 +908,74 @@ function App({ archive }: { archive: Evidence[] }) {
     change(moveTo, e.id)
     tell('已调整归属，请重新核对来源')
   }
+  async function saveBookmark() {
+    if (!bookmark || noteBusy) return
+    const { text, answer } = bookmark
+    setNoteBusy(true)
+    setNoteError('')
+    try {
+      if (!parseWall(answer.at) || answer.kind === 'blocked' || answer.kind === 'later')
+        throw Error('核对时点无效，请重新查证。')
+      const visible = atTime(
+        archive.filter((x) => x.story === answer.storyId && !x.local),
+        answer.at,
+      )
+      if (
+        !answer.citations.every((c) =>
+          visible.some((x) => x.id === c.id && (x.quote === c.quote || x.also?.includes(c.quote))),
+        )
+      )
+        throw Error('材料已变化，请重新核对后保存。')
+      const draft: Draft = {
+        ...blankDraft(),
+        text,
+        kind: '提问',
+        role: 'context',
+        askedAt: answer.at,
+        short: answer.title.slice(0, 80),
+      }
+      await store(
+        (fresh) =>
+          addLocal(draft, requireStory(fresh, answer.storyId), fresh, [...archive, ...fresh.extras])
+            .ledger,
+      )
+      dismiss()
+      tell('已保存提问和核对时点，可在本机记录中查看')
+    } catch (e) {
+      setNoteError(e instanceof Error ? e.message : '未能保存，请检查本机存储。')
+    } finally {
+      setNoteBusy(false)
+    }
+  }
+  function cancelSourceEdit() {
+    if (!page && window.innerWidth <= 1100 && chosen) show('evidence')
+    else dismiss()
+  }
   function dismiss() {
+    setBookmark(undefined)
+    setNoteError('')
     seedWith({})
     show(null)
-    clear(false)
   }
   function switchTab(on: boolean) {
-    if (on && (page || window.matchMedia('(max-width: 800px)').matches)) {
-      navigate({ view: 'watch' })
-      return
-    }
     if (page) leavePage()
     chat('')
     panels.toggle('left', false)
-    if (!on) limitList(false)
+    limitList(false)
     tab(on)
     search('')
     if (on) {
-      if (favorites.length && !record) change(favorites[0].id, '', true)
+      if (favorites.length && !record) {
+        change(favorites[0].id, '', true)
+        if (isMobile()) show('library')
+      }
     }
   }
   const library = (
     <>
       <div className="library-title">
         {panels.hasLeft && panels.rail('left')}
-        <h2>{following ? '我的关注' : '事件库'}</h2>
+        <h2>事件库</h2>
         <span>{!panels.hasLeft ? '共 ' + navList.length + ' 个事件' : navList.length}</span>
         <button className="pick-action" onClick={() => show('stocks')}>
           {ledger.stocks?.length ? (
@@ -874,13 +991,6 @@ function App({ archive }: { archive: Evidence[] }) {
           )}
         </button>
       </div>
-      {following && (
-        <button className="watch-entry" onClick={() => navigate({ view: 'watch' })}>
-          <BookOpenCheck />
-          关注变化
-          <ChevronRight />
-        </button>
-      )}
       <label className="search">
         <Search />
         <input
@@ -895,30 +1005,31 @@ function App({ archive }: { archive: Evidence[] }) {
           </button>
         )}
       </label>
-      {!following && (
-        <>
-          <div className="pick-tabs" aria-label="事件范围">
-            <button
-              onClick={() => {
-                limitList(false)
-                search('')
-              }}
-              aria-pressed={!picksOnly}
-            >
-              全部
-            </button>
-            <button onClick={selectPicks} aria-pressed={picksOnly}>
-              自选股{ledger.stocks?.length ? ' ' + ledger.stocks.length : ''}
-            </button>
-            <small>本机 · 非实时</small>
+      <>
+        <div className="pick-tabs" aria-label="事件范围">
+          <button
+            onClick={() => {
+              limitList(false)
+              tab(false)
+              search('')
+            }}
+            aria-pressed={!picksOnly && !following}
+          >
+            全部
+          </button>
+          <button onClick={selectPicks} aria-pressed={picksOnly}>
+            自选股{ledger.stocks?.length ? ' ' + ledger.stocks.length : ''}
+          </button>
+          <button aria-label="只看已关注" aria-pressed={following} onClick={() => switchTab(true)}>
+            已关注
+          </button>
+        </div>
+        {picksOnly && !!ledger.stocks?.length && (
+          <div className="pick-review">
+            已匹配 {picked.hit.length}/{ledger.stocks.length} 只 · {picked.events.length} 个事件
           </div>
-          {picksOnly && !!ledger.stocks?.length && (
-            <div className="pick-review">
-              已匹配 {picked.hit.length}/{ledger.stocks.length} 只 · {picked.events.length} 个事件
-            </div>
-          )}
-        </>
-      )}
+        )}
+      </>
       <div className="story-list">
         {picksOnly && !following && !ledger.stocks?.length && (
           <NoPicks select={() => limitList(false)} edit={() => show('stocks')} />
@@ -959,12 +1070,14 @@ function App({ archive }: { archive: Evidence[] }) {
             selected && activeAnswer?.at && parseWall(activeAnswer.at) ? activeAnswer.at : ''
           const reading = fromChat || (selected && (future || question?.askedAt)) ? fromChat || at : ''
           const limit = reading || date + ' 23:59:59'
-          const last = atTime(s.own ? per : publicInfo, limit).at(-1)
-          const d = fromChat ? decide(publicInfo, limit) : selected ? decision : decide(per, limit)
-          const example = s.own ? s.question : questions[s.id]
+          const available = reading ? publicSnapshot(publicInfo, limit) : publicInfo
+          const real = reading ? storyAt(s, available) : s
+          const last = atTime(s.own ? per : available, limit).at(-1)
+          const d = fromChat ? decide(available, limit) : selected ? decision : decide(per, limit)
+          const example = s.own ? s.question : reading ? '当时披露了什么？' : questions[s.id]
           const association =
             picksOnly && !following && !ledger.stocks?.includes(s.code)
-              ? ledger.stocks?.find((c) => watches(s, c))
+              ? ledger.stocks?.find((c) => watches(real, c))
               : undefined
           const star = ledger.follows.includes(s.id)
           return (
@@ -977,7 +1090,7 @@ function App({ archive }: { archive: Evidence[] }) {
                 onClick={() => change(s.id, '', true)}
               >
                 <strong>
-                  {s.short}
+                  {real.short}
                   <span className={'state ' + d.tone}>{d.status}</span>
                 </strong>
                 <span className="case-example">{example}</span>
@@ -991,13 +1104,13 @@ function App({ archive }: { archive: Evidence[] }) {
                 </span>
                 {association && (
                   <small>
-                    关联 {association} · {s.links.find((link) => link.code === association)?.role}
+                    关联 {association} · {real.links.find((link) => link.code === association)?.role}
                   </small>
                 )}
               </button>
               <button
                 className={'icon star ' + (star ? 'star-on' : '')}
-                aria-label={(star ? '取消关注' : '关注') + s.name + s.short}
+                aria-label={(star ? '取消关注' : '关注') + real.name + real.short}
                 aria-pressed={star}
                 onClick={() => favorite(s.id)}
               >
@@ -1015,7 +1128,7 @@ function App({ archive }: { archive: Evidence[] }) {
         />
       )}
       <div className="side-end">
-        <button onClick={() => show('personal')}>
+        <button onClick={() => navigate({ view: 'records' })}>
           <FolderOpen />
           最近保存{ledger.extras.length ? ' · ' + ledger.extras.length : ''}
           <ChevronRight />
@@ -1035,7 +1148,8 @@ function App({ archive }: { archive: Evidence[] }) {
         status: decision.status,
         conflict: decision.status === '证据冲突' ? decision.affected : undefined,
         lead,
-        story,
+        story: asOfStory,
+        reference: excerpt,
         visible: vis,
         select: view,
         jump,
@@ -1080,16 +1194,16 @@ function App({ archive }: { archive: Evidence[] }) {
         </button>
         <nav aria-label="主导航">
           <button
-            className={page ? (page.view === 'compare' ? 'active' : '') : !following ? 'active' : ''}
-            aria-current={(!page && !following) || page?.view === 'compare' ? 'page' : undefined}
+            className={!page || page.view === 'compare' ? 'active' : ''}
+            aria-current={!page || page.view === 'compare' ? 'page' : undefined}
             onClick={() => switchTab(false)}
           >
             事件追踪
           </button>
           <button
-            className={page ? (page.view === 'watch' ? 'active' : '') : following ? 'active' : ''}
-            aria-current={page?.view === 'watch' || (!page && following) ? 'page' : undefined}
-            onClick={() => switchTab(true)}
+            className={page?.view === 'watch' ? 'active' : ''}
+            aria-current={page?.view === 'watch' ? 'page' : undefined}
+            onClick={() => navigate({ view: 'watch' })}
           >
             我的关注
           </button>
@@ -1101,11 +1215,13 @@ function App({ archive }: { archive: Evidence[] }) {
               const until =
                 page?.view === 'compare'
                   ? (page.to ?? page.until)
-                  : !page && (future || question?.askedAt)
-                    ? at
+                  : !page && (publicCut || future || question?.askedAt)
+                    ? publicCut || at
                     : undefined
-              const local = !!until && (page?.view === 'compare' ? page.local : localShare)
-              const subject = page?.view === 'compare' ? compareStory : story
+              const local =
+                !!until &&
+                (page?.view === 'compare' ? page.local : localShare || (!!activeAnswer && !knownPoint))
+              const subject = page?.view === 'compare' ? compareStory : displaySubject
               const issuer = until && subject && !subject.own ? subject.id : undefined
               navigate({ view: 'notices', until, local, issuer })
             }}
@@ -1254,7 +1370,16 @@ function App({ archive }: { archive: Evidence[] }) {
           </aside>
           {panels.bar('left')}
           <main className="desk-center">
-            {outOfList ? (
+            {outOfList && following ? (
+              <div className="empty no-selected">
+                <Star />
+                <h1>{favorites.length ? '选择已关注的事件' : '还没有关注的事件'}</h1>
+                <p>点事件旁的星标，再到「我的关注」查看变化。</p>
+                <button className="secondary" onClick={() => switchTab(false)}>
+                  查看全部事件
+                </button>
+              </div>
+            ) : outOfList ? (
               <div className="empty no-selected">
                 <SearchX />
                 <h1>
@@ -1304,7 +1429,11 @@ function App({ archive }: { archive: Evidence[] }) {
                 onClose={exitChat}
                 viewProof={inspectProof}
                 onTimeline={toTimeline}
-                onNote={(text) => openIntake(text)}
+                onNote={(turn) => {
+                  setBookmark(turn)
+                  setNoteError('')
+                  show('save-turn')
+                }}
               >
                 <div ref={primary} className="primary-pane" key={story.id}>
                   {returnLabel && (
@@ -1398,14 +1527,14 @@ function App({ archive }: { archive: Evidence[] }) {
                       )}
                     </div>
                     <h1 className={story.own ? '' : 'case-title'}>
-                      {!story.own && story.question.includes('，')
-                        ? story.question.split('，').map((chunk, i, parts) => (
+                      {!story.own && heading.question.includes('，')
+                        ? heading.question.split('，').map((chunk, i, parts) => (
                             <span key={i} className="title-phrase">
                               {chunk}
                               {i + 1 < parts.length ? '，' : ''}
                             </span>
                           ))
-                        : story.question}
+                        : heading.question}
                     </h1>
                     <div className="answer" aria-live="polite">
                       <h2 className={decision.tone}>
@@ -1538,6 +1667,7 @@ function App({ archive }: { archive: Evidence[] }) {
                   </div>
                   <Timeline
                     key={story.id + timing}
+                    position={readingPosition}
                     startOrigins={startOrigins}
                     rows={vis}
                     selected={chosen}
@@ -1545,7 +1675,7 @@ function App({ archive }: { archive: Evidence[] }) {
                     points={points}
                     index={index}
                     jump={jump}
-                    story={story}
+                    story={asOfStory}
                     openAudit={held && !future ? () => view(held) : undefined}
                   />
                 </div>
@@ -1569,6 +1699,7 @@ function App({ archive }: { archive: Evidence[] }) {
           </aside>
         </div>
       )}
+      <QuoteHelp />
       {toast && (
         <div className="toast" role="status">
           <Check />
@@ -1578,6 +1709,24 @@ function App({ archive }: { archive: Evidence[] }) {
       {panel === 'help' && (
         <Dialog title="使用说明与判定规则" onClose={dismiss}>
           <Help archive={archive} integration={hostAddress} />
+        </Dialog>
+      )}
+      {panel === 'save-turn' && bookmark && (
+        <Dialog title="保存到本机记录" onClose={dismiss}>
+          <p className="quiet">
+            {stories.find((s) => s.id === bookmark.answer.storyId)?.name} · 截至 {bookmark.answer.at}
+            {bookmark.answer.at.length === 10 ? ' 日末' : ''}
+          </p>
+          <h3>{bookmark.text}</h3>
+          <p>核对主题 · {bookmark.answer.title}</p>
+          <p className="quiet">只在本机保存这条问题、主题和回放位置。提问不计入公开证据。</p>
+          {noteError && <p role="alert">{noteError}</p>}
+          <button className="primary" onClick={saveBookmark} disabled={noteBusy}>
+            {noteBusy ? '正在保存' : '确认保存'}
+          </button>
+          <button className="secondary" onClick={dismiss} disabled={noteBusy}>
+            取消
+          </button>
         </Dialog>
       )}
       {panel === 'stocks' && (
@@ -1590,7 +1739,15 @@ function App({ archive }: { archive: Evidence[] }) {
         />
       )}
       {panel === 'add' && (
-        <Dialog title="AI 核对线索" onClose={dismiss} size="intake">
+        <Dialog
+          title="AI 核对线索"
+          onClose={() => {
+            const returnToList = seed.code && isMobile()
+            dismiss()
+            if (returnToList) show('library')
+          }}
+          size="intake"
+        >
           <Intake
             initialText={seed.text}
             initialCode={seed.code}
@@ -1603,8 +1760,8 @@ function App({ archive }: { archive: Evidence[] }) {
                   : undefined
                 : page?.view === 'compare' && (page.to || page.until)
                   ? { story: page.storyId, at: (page.to || page.until)! }
-                  : !page && (future || at !== current?.at)
-                    ? { story: story.id, at }
+                  : !page && (publicCut || future || at !== current?.at)
+                    ? { story: displaySubject.id, at: publicCut || at }
                     : undefined
             }
             saved={saved}
@@ -1622,12 +1779,12 @@ function App({ archive }: { archive: Evidence[] }) {
         </Dialog>
       )}
       {panel === 'compare' && (
-        <Dialog title="说法对照" onClose={dismiss} size="wide">
-          <Comparisons story={story} visible={vis} decision={decision} choose={view} />
+        <Dialog title="说法对照" onClose={closeEvidence} size="wide">
+          <Comparisons story={asOfStory} visible={vis} decision={decision} choose={view} />
         </Dialog>
       )}
       {panel === 'library' && (
-        <Dialog title="切换事件" onClose={dismiss} size="library-drawer">
+        <Dialog title="切换事件" onClose={closeEvidence} size="library-drawer">
           {library}
         </Dialog>
       )}
@@ -1642,9 +1799,10 @@ function App({ archive }: { archive: Evidence[] }) {
       )}
       {panel === 'share' && (
         <Dialog title="分享与导出" onClose={dismiss}>
-          <h3>{story.question}</h3>
+          <h3>{heading.question}</h3>
           <p className="quiet">
-            截至 {at} · {vis.length} 份可用材料
+            截至 {at}
+            {at.length === 10 ? ' 日末' : ''} · {vis.length} 份可用材料，按公开披露回放
           </p>
           {!localShare ? (
             <>
@@ -1693,81 +1851,11 @@ function App({ archive }: { archive: Evidence[] }) {
           </button>
         </Dialog>
       )}
-      {panel === 'personal' && (
-        <Dialog title="本机记录" onClose={dismiss}>
-          <div className="note-log">
-            <h3>
-              关注 {favorites.length} 个事件，保存{' '}
-              {ledger.extras.filter((e) => e.kind !== '提问').length} 条线索
-              {ledger.extras.some((e) => e.kind === '提问') &&
-                '、' + ledger.extras.filter((e) => e.kind === '提问').length + ' 条提问'}
-            </h3>
-            <p className="quiet">
-              个人记录只在本机浏览器保存。选择线索可补充来源、调整归属或删除。
-              {ledger.stocks?.length ? '导出与清空将包括 ' + ledger.stocks.length + ' 只自选代码。' : ''}
-            </p>
-            <button className="mini personal-all" onClick={() => navigate({ view: 'records' })}>
-              <ListFilter />
-              管理全部记录
-              <ChevronRight />
-            </button>
-            {ledger.extras
-              .slice(-5)
-              .reverse()
-              .map((r) => (
-                <button className="log-entry" key={r.id} onClick={() => openRecord(r)}>
-                  <span>
-                    {r.kind === '提问' && (
-                      <>
-                        <b>我的提问{r.askedAt && ' · ' + r.askedAt}</b>
-                        <br />
-                      </>
-                    )}
-                    {r.label}
-                  </span>
-                  <ChevronRight />
-                </button>
-              ))}
-            <button
-              className="secondary"
-              disabled={!ledger.extras.length && !favorites.length && !ledger.stocks?.length}
-              onClick={() =>
-                saveText('见微-个人记录.json', JSON.stringify(ledger, null, 2), 'application/json')
-              }
-            >
-              <Clipboard />
-              导出个人记录
-            </button>
-            {confirm ? (
-              <button
-                className="danger secondary"
-                onClick={async () => {
-                  if (await clearPersonal(ledger)) {
-                    dismiss()
-                    change(builtIn[0].id)
-                  }
-                }}
-              >
-                确认清空线索和关注
-              </button>
-            ) : (
-              <button
-                className="secondary danger"
-                disabled={!ledger.extras.length && !favorites.length && !ledger.stocks?.length}
-                onClick={() => clear(true)}
-              >
-                <Trash2 />
-                清空记录
-              </button>
-            )}
-          </div>
-        </Dialog>
-      )}
       {panel === 'amend' && editing && (
-        <Dialog title="补充来源" size="intake" onClose={dismiss}>
+        <Dialog title="补充来源" size="intake" onClose={cancelSourceEdit}>
           <AmendSource
             item={editing}
-            cancel={dismiss}
+            cancel={cancelSourceEdit}
             save={async (draft) => {
               await store(
                 (fresh) =>
@@ -1794,7 +1882,7 @@ function App({ archive }: { archive: Evidence[] }) {
         </Dialog>
       )}
       {panel === 'move' && chosen && (
-        <Dialog title="调整线索归属" onClose={dismiss}>
+        <Dialog title="调整线索归属" onClose={cancelSourceEdit}>
           <p>移动后需重新核对，其他版本和公开原件原位保留。</p>
           <label>
             选择事件

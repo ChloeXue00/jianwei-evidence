@@ -1,3 +1,4 @@
+import { lineage } from './provenance.ts'
 import type { Evidence, Step, Story, Decision, Role, Grade } from './types.ts'
 import { addDay, parseWall, visibleKey } from './time.ts'
 export const roleLabels: Record<Role, string> = {
@@ -228,10 +229,8 @@ export function kindLabel(e: Evidence) {
   return e.local && !e.checked && e.kind === '事实' ? '待核说法' : e.kind
 }
 export function rootGroups(rows: Evidence[]) {
-  const map = new Map<string, Evidence[]>()
-  for (const e of rows.filter((r) => r.kind !== '提问'))
-    map.set(e.family, [...(map.get(e.family) ?? []), e])
-  return [...map.values()].map((group) => group.sort((a, b) => rank(b) - rank(a) || dateOrder(a, b)))
+  const { groups } = lineage(rows.filter((r) => r.kind !== '提问' && !r.quarantined))
+  return groups.map((group) => group.sort((a, b) => rank(b) - rank(a) || dateOrder(a, b)))
 }
 export function trackChanges(ordered: Evidence[], points: Step[]) {
   let before: Decision | undefined

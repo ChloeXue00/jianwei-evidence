@@ -1,5 +1,6 @@
-import { atTime, rank } from './engine.ts'
-import { isRecord, pageFor } from './data.ts'
+import { publicSnapshot } from './temporal.ts'
+import { rank } from './engine.ts'
+import { pageFor } from './data.ts'
 import { parseWall, visibleKey } from './time.ts'
 import { overlap, normalize } from './routing.ts'
 import type { Evidence, Story } from './types.ts'
@@ -15,19 +16,18 @@ export interface Passage {
 
 export function excerpts(records: Evidence[], subject: Story, cutoff: string): Passage[] {
   if (subject.own || !parseWall(cutoff)) return []
-  const validated = records.filter(
-    (r) => r.story === subject.id && !r.quarantined && !r.local && isRecord(r),
-  )
-  return atTime(validated, cutoff).flatMap((row) =>
-    [row.quote, ...(row.also ?? [])].map((quote, index) => ({
-      id: row.id + ':' + index,
-      index,
-      quote,
-      row,
-      page: pageFor(row, quote),
-      indexText: [subject.name, row.label, quote].join(' '),
-    })),
-  )
+  return publicSnapshot(records, cutoff)
+    .filter((r) => r.story === subject.id)
+    .flatMap((row) =>
+      [row.quote, ...(row.also ?? [])].map((quote, index) => ({
+        id: row.id + ':' + index,
+        index,
+        quote,
+        row,
+        page: pageFor(row, quote),
+        indexText: [subject.name, quote].join(' '),
+      })),
+    )
 }
 // The original passages are never shortened by slicing characters. A folded
 // excerpt is a selection of complete source fields. The omitted fields remain
@@ -120,7 +120,7 @@ export function order(a: Hit, b: Hit) {
   )
 }
 export const lexicalScore = (q: string, c: Passage) =>
-  Math.max(overlap(q, c.row.label), overlap(q, c.quote))
+  Math.max(overlap(q, c.indexText), overlap(q, c.quote))
 export function numberMatches(text: string, chunks: Passage[]) {
   const ids = new Set(
     Array.from(
@@ -151,6 +151,9 @@ const attributes: Array<[RegExp, RegExp]> = [
   [/记者|采访|受访|致电|电话/, /采访|紧急核实/],
   [/金额|几亿|美元|价值|多大|多少钱|订单.{0,6}数/, /美元|价款|交易金额|金额|交易费用/],
   [/首发|最早|发帖|网帖|删帖|帖子|溯源|股吧/, /发帖|该帖|推文|股吧/],
+  [/首发|何时发|几点发|发帖时间|谁先发|发在|发了帖/, /发帖称|首发于/],
+  [/转引|转发时间|何时引用|转述时间/, /引用上述|转发自/],
+  [/结果公告|完成了没|最终结果|做完|买完|宣告完成/, /实施完毕|已支付完毕本次交易的全部对价/],
   [/量产|乐观|商业化|假设|前提|观点|能证实|收入增长|预测收入/, /有望|不确定性/],
   [/最初|起初|首次|第一版|原先|原预计|第一天/, /首次|预告|净利润850/],
   [/业绩|净利润|盈亏|净利|归母|预亏|预盈/, /利润|～/],
@@ -163,9 +166,25 @@ const attributes: Array<[RegExp, RegExp]> = [
   [/回购期限|届满|到期|起算|有效期|截止|几个月|时限|多久/, /实施期限|个月内|审议通过/],
   [/回购.{0,8}(完成|实施完|结束|买完|到期|完毕)|终期|届满/, /实施完毕/],
 ]
+// Source names refer to a speaker, not another vote for that speaker's claim.
+function sourceRequested(query: string, p: Passage) {
+  if (p.row.grade === 'A') return false
+  const name = normalize(p.row.source)
+  const short = name.replace(/新闻|财经$/, '')
+  return (
+    query.includes(name) || (short.length >= 2 && !/第[一二三]$/.test(short) && query.includes(short))
+  )
+}
+function mentionedDate(query: string, p: Passage) {
+  const dates = Array.from(query.matchAll(/(?:(20\d\d)年)?(\d{1,2})月(\d{1,2})[日号]/g))
+  return dates.some(([, y, m, d]) => {
+    const key = Number(m) + '月' + Number(d) + '日'
+    return p.quote.includes((y ? y + '年' : '') + key)
+  })
+}
 function relevance(text: string, p: Passage) {
   const t = normalize(text)
-  let count = 0
+  let count = Number(sourceRequested(t, p)) + Number(mentionedDate(t, p))
   for (const [question, excerpt] of attributes) if (question.test(t) && excerpt.test(p.quote)) count++
   // A shared label may name the subject, but the requested number or predicate
   // should be present in the actual excerpt.
@@ -241,8 +260,22 @@ export function relevantQuotes(
   )
   const picked: Passage[] = []
   for (const { chunk } of direct) {
-    // Reprints stay folded; multiple non-identical fields in one original remain inspectable.
-    if (picked.some((p) => p.row.family === chunk.row.family && p.row.id !== chunk.row.id)) continue
+    // If the question compares named outlets, keep each named wording under
+    // its shared origin. Never count their claims as independent sources.
+    if (
+      picked.some(
+        (p) =>
+          p.row.family === chunk.row.family &&
+          p.row.id !== chunk.row.id &&
+          !(
+            sourceRequested(normalize(text), p) &&
+            sourceRequested(normalize(text), chunk) &&
+            p.row.source !== chunk.row.source &&
+            p.quote !== chunk.quote
+          ),
+      )
+    )
+      continue
     picked.push(chunk)
     if (picked.length === limit) break
   }
