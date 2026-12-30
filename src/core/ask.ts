@@ -1,3 +1,5 @@
+import { integrityIssue } from './integrity.ts'
+import { verifyAnswer, type Proof } from './verifyAnswer.ts'
 import { factualOnly } from './finance.ts'
 import type { Evidence, Story } from './types.ts'
 import { normalize } from './routing.ts'
@@ -39,6 +41,7 @@ export interface Answer {
   citations: AskCitation[]
   followups: string[]
   method: '轻量模型' | 'BGE' | '关键词'
+  proof?: Proof
   factsOnly?: boolean
   requestedAt?: string
   intent: string
@@ -59,14 +62,31 @@ export interface AskInput {
 }
 
 export function followupQuestions(input: AskSeries): string[] {
-  return recommendations(input, runAsk)
+  return recommendations(input, (candidate) => {
+    const quick = runAsk(candidate)
+    return /从.*到|各证明|分别是哪天/.test(candidate.text) ? qualify(candidate, quick) : quick
+  })
 }
 
 export const objectiveQuery = (text: string) => factualOnly(text, boundary)
-export function ask(raw: AskInput): Answer {
+function qualify(input: AskInput, a: Answer, graph = true) {
+  const subject = input.stories.find((s) => s.id === a.storyId)
+  return subject
+    ? verifyAnswer({
+        subject,
+        answer: a,
+        text: input.text,
+        records: input.records,
+        vector: input.vector,
+        graph,
+      })
+    : a
+}
+/** Pass graph=false only for an otherwise identical evaluation ablation. */
+export function ask(raw: AskInput, graph = true): Answer {
   const clean = objectiveQuery(raw.text)
   const input = clean ? { ...raw, text: clean, vector: undefined } : raw
-  const out = runAsk(input)
+  const out = qualify(input, runAsk(input), graph)
   if (clean) out.factsOnly = true
   if (out.kind === 'answer' && out.storyId === input.story.id) {
     const prev = input.previous?.storyId === out.storyId ? input.previous : undefined
@@ -82,17 +102,22 @@ export function ask(raw: AskInput): Answer {
 // time changes such as “22:32 呢” must always trigger a fresh decision.
 function wantsCitation(t: string) {
   if (
-    !/原文|原句|原件|出处|依据|来源|证据|页码|几页|哪一?页|哪一?[篇份条]|编号|支持|证明|凭什么|链接/.test(
+    !/原文|原句|原件|原话|引文|出处|依据|来源|证据|页码|几页|哪一?页|哪一?[篇份条]|编号|支持|证明|凭什么|链接/.test(
       t,
     )
   )
     return false
-  return !t.replace(
-    /这件事|这句话|这条|先别看后面的|只查|就查|那就|里面|里|先|这句|这点|这个|原文|原句|原件|出处|依据|来源|证据|页码|第?几页|哪一?[页篇份条]|怎么写|写的|写着|给个|在哪儿|哪行|提到|说的|[个吧]|公告|编号|支持|证明|凭什么|链接|可靠|对应的?|上面的?|上一?条|刚才|那里|那|哪里|哪儿|有没有|在哪看?|直接|能否|核对|提供|查看|打开|具体|一下|帮我|给出|给我|发我|出自|来自|什么|文档|说法|想看|找到|到底|只看|只想|[有是找来能请下吗呢我求的看呀可与和在]/g,
-    '',
-  )
+  return !t
+    .replace(
+      /(?:这|那|刚才的|前面|上面|以上|上次|上条|上一轮|上个回答的?)?(?:[一二两三四五1-5几]句|[一二两三四五1-5几]段|[两三四五2-5几]条|第[一二三四五1-5][个句条段份步]|些|所引的|对应的|引文|引用的|全部|所有|一起|分别|都)/g,
+      '',
+    )
+    .replace(
+      /上一?条回答|上个回答|上一轮|回答里|他引用的|引文|原话|这件事|这句话|这条|把|先别看后面的|只查|就查|那就|里面|里|先|这句|这点|这个|原文|原句|原件|出处|依据|来源|证据|页码|第?几页|哪一?[页篇份条]|怎么写|写的|写着|给个|在哪儿|哪行|提到|说的|[个吧]|公告|编号|支持|证明|凭什么|链接|可靠|对应的?|上面的?|上一?条|刚才|那里|那|哪里|哪儿|有没有|在哪看?|直接|能否|核对|提供|查看|打开|具体|一下|帮我|给出|给我|发我|出自|来自|什么|文档|说法|想看|找到|到底|只看|只想|[有是找来能请下吗呢我求的看呀可与和在]/g,
+      '',
+    )
 }
-function priorEvidence(previous: Answer | undefined, rows: Evidence[], filingOnly: boolean) {
+function priorEvidence(previous: Answer | undefined, rows: Evidence[], filingOnly: boolean, text = '') {
   if (!previous) return
   if (previous.intent === 'annualReason')
     return gap(
@@ -100,9 +125,37 @@ function priorEvidence(previous: Answer | undefined, rows: Evidence[], filingOnl
       '没有找到年报对这一原因的原句，因此无法提供年报页码。修正公告的页码不能替代年报。',
     )
   if (!previous.citations.length) return gap('citation', '上一条回答缺少可供引用的公开材料。')
-  const refs = previous.citations.slice(0, 3).map((c) => {
+  const item = text.match(/第([一二三四五1-5])([个句条段份步])/)
+  const position = item
+    ? '一二三四五'.indexOf(item[1]) >= 0
+      ? '一二三四五'.indexOf(item[1])
+      : Number(item[1]) - 1
+    : -1
+  const step = item?.[2] === '步' ? previous.proof?.steps[position] : undefined
+  const subset =
+    position === -1
+      ? previous.citations
+      : previous.citations.filter((c, i) =>
+          item?.[2] === '步'
+            ? step &&
+              rows.some(
+                (r) =>
+                  r.id === c.id &&
+                  step.key === r.id + ':' + [r.quote, ...(r.also ?? [])].indexOf(c.quote),
+              )
+            : i === position,
+        )
+  if (!subset.length)
+    return gap('citation', '上一条回答没有该序号的直接引文。请展开“如何得出”，按步骤查看原句。')
+  const refs = subset.map((c) => {
     const row = rows.find((r) => r.id === c.id)
-    return row && cite(row, row.number ? '公告 ' + row.number : row.kind, c.quote)
+    const confirmed = row && cite(row, row.number ? '公告 ' + row.number : row.kind, c.quote)
+    return confirmed &&
+      confirmed.page === c.page &&
+      confirmed.published === c.published &&
+      confirmed.source === c.source
+      ? confirmed
+      : undefined
   })
   if (refs.some((x) => !x)) return gap('citation', '上次使用的材料在当前时点不可用。请核对回放范围。')
   const selected = filingOnly
@@ -124,6 +177,19 @@ function answerVisible(
   const d = decide(use, at)
   const lead = d.lead
   if (!lead) return gap('empty', '截至这个时点，档案中没有可核对的公开材料。')
+  if (d.status === '证据冲突') {
+    const issue = integrityIssue(use, at)
+    if (issue)
+      return {
+        ...finding(
+          'conflict',
+          d.status,
+          issue.summary,
+          ...issue.refs.map((r) => cite(r.row, r.label, r.quote)),
+        ),
+        kind: 'insufficient',
+      }
+  }
   if (d.missing || d.status === '证据冲突')
     return {
       ...finding('conflict', d.status, d.summary, cite(lead, '本次原句'), cite(d.affected, '相反陈述')),
@@ -150,7 +216,7 @@ function answerVisible(
       : gap('citation', '当前时点没有收录公司原件。媒体报道不能代替公司原话。')
   }
   if (wantsCitation(t)) {
-    const prior = priorEvidence(previous, use, /公告|原件/.test(t))
+    const prior = priorEvidence(previous, use, /公告|原件/.test(t), t)
     if (prior) return prior
   }
   if (/(?:多少|几)(?:条|份|个|篇)?公告|公告(?:有|共有)?(?:几|多少)(?:条|份|个|篇)/.test(t)) {
@@ -275,7 +341,8 @@ function runAsk(input: AskInput): Answer {
   }
   const subject = when?.subject ?? text
   let t = normalize(subject)
-  const result = resolveStory({ ...input, previous }, subject, input.records, base, when?.at)
+  const routingText = previous && wantsCitation(t) ? '上条原文' : subject
+  const result = resolveStory({ ...input, previous }, routingText, input.records, base, when?.at)
   if ('issue' in result)
     return stop(
       'clarify',
@@ -315,9 +382,13 @@ function runAsk(input: AskInput): Answer {
   // “办到名下那一刻” asks for the same milestone as “过户时”.
   const transferMoment =
     story.id === 'seres-yinwang' &&
-    (/(?:股权登记|工商变更|股份过户|完成登记|登记|过户|记入名下).{0,10}(?:代表|意味着|等[于同]|说明|就[算能已是]|能否证明|能证明|算不算|同步|同时|当天|同一天).{0,10}(?:付|款|钱|结清|到账|买断)/.test(
+    (/(?:过户|股权登记|工商变更|(?:拿到|获得|取得|收下|办妥|登记到).{0,9}(?:股份|股权|名下))(?:的|了|完成|完毕|成功|办妥|一)?(?:就|之前|以前|当日|当天|同时|同步|那天|之时|的时候|随即|立刻|即).{0,18}(?:付|打款|结清|给齐|到账|尾款|全款|交钱)/.test(
       t,
     ) ||
+      /(?:过户|登记).{0,9}(?:尾款|付款|钱|价款).{0,7}(?:同步|同时|当[天日]|就|给|汇|打)/.test(t) ||
+      /(?:股权登记|工商变更|股份过户|完成登记|登记|过户|记入名下).{0,10}(?:代表|意味着|等[于同]|说明|就[算能已是]|能否证明|能证明|算不算|同步|同时|当天|同一天).{0,10}(?:付|款|钱|结清|到账|买断)/.test(
+        t,
+      ) ||
       /(?:付清|结清|尾款|价款|付款).{0,10}(?:等同|等于|同步|同时|同一天|就是|算不算).{0,9}(?:过户|登记)/.test(
         t,
       ) ||
@@ -333,7 +404,10 @@ function runAsk(input: AskInput): Answer {
     /也(?:是|有|这样|这么|如此)|提到|写了/.test(t)
   )
     t += '解释'
-  const target = transferMoment ? '过户时 ' + subject : subject
+  const atRegistration =
+    transferMoment &&
+    !/后来|此后|至今|现在|最终公告|后来|几时才|何时才|什么时候才|之后呢|最后一份/.test(t)
+  const target = atRegistration ? '过户时付款情况' : transferMoment ? '过户时 ' + subject : subject
   // A standalone time changes a bound, it does not change the speaker or
   // document named in the previous question. Re-resolve that intent, never its quote.
   if (when && /^(?:那|再|重新算)?(?:呢|吗)?$/.test(t) && result.previous) {

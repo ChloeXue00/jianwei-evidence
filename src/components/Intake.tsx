@@ -889,7 +889,7 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                     <div>
                       <strong className={decision.tone}>
                         {decision.status}
-                        {source?.id === 'se5' ? '，尾款待付' : ''}
+                        {decision.status==='过户已完成' && source?.role==='transfer' && source.also?.some(q=>/尚需.*支付/.test(q)) ? '，尾款待付' : ''}
                       </strong>
                       {source && <OutLink item={source} quote={excerpt} />}
                     </div>
@@ -924,7 +924,7 @@ export function Intake({ all, stories, saved, open, replay, initialText, initial
                         </p>
                       </>
                     )}
-                    {decision.status === '证据冲突' && decision.affected && (
+                    {decision.status === '证据冲突' && decision.affected && decision.affected.id !== check.second?.id && (
                       <>
                         <blockquote>{decision.affected.quote}</blockquote>
                         <p>

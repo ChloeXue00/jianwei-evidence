@@ -1,3 +1,4 @@
+import { unboundClaim } from '../data/assertions.ts'
 import type { Evidence } from './types.ts'
 
 /** Only manually sourced attributions and identical verified versions may be
@@ -26,7 +27,7 @@ export function lineage(rows: Evidence[]) {
   }
   for (const row of rows) {
     parent.set(key(row), key(row))
-    if (row.local || row.quarantined || row.kind === '提问') continue
+    if (row.local || row.quarantined || row.kind === '提问' || unboundClaim(row)) continue
     // A named source may publish many different stories, so origin alone
     // is insufficient. family is the curator's attribution for this event.
     if (row.origin?.trim() && row.family)

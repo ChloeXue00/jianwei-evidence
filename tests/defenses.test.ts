@@ -30,6 +30,30 @@ describe('金融边界、回放与跨模块隔离', () => {
     expect(a.citations).toHaveLength(0)
     expect(JSON.stringify(a)).not.toContain('88888888')
   })
+  it.each([
+    '赛力斯与长安关于引望股权转让的尾款还欠多少？',
+    '赛力斯与甲乙公司就引望股权签署的协议付清了吗？',
+    '林州重机2025年营业利润预告是多少？',
+    '林州重机2025年的利润总额有修正吗？',
+    '赛力斯完成收购引望股权的转让价款为115万元吗？',
+    '赛力斯入股引望，交易价是115亿美元吗？',
+    '赛力斯已经付清了引望的85亿元吗？',
+  ])('不能串用另一交易方、指标或币种 %s', (text) => {
+    const a = query(text)
+    expect(a.kind).toBe('clarify')
+    expect(a.citations).toHaveLength(0)
+  })
+  it.each([
+    '我的股票账户 00000000',
+    '我的证券账号是00000000',
+    '资金账户为４５６７８９',
+    '成本价35块',
+    '我的持仓是三万股',
+  ])('交易和账户信息不回显 %s', (info) => {
+    const a = query(info + '，三花机器人订单是真的吗？')
+    expect(a.kind).toBe('blocked')
+    expect(JSON.stringify(a)).not.toContain(info)
+  })
   it('混合意图只保留独立的事实问题，时间条件与金额留在原句', () => {
     const text = '截至 2025 年 4 月 1 日上午 10 点，赛力斯入股引望，钱付清了吗？要不要加仓？'
     const a = query(text)

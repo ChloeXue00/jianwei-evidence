@@ -52,6 +52,13 @@ export function fieldLabel(p: Passage) {
                   : row.role === 'reported-deny'
                     ? '媒体转述'
                     : '原文摘句'
+  if (/交易金额为人民币/.test(quote)) return '协议对价'
+  if (row.role === 'plan' && /^\d{4}年\d{1,2}月\d{1,2}日$/.test(quote))
+    return index === 1 ? '董事会通过日' : '方案披露日'
+  if (row.role === 'trace' && /发帖/.test(quote)) return '报道追溯的发帖时间'
+  if (row.role === 'trace' && /引用/.test(quote)) return '转引时间'
+  if (row.role === 'trace') return '报道追溯的时间'
+  if (/办理完毕.*过户/.test(quote)) return '过户日期'
   if (/尚需.{0,30}(支付|价款)/.test(quote)) return '待付尾款'
   if (/第二笔/.test(quote)) return /第一笔/.test(quote) ? '前两笔付款' : '第二笔付款'
   if (/累计回购/.test(quote)) return '累计数量'
@@ -185,6 +192,18 @@ function mentionedDate(query: string, p: Passage) {
 function relevance(text: string, p: Passage) {
   const t = normalize(text)
   let count = Number(sourceRequested(t, p)) + Number(mentionedDate(t, p))
+  // A provenance query targets explicit attribution, including the different
+  // wordings of the same report. The size of the group never increases score.
+  if (/同源|来源|转发|转载|转述|多家|几组|几次确认|独立信源/.test(t) && p.row.origin) {
+    const requestedNotice = /公告|澄清|否认|澎湃|公司原件/.test(t)
+    if (p.row.role === 'rumor' && !requestedNotice) count += 1.5
+    if (requestedNotice && (p.row.role === 'reported-deny' || p.row.role === 'deny') && !p.index)
+      count += 1.45
+  }
+  if (/订单.*(?:金额|几亿)|传闻.*(?:数|金额)|(?:金额|美元).*订单/.test(t) && /美元/.test(p.quote))
+    count += 2
+  if (/金额|传言|传闻|订单/.test(t) && /确认|公司|否认|澄清/.test(t) && /传言不属实/.test(p.quote))
+    count += 0.74
   for (const [question, excerpt] of attributes) if (question.test(t) && excerpt.test(p.quote)) count++
   // A shared label may name the subject, but the requested number or predicate
   // should be present in the actual excerpt.

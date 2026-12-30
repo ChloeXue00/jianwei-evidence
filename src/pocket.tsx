@@ -1,7 +1,14 @@
 import { lazy, Suspense, useEffect, useState, Component, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { fetchSet } from './core/data'
-import { parseContext, pocketCase, pocketMatch, newsChange, type Context } from './core/pocket'
+import {
+  parseContext,
+  publicAnchor,
+  pocketCase,
+  pocketMatch,
+  newsChange,
+  type Context,
+} from './core/pocket'
 import type { Evidence } from './core/types'
 import { StockLink, QuoteHelp } from './components/Stock'
 import { stockHref } from './core/watchlist'
@@ -43,6 +50,14 @@ function Notice({ children, error }: { children: ReactNode; error?: boolean }) {
 function Display({ context, archive, seq }: { context: Context; archive: Evidence[]; seq: number }) {
   const [more, show] = useState(false)
   const entry = pocketCase(context, archive)
+  useEffect(() => {
+    if (!entry.company || context.surface === 'news')
+      send('jw:matches', {
+        seq,
+        anchor: publicAnchor(archive, context.at || ''),
+        result: pocketMatch(context, archive),
+      })
+  }, [archive, context, seq, entry.company?.id])
   if (!entry.company)
     return (
       <Notice>
@@ -55,15 +70,24 @@ function Display({ context, archive, seq }: { context: Context; archive: Evidenc
       </Notice>
     )
   const { company, limit, time, visible, row } = entry
-  const storyProps = { company, limit, time, archive }
+  const storyProps = {
+    company,
+    limit,
+    time,
+    archive,
+    onSubject(id: string, bound: string, answerAt: string, omit: boolean, followup: boolean) {
+      const at = bound || context.at || ''
+      const anchor = publicAnchor(archive, at)
+      const focus = publicAnchor(archive, answerAt || at, id)
+      send('jw:subject', { seq, id, at, anchor, focus, omit, followup })
+      send('jw:matches', {
+        seq,
+        result: pocketMatch({ ...context, at: at || undefined }, archive),
+      })
+    },
+  }
   if (!row)
-    return (
-      <PocketDialogue
-        {...storyProps}
-        question={context.question}
-        onSubject={(id, at) => send('jw:subject', { seq, id, at })}
-      />
-    )
+    return <PocketDialogue {...storyProps} question={context.question} preview={context.preview} />
   const change = newsChange(visible, row)
   if (!change) return <Notice error>本条资讯暂时不能核对。</Notice>
   const card = (open: () => void, count = 0) => (
@@ -135,11 +159,7 @@ function Pocket() {
     }
   }, [attempt])
   useEffect(() => {
-    if (msg && archive)
-      send('jw:matches', {
-        seq: msg.seq,
-        result: msg.context ? pocketMatch(msg.context, archive) : null,
-      })
+    if (msg && !msg.context && archive) send('jw:matches', { seq: msg.seq, result: null })
   }, [msg, archive])
   if (window.parent === window)
     return (

@@ -3,6 +3,7 @@ import { visibleKey, wall } from './time.ts'
 import { normalize, overlap } from './routing.ts'
 import type { Evidence, Role, Decision } from './types.ts'
 
+import { integrityIssue } from './integrity.ts'
 import { focusFields } from './fields.ts'
 import { parseCutoff } from './cutoff.ts'
 export { askedTime } from './cutoff.ts'
@@ -20,6 +21,13 @@ export function reviewEvidence(text: string, rows: Evidence[], chosen = '', curr
   // An earlier version mentioned for comparison is not a request to hide
   // the annual report or the final payment being compared against it.
   const compareVersions =
+    /(?:从|起初|原先|最初|最早|初版|第一版).*?(?:预告|预计|预盈).*?(?:修正|更正|预亏).*?(?:年报|最终|审计)/.test(
+      t,
+    ) ||
+    /(?:协议|总价|总对价|签约|约定|过户|登记).{0,24}(?:最终|终期|最后|后来|再到).{0,15}(?:付|款|结清)/.test(
+      t,
+    ) ||
+    /(?:过户|登记).*(?:何时|哪天|什么时候)才?(?:付清|结清)/.test(t) ||
     (/年报|年度报告|实绩|最终结果|最终数/.test(t) &&
       /比较|相比|对比|和|跟|与|差多少|区间|有没有超/.test(t) &&
       !/截至|当时|当天|那天|那时/.test(t)) ||
@@ -53,6 +61,8 @@ export function reviewEvidence(text: string, rows: Evidence[], chosen = '', curr
   const eventDecision = decide(use, at)
   const find = (id: string) => use.find((x) => !x.local && x.id === id)
   const origin =
+    eventDecision.status !== '证据冲突' &&
+    !eventDecision.missing &&
     !!find('cls') &&
     /首发|最早|最先|发源|谁传|谁发|哪儿传|哪里传|从哪|原帖|已删帖|溯源|出处|消息源|发帖|股吧|雪球|传闻的来源|传言的来源/.test(
       t,
@@ -77,9 +87,18 @@ export function reviewEvidence(text: string, rows: Evidence[], chosen = '', curr
     decision.lead?.role === 'rumor' && /回应|答复|怎么说|核查|公司说|表态|求证|有消息吗/.test(t)
       ? (find('ths') ?? find('south'))
       : undefined
-  const lead = response ?? decision.lead
+  const conflict = decision.status === '证据冲突' ? integrityIssue(use, at) : undefined
+  const lead = conflict?.refs[0]?.row ?? response ?? decision.lead
   const deadline = /期限|有效期|到期|过期|届满|失效/.test(t) ? find('first') : undefined
-  const fields = focusFields(t, use, decision)
+  const fields = conflict
+    ? {
+        excerpt: conflict.refs[0]?.quote,
+        second: conflict.refs[1]?.row,
+        secondQuote: conflict.refs[1]?.quote,
+        secondLabel: conflict.refs[1]?.label,
+        explanation: conflict.summary,
+      }
+    : focusFields(t, use, decision)
   const second = fields.second ?? (origin ? forum : deadline?.id !== lead?.id ? deadline : undefined)
   const secondQuote =
     fields.secondQuote ??
@@ -129,7 +148,10 @@ export function reviewEvidence(text: string, rows: Evidence[], chosen = '', curr
     ? lead?.also?.find((q) => /第一笔|第二笔/.test(q))
     : undefined
   const excerpt =
-    lead?.role === 'deny' || origin ? lead?.quote : fields.excerpt || applied || installment || relevant
+    conflict?.refs[0]?.quote ??
+    (lead?.role === 'deny' || origin
+      ? lead?.quote
+      : fields.excerpt || applied || installment || relevant)
   const supplement =
     lead &&
     (excerpt !== lead.quote

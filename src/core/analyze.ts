@@ -1,4 +1,4 @@
-import { investmentRequest } from './finance.ts'
+import { privateInput, investmentRequest } from './finance.ts'
 import { parseCutoff } from './cutoff.ts'
 import type { Evidence, Kind, Story, Role } from './types.ts'
 import { kinds } from './types.ts'
@@ -25,6 +25,7 @@ import {
 export { normalize, overlap, quoteKey } from './routing.ts'
 export function restricted(s: string) {
   const clean = normalize(s)
+  if (privateInput(s)) return '请去除账号、联系方式、个人持仓与未公开信息，再单独核对公开事实。'
   if (investmentRequest.test(clean))
     return '只能核对公开材料，无法提供交易操作、个性化建议或行情预测。请单独提问已披露的事实。'
   if (

@@ -180,7 +180,7 @@ export function Reader({
         <details className="same">
           <summary>
             <Link2 />
-            同源材料 {same.length + 1} 份，合计 1 条依据
+            同源材料 {same.length + 1} 份，合计 1 组来源
             <ChevronDown />
           </summary>
           {same.map((r) => (

@@ -17,7 +17,10 @@
     "check:review": "node tools/check-review.mjs",
     "boundary": "node --experimental-strip-types tools/boundary.mjs",
     "evaluate": "node --experimental-strip-types tools/evaluate.mjs",
-    "index:model": "node --experimental-strip-types tools/index-model.mjs"
+    "index:model": "node --experimental-strip-types tools/index-model.mjs",
+    "index:quotes": "node --experimental-strip-types tools/index-quotes.mjs",
+    "local:explain": "node --experimental-strip-types tools/local-explain.mjs",
+    "check:explain": "node --experimental-strip-types tools/local-explain-check.mjs"
   },
   "dependencies": {
     "fflate": "0.8.2",

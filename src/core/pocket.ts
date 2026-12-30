@@ -1,6 +1,6 @@
 import { byStocks, marketCode, maxSecurities, watches } from './watchlist.ts'
 import type { Evidence, Story } from './types.ts'
-import { decide } from './engine.ts'
+import { decide, stepsFor } from './engine.ts'
 import { parseWall, visibleKey, wall } from './time.ts'
 import { stories } from '../data/stories.ts'
 import { publicSnapshot, storyAt } from './temporal.ts'
@@ -10,6 +10,7 @@ export type Context = {
   surface: 'wencai' | 'news'
   code: string
   question?: string
+  preview?: boolean
   articleId?: string
   at?: string
   watchlist?: string[]
@@ -46,7 +47,9 @@ export function parseContext(raw: unknown): Context | null {
     code: marketCode(code),
     at,
     watchlist: [...new Set((watchlist ?? []).map(marketCode))],
-    ...(surface === 'wencai' ? { question: question!.trim() } : { articleId }),
+    ...(surface === 'wencai'
+      ? { question: question!.trim(), ...((raw as Context).preview === true ? { preview: true } : {}) }
+      : { articleId }),
   }
 }
 
@@ -93,7 +96,13 @@ export function newsChange(rows: Evidence[], row: Evidence) {
   const prior = visible.filter((r) => visibleKey(r.published) < visibleKey(row.published))
   const old = prior.length ? decide(prior, row.published) : undefined
   const now = decide(visible, row.published)
-  const title = now.status + (now.lead?.role === 'transfer' ? '，尾款待付' : '')
+  const title =
+    now.status +
+    (now.status === '过户已完成' &&
+    now.lead?.role === 'transfer' &&
+    now.lead.also?.some((q) => /尚需.*支付/.test(q))
+      ? '，尾款待付'
+      : '')
   const change = old
     ? old.status === now.status
       ? '补充材料 · 判断未变'
@@ -127,10 +136,28 @@ export function newsChange(rows: Evidence[], row: Evidence) {
   })
   return { title, summary: now.summary, change, refs: refs.slice(0, 3) }
 }
-export function detailURL(subject: Story['id'], time: string, record?: string) {
+// Addresses carry only published milestones. A private query time stays in
+// memory. For a host switching stocks, keep the latest *global* public step
+// before the ceiling even if the chosen company has no visible filings yet.
+export function publicAnchor(archive: Evidence[], at: string, id?: string) {
+  if (!parseWall(at)) return ''
+  const visible = publicSnapshot(archive, at)
+  const subjects = id ? [id] : [...new Set(visible.map((row) => row.story))]
+  let anchor = ''
+  for (const subject of subjects) {
+    const step = stepsFor(
+      visible.filter((row) => row.story === subject),
+      at,
+    ).at(-1)?.at
+    if (step && (!anchor || visibleKey(step) > visibleKey(anchor))) anchor = step
+  }
+  return anchor
+}
+export function detailURL(subject: Story['id'], time: string, record?: string, ix?: number) {
   const s = stories.find((s) => s.id === subject)
   if (!s || !parseWall(time)) return ''
   const params = new URLSearchParams({ s: s.id, t: time })
   if (record) params.set('r', record)
+  if (record && Number.isSafeInteger(ix) && ix! >= 0) params.set('f', String(ix))
   return './#' + params.toString()
 }

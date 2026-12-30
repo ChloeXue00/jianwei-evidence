@@ -43,9 +43,23 @@
           typeof data.id === 'string' &&
           typeof data.at === 'string'
         )
-          this.dispatchEvent(new CustomEvent('jw-subject', { detail: { id: data.id, at: data.at } }))
-        if (data.type === 'jw:matches' && data.seq === this.seq)
+          this.dispatchEvent(
+            new CustomEvent('jw-subject', {
+              detail: {
+                id: data.id,
+                at: data.at,
+                focus: typeof data.focus === 'string' ? data.focus : '',
+                followup: data.followup === true,
+                anchor: typeof data.anchor === 'string' ? data.anchor : '',
+                omit: data.omit === true,
+              },
+            }),
+          )
+        if (data.type === 'jw:matches' && data.seq === this.seq) {
+          if (typeof data.anchor === 'string')
+            this.dispatchEvent(new CustomEvent('jw-anchor', { detail: { anchor: data.anchor } }))
           this.dispatchEvent(new CustomEvent('jw-matches', { detail: data.result }))
+        }
       }
       this.onFailure = () => {
         this.ready = false
@@ -86,14 +100,14 @@
     sync() {
       if (!this.ready || !this.frame) return
       clearTimeout(this.timer)
-      const { surface, code, question, articleId, at, watchlist } = this.input ?? {}
+      const { surface, code, question, articleId, at, watchlist, preview } = this.input ?? {}
       try {
         this.frame.contentWindow.postMessage(
           {
             type: 'jw:context',
             version: 1,
             seq: this.seq,
-            data: { surface, code, question, articleId, at, watchlist },
+            data: { surface, code, question, articleId, at, watchlist, preview },
             height: window.innerHeight,
           },
           endpoint.origin,

@@ -1,4 +1,6 @@
 import { lineage } from './provenance.ts'
+import { isRecord } from './data.ts'
+import { evidenceText, integrityIssue, supportedLimit } from './integrity.ts'
 import type { Evidence, Step, Story, Decision, Role, Grade } from './types.ts'
 import { addDay, parseWall, visibleKey } from './time.ts'
 export const roleLabels: Record<Role, string> = {
@@ -60,7 +62,13 @@ export function stepsFor(input: Evidence[], now: string): Step[] {
     const k = visibleKey(e.published)
     if (k > visibleKey(now)) continue
     map.set(k, { at: e.published, type: 'source', key: e.id })
-    if (e.validThrough && parseWall(e.validThrough) && authorizes(e) && !closing.has(e.role)) {
+    if (
+      e.validThrough &&
+      parseWall(e.validThrough) &&
+      authorizes(e) &&
+      !closing.has(e.role) &&
+      supportedLimit(e, ordered)
+    ) {
       const expiry = addDay(e.validThrough) + ' 00:00:00'
       if (expiry > visibleKey(now) || expiry <= k) continue
       const newer = ordered.some(
@@ -93,7 +101,7 @@ function currentConflict(top: Evidence[]) {
 }
 /** Resolve claims, not popularity. Only new verified versions may supersede previous versions. */
 export function decide(input: Evidence[], time: string): Decision {
-  const visible = atTime(input, time).filter((e) => e.kind !== '提问')
+  const visible = atTime(input, time).filter((e) => e.kind !== '提问' && (e.local || isRecord(e)))
   const available = visible.filter((x) => !x.local)
   const facts = visible.filter(authorizes)
   const candidates = facts.filter((x) => !x.local)
@@ -133,8 +141,9 @@ export function decide(input: Evidence[], time: string): Decision {
       if (
         !dependency ||
         dependency.story !== e.story ||
-        dependency.local !== e.local ||
-        dateOrder(dependency, e) >= 0
+        !!dependency.local !== !!e.local ||
+        (e.grade === 'A' && dependency.grade !== 'A') ||
+        visibleKey(dependency.published) >= visibleKey(e.published)
       )
         missing.push(key)
       else requireHistory(dependency)
@@ -145,6 +154,19 @@ export function decide(input: Evidence[], time: string): Decision {
   if (conflict) {
     requireHistory(conflict.lead)
     requireHistory(conflict.affected)
+  }
+  const issue = integrityIssue(available, time)
+  if (issue) {
+    const first = issue.refs[0]?.row
+    const other = issue.refs.find((ref) => ref.row.id !== first?.id)?.row
+    return {
+      status: '证据冲突',
+      tone: 'warning',
+      summary: issue.summary,
+      reason: issue.reason,
+      lead: first && { ...first, label: '原句待核', detail: issue.summary },
+      affected: other && { ...other, ...evidenceText(other, available) },
+    }
   }
   if (missing.length)
     return {
@@ -163,7 +185,7 @@ export function decide(input: Evidence[], time: string): Decision {
       reason: '需要补充能确认修订关系的原件。',
       ...conflict,
     }
-  const bound = top.filter((e) => !!e.validThrough).at(-1)
+  const bound = top.filter((e) => !!e.validThrough && supportedLimit(e, available)).at(-1)
   if (
     bound?.validThrough &&
     time.slice(0, 10) > bound.validThrough &&
@@ -196,19 +218,22 @@ export function decide(input: Evidence[], time: string): Decision {
     }
   const warn = level === 3 || lead.role === 'forecast' || lead.role === 'plan'
   const status =
-    lead.role === 'plan' && lead.story === 'seres-yinwang'
+    lead.role === 'plan' && /最终交易文件/.test(lead.quote)
       ? '仍在筹划'
-      : lead.role === 'complete' && lead.story === 'seres-yinwang'
+      : lead.role === 'complete' && /转让价款|全部对价|交易价款/.test(lead.quote)
         ? '对价已付清'
-        : lead.role === 'complete' && lead.story === 'guoke-buyback'
+        : lead.role === 'complete' && /回购/.test(lead.quote)
           ? '回购已完成'
           : roleLabels[lead.role]
+  const projected = evidenceText(lead, available)
   return {
-    lead,
+    lead: { ...lead, ...projected },
     status,
     tone: warn ? 'amber' : lead.role === 'complete' ? 'green' : 'blue',
     summary:
-      lead.role === 'reported-deny' ? '媒体转述了否认说法。此时尚未收录可核对的公告原件。' : lead.detail,
+      lead.role === 'reported-deny'
+        ? '媒体转述了否认说法。此时尚未收录可核对的公告原件。'
+        : projected.detail,
     reason: lead.replaces
       ? '采用同口径的后续披露，保留旧版本。'
       : warn && level < 4
@@ -218,11 +243,30 @@ export function decide(input: Evidence[], time: string): Decision {
   }
 }
 export function pairsFor(story: Story, available: Evidence[]) {
-  const byId = new Map(available.map((e) => [e.id, e]))
+  const rows = available.filter((r) => r.story === story.id && !r.local && !r.quarantined)
+  if (integrityIssue(rows)) return []
+  const byId = new Map(rows.map((e) => [e.id, e]))
+  const supports = (row: Evidence, quote?: string) =>
+    !quote || row.quote === quote || !!row.also?.includes(quote)
   return story.comparisons.flatMap((pair) => {
     const a = byId.get(pair.a),
       b = byId.get(pair.b)
-    return a && b ? [{ ...pair, first: a, second: b }] : []
+    if (!a || !b || !supports(a, pair.left) || !supports(b, pair.right)) return []
+    // A fixed comparison is only a question. Rebuild numeric answers from
+    // the same visible filing passages that produce the decision.
+    const compareAmounts = a.grade === 'A' || (a.role === 'rumor' && !pair.right)
+    const analysis = compareAmounts
+      ? a.published +
+        ' · ' +
+        evidenceText(a, rows).detail +
+        ' ' +
+        b.published +
+        ' · ' +
+        evidenceText(b, rows).detail
+      : pair.analysis
+    const title =
+      a.role === 'forecast' && b.role === 'correct' ? '同一报告期的预计区间如何变化？' : pair.title
+    return [{ ...pair, title, analysis, first: a, second: b }]
   })
 }
 export function kindLabel(e: Evidence) {

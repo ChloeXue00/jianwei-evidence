@@ -39,6 +39,7 @@ export interface Selection {
 export interface Thread {
   turns: Turn[]
   selected?: Selection
+  expanded?: number
 }
 const emptyThread: Thread = { turns: [] }
 type DialogueProps = {
@@ -53,7 +54,7 @@ type DialogueProps = {
   onOpen: () => void
   onClose: () => void
   viewProof: (s: Selection) => void
-  onTimeline: (id: string, time: string, key?: string) => void
+  onTimeline: (id: string, time: string, key?: string, ix?: number) => void
   onNote?: (turn: Turn) => void
   children?: ReactNode
   embed?: boolean
@@ -88,7 +89,7 @@ export function ProofFromChat({
   stories: Story[]
   records: Evidence[]
   onSelect: (s: Selection) => void
-  onTimeline: (id: string, time: string, key?: string) => void
+  onTimeline: (id: string, time: string, key?: string, ix?: number) => void
   modal?: boolean
 }) {
   const { answer, ref, which } = item
@@ -139,7 +140,13 @@ export function ProofFromChat({
         }}
         jump={(id) => {
           const item = pool.find((row) => row.id === id)
-          if (item) onTimeline(subject.id, item.published, item.id)
+          if (item)
+            onTimeline(
+              subject.id,
+              item.published,
+              item.id,
+              item.id === ref.id ? [item.quote, ...(item.also ?? [])].indexOf(ref.quote) : undefined,
+            )
         }}
         onDelete={async () => {}}
         onAmend={() => {}}
@@ -170,7 +177,7 @@ export function Dialogue({
   const [draft, type] = useState(initialDraft),
     [help, explain] = useState(false),
     [warning, warn] = useState('')
-  const [compare, setCompare] = useState(-1)
+  const compare = thread.expanded ?? -1
   const input = useRef<HTMLInputElement>(null),
     scroller = useRef<HTMLDivElement>(null),
     last = useRef<HTMLDivElement>(null)
@@ -238,8 +245,10 @@ export function Dialogue({
     }
     const recent = current?.answer
     const previous = recent?.kind === 'clarify' || recent?.kind === 'later' ? recent : valid
-    const one = initialTurn(q, context, limit, stories, records, previous)
-    setCompare(-1)
+    // The collapsed composer belongs to the visible event. Resume keeps
+    // the other issuer and its time only after an explicit return to chat.
+    const reset = !open && (context.id!==story.id || !!previous?.queryAt)
+    const one = initialTurn(q, reset ? story : context, limit, stories, records, reset ? undefined : previous)
     setThread({ turns: [...turns, one], selected: selectedSource(one, turns.length) })
     if (typed) type('')
     input.current?.blur()
@@ -301,7 +310,6 @@ export function Dialogue({
                 <button
                   className="new-chat"
                   onClick={() => {
-                    setCompare(-1)
                     setThread({ turns: [] })
                     type('')
                     warn('')
@@ -422,10 +430,12 @@ export function Dialogue({
                       {issuer && !!a.citations.length && (
                         <button
                           aria-expanded={compare === i}
-                          onClick={() => setCompare(compare === i ? -1 : i)}
+                          onClick={() =>
+                            setThread({ ...thread, expanded: compare === i ? undefined : i })
+                          }
                         >
                           <BookOpenText />
-                          {compare === i ? '收起原句' : '对照原句'}
+                          {compare === i ? '收起依据' : '如何得出'}
                         </button>
                       )}
                       {bound && a.citations.length > 0 && (
@@ -442,12 +452,14 @@ export function Dialogue({
                       )}
                       {onNote && bound && !!a.at && <button onClick={() => onNote(t)}>保存提问</button>}
                       {bound && (
-                        <span>{a.method === '轻量模型' ? '本地模型' : a.method} · 仅查档案</span>
+                        <span>{a.proof ? a.proof.documents + ' 份材料' : '本地核对'} · 仅查档案</span>
                       )}
                     </div>
                     {compare === i && issuer && !!a.citations.length && (
                       <ExcerptReview
                         company={issuer}
+                        onTimeline={onTimeline}
+                        embed={embed}
                         records={records}
                         turn={t}
                         index={i}
@@ -477,7 +489,7 @@ export function Dialogue({
           (turns.length ? (
             <button className="resume-talk" onClick={onOpen}>
               <MessagesSquare />
-              继续对话 · {turns.length} 轮 <span>{current?.text}</span>
+              继续对话 · {context.id!==story.id ? context.name + ' · ' : ''}{turns.length} 轮 <span>{current?.text}</span>
               <ChevronRight />
             </button>
           ) : (
@@ -534,6 +546,9 @@ export function Dialogue({
             </p>
             <p>
               对话沿用当前回放上限。只有日期的公告按北京时间日末计入。点击出处查看原文，点「回到当时」还原事件。
+            </p>
+            <p>
+              「如何得出」按这条回答的披露上限核对原文摘录。只在有明确出处时合并转述，文字相似不能证明事实。默认使用检索与规则解释，不预测股价。
             </p>
             <p>本轮问答只在当前页面内存中保留。刷新会清除未保存的对话。公开分享不带输入内容和自选股。</p>
           </div>

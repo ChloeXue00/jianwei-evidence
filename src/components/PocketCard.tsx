@@ -10,6 +10,7 @@ export type CardRef = { item: Evidence; quote: string; label: string }
 interface Props {
   company: Story
   time: string
+  linkTime?: string
   title: string
   summary: string
   refs: CardRef[]
@@ -23,6 +24,7 @@ interface Props {
 export function PocketCard({
   company,
   time,
+  linkTime = time,
   title,
   summary,
   refs,
@@ -35,7 +37,7 @@ export function PocketCard({
 }: Props) {
   const [which, pin] = useState(-1)
   const active = refs[which]
-  const link = detailURL(company.id, time, refs[0]?.item.id)
+  const link = detailURL(company.id, linkTime, refs[0]?.item.id)
   return (
     <article className="event-card">
       <div className="card-line">

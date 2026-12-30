@@ -1028,6 +1028,8 @@ select {
   color: #31425d;
 }
 .stamp b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   font-weight: 650;
 }
 .stamp small {
@@ -3098,7 +3100,7 @@ dialog.intake {
   }
   .dispatch-body,
   .break-row {
-    grid-template-columns: 44px 21px minmax(0, 1fr);
+    grid-template-columns: 48px 21px minmax(0, 1fr);
   }
   .node i {
     width: 10px;

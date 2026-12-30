@@ -128,7 +128,7 @@ function unresolvedBuyer(text: string) {
     if (!raw || raw.includes('甲')) continue
     const name = raw
       .replace(
-        /^(?:是不是|否认了|被否认的|有没有|没有|有收到过|对|向|接了|网传|被曝|斩获|听说|据说|据传|网帖称|消息称|传闻|据称|群里说|来自|一笔来自|价值|传出|收到|获得|接到|拿到|接下|拿下|签下|是否|关于|被传|获悉|传出|收到的|传言|这笔|这次|该笔|那笔|已|将|拟|刚|的|了|一笔|一份|个|与|向|给|为)+/,
+        /^(?:澄清公告|公告|是否|已明确|直接|正式|是不是|否认了|否认|确认了|确认|被否认的|有没有|没有|有收到过|对|向|接了|网传|被曝|斩获|听说|据说|据传|网帖称|消息称|传闻|据称|群里说|来自|一笔来自|价值|传出|收到|获得|接到|拿到|接下|拿下|签下|是否|关于|被传|获悉|传出|收到的|传言|这笔|这次|该笔|那笔|已|将|拟|刚|的|了|一笔|一份|个|与|向|给|为)+/,
         '',
       )
       .replace(
@@ -170,7 +170,7 @@ export function transactionIssue(
         t,
       )
     if (
-      /全部合作|所有合作|所有(?:的)?机器人业务|没有机器人业务|整个机器人业务|一切合作|否认.*全部业务/.test(
+      /(?:家电|汽车空调|家用电器|压缩机|冷却|冷冻|冰箱|水阀|储能|汽车部件|汽零|制冷|阀门|锂电池)(?:类|行业|业务|零部件|部件|配件|系统|设备|的)*.{0,8}(?:订单|大单|合同|业务|供货)|(?:全部|所有|其他|其它).{0,7}(?:业务|零部件|合作|客户|交易)|(?:业务|合作|零部件|客户|订单).{0,3}(?:都被|全部|全被|都不|都没|均被)|全部合作|所有合作|所有(?:的)?机器人业务|没有机器人业务|整个机器人业务|一切合作|否认.*全部业务/.test(
         t,
       )
     )
@@ -198,10 +198,45 @@ export function transactionIssue(
       )
     )
       return '所问交易的方向、权利或轮次不同。请核对交易对象。'
+    if (
+      /长安(?:汽车)?|阿维塔|比亚迪|北汽|江淮|奇瑞|吉利|广汽|上汽|东风汽车|一汽|理想(?:汽车)?|问界商标|其他(?:车企|买方|受让方|转让方)/.test(
+        t,
+      )
+    )
+      return '提及的交易方与所收录股权交易无法对应。请补充受让方、标的与协议编号。'
+    const unknownParty = t.match(
+      /(?:赛力斯(?:汽车)?(?:和|与|跟|向|同)|(?:受让方|转让方)(?:是|换成|改成))([a-z一-鿿]{2,14}?)(?:公司|关于|签[署订]|的引望|就引望|买入|共同|一同|投资|收购|之间)/,
+    )?.[1]
+    if (
+      unknownParty &&
+      !/^(?:华为(?:技术)?|深圳引望(?:智能技术)?|引望|转让方|华为和引望|华为及引望)$/.test(unknownParty)
+    )
+      return '缺少这组交易方对应的协议，无法沿用另一笔交易的付款情况。'
     const originals = () =>
       rows
         .filter((e) => e.story === id && e.grade === 'A' && !e.local && !e.quarantined)
         .flatMap((e) => [e.quote, ...(e.also ?? [])])
+    // Even an exact company/target match cannot authorize a new currency,
+    // scale or installment. Keep the original unit instead of doing FX.
+    if (
+      /(?:美元|美金|港元|港币|日元|欧元|usd|hkd|eur|[$¥€£])/.test(t) ||
+      /\d(?:\.\d+)?(?:万元|万人民币|元)(?![股万亿])/.test(t.replace(/亿元/g, '亿'))
+    )
+      return '这笔对价的摘录以人民币亿元列示。请核对金额、币种和单位后再比较。'
+    const sums = Array.from(t.matchAll(/(\d+(?:\.\d+)?)亿/g), (m) => Number(m[1]))
+    if (sums.length && /引望|华为/.test(t)) {
+      const fields = originals()
+      const quotes = fields.flatMap((q) => Array.from(q.matchAll(/([\d.]+)亿元/g), (m) => Number(m[1])))
+      const paid = (n: string) =>
+        fields.flatMap((q) =>
+          Array.from(q.matchAll(new RegExp('第' + n + '笔转让价款人民币([\\d.]+)亿元', 'g')), (m) =>
+            Number(m[1]),
+          ),
+        )[0]
+      const partial = paid('一') + paid('二')
+      if (sums.some((n) => !quotes.includes(n) && n !== partial))
+        return '给出的金额与当时可用的价款原句不一致。请核对是哪一期付款和原始单位。'
+    }
     const stakes = Array.from(t.matchAll(/(\d+(?:\.\d+)?)%/g), (m) => Number(m[1]))
     if (stakes.length) {
       const visible = originals().flatMap((q) =>
@@ -230,6 +265,29 @@ export function transactionIssue(
         return '不能只凭这个金额确认交易，请补充交易对象。'
     }
   }
+  if (id === 'guoke-buyback') {
+    if (/(?:股份|股票|回购|库存股).*(?:卖完|卖掉|卖出|售出|出售|转售|转卖|转让|注销|回售)/.test(t))
+      return '这些材料只记录股份回购。出售、转让或注销需要另外的公告。'
+    const values = (s: string) =>
+      Array.from(
+        s
+          .replace(/,/g, '')
+          .matchAll(
+            /(?<![\d.])([\d]+(?:[.][\d]+)?)\s*(亿|万)?(?:人民币)?(美金|美元|港币|欧元|元|股)(?!份回购方案)/g,
+          ),
+        (m) => [Number(m[1]) * (m[2] === '亿' ? 100000000 : m[2] === '万' ? 10000 : 1), m[3]].join('/'),
+      )
+    const amounts = values(t)
+    if (amounts.length) {
+      const disclosed = new Set(
+        rows
+          .filter((e) => e.story === id && e.grade === 'A' && !e.local && !e.quarantined)
+          .flatMap((r) => [r.quote, ...(r.also ?? [])].flatMap(values)),
+      )
+      if (amounts.some((n) => !disclosed.has(n)))
+        return '给出的数值、单位或币种与可见回购原句不一致。请核对是预算、股数还是实际成交额。'
+    }
+  }
   if (
     id === 'guoke-buyback' &&
     /(?:新(?:的)?(?:启动|发起|披露|发布|推出|提出|开展|设立|通过)|拟再|第二轮|重启|(?:再次|另行).{0,6}回购|2025年(?:[3-9]|1[0-2])月.{0,8}(?:启动|实施|开展|发起|通过|推出))/.test(
@@ -239,7 +297,7 @@ export function transactionIssue(
     return '所问的新回购方案需另找披露，不能沿用这组材料。'
   if (
     id === 'lin-earnings' &&
-    /单体|母公司(?:的)?(?:利润表|财务报表|报表|单独|单家|口径|本部|自身|净利润)|子公司|个别报表|合并净利润|少数股东损益/.test(
+    /现金(?:流量?|净额|净流[入出])|经营活动产生|经营性现金|研发费用|资产减值损失(?!.*原因)|营业成本|营业利润|经营利润|营业外|利润总额|息税前|税前利润|归母扣非|扣除非经常(?!性损益)|每股收益|每股盈利|主营业(?:务)?利润|单体|母公司(?:的)?(?:利润表|财务报表|报表|单独|单家|口径|本部|自身|净利润)|子公司|个别报表|合并净利润|少数股东损益/.test(
       t,
     )
   )

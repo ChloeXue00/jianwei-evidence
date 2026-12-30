@@ -96,66 +96,65 @@ function offTopic(t: string, s: Story) {
 // A date in a quotation names an event. It need not be the date at which
 // the user asks us to stop reading the archive.
 const aboutDocumentDate =
-  /(?:公告|原文|文件|材料|文中|报告).{0,8}\d{1,2}月\d{1,2}[号日].{0,8}(?:指|是什么|哪一步|哪件事|说的是|什么意思)|(?:公司|记者|媒体|三花(?:智控)?)\d{1,2}月\d{1,2}[号日].{0,12}(?:采访|受访)|(?:登记|交割|过户).{0,15}\d{1,2}月\d{1,2}[号日]还是\d{1,2}月\d{1,2}[号日]/
-const dayShift = /^(?:那|如果)?(?:再)?(?:多看|往后看|往后推|往后|向后推|向后看)(?:一|1)天/
+  /(?:公告|原文|文件|材料|文中|报告).{0,10}\d{1,2}月\d{1,2}[号日].{0,8}(?:指|是什么|哪一步|哪件事|说的是|什么意思)|(?:公司|记者|媒体|三花(?:智控)?)(?:在|于)?(?:20\d\d年)?\d{1,2}月\d{1,2}[号日].{0,12}(?:采访|受访)|(?:登记|交割|过户).{0,15}\d{1,2}月\d{1,2}[号日]还是\d{1,2}月\d{1,2}[号日]/
+const dayShift = /^(?:那|如果)?(?:再)?(多看|(?:往|向)[前后](?:推|看)?|提前|推后|推迟)(?:一|1)天/
 const clockStart =
-  /^(?:那|如果)?(?:再)?(?:提前到|回到|退到|改成|改到|截至|截止到|截止|往前到|往后到|往回调到|看到|到|看|按)?\s*(?:同一天|同日|那天|当日|当天|这天|当晚)?\s*(?=(?:[上中下]午|晚上?|凌晨|早上)?\s*[\d一二三四五六七八九十两]{1,3}[:点时])/
+  /^(?:那|如果)?(?:再)?(?:提前到|回到|退到|改成|改到|截至|截止到|截止|往前到|往后到|往回调到|看到|到|看|按)?\s*(?:同一天|同日|那天|当日|当天|这天)?\s*(?=中?午前|正午|(?:[上中下]午|午后|当?晚上?|夜里|晚间|夜间|凌晨|早上)?\s*[\d一二三四五六七八九十两零〇]{1,3}[:点时])/
 const endOfDay =
   /^(?:那|如果)?(?:再)?(?:截至|截止到|按|算到|看|到|回到)?\s*(?:同一天|那天|这天|当天|当日|(\d{1,2})\s*月\s*(\d{1,2})\s*[日号])\s*(?:的)?(?:日末|结束时|结束|全天|截止|收盘后一天结束)/
+const absoluteDay = /20\d{2}\s*[-./年]\s*\d{1,2}\s*[-./月]\s*\d{1,2}(?!\d)/
+const relativeError = '只查询档案中的历史材料。请写明完整年月日，若要查盘中情况，请同时写明北京时间。'
+function pastDay(day: string, count = 1) {
+  return new Date(Date.parse(day.slice(0, 10) + 'T00:00:00Z') - count * 86400000)
+    .toISOString()
+    .slice(0, 10)
+}
+// The edge of a partially visible minute is its actual page time, not :59.
+function withinMinute(parsed: ReturnType<typeof parseCutoff>, anchor: string) {
+  return parsed?.at.length === 16 && anchor.startsWith(parsed.at + ':')
+    ? { ...parsed, at: anchor }
+    : parsed
+}
 function anchoredDay(raw: string, anchor: string) {
-  if (!anchor || !parseWall(anchor) || !/今[天日晚早]|昨[天日晚]/.test(raw)) return
+  if (!parseWall(anchor) || !/今[天日晚早]|昨[天日晚早]|前天/.test(raw)) return
   // An unqualified new purchase or a new order must never inherit an old denial.
   if (
     /刚获|新签|又(?:签|一笔)|新接|新订单|另一笔|再次|今天.{0,10}(?:获|签|下了|收到|拿到|接到)/.test(raw)
   )
     return
-  if (
-    /20\d{2}[-./年]\d{1,2}[-./月]\d{1,2}|\d{1,2}月\d{1,2}[号日]|前天|上周|刚刚|明天|今年|去年/.test(raw)
-  )
-    return
-  const day = anchor.slice(0, 10)
-  const lastNight = /昨[天日晚]/.test(raw)
-  const today = /今[天日晚早]/.test(raw)
-  // A reported expiry yesterday can be the premise for a question today.
-  // Multiple different cutoffs otherwise require an explicit choice.
-  if (lastNight && today && !/昨[天日晚].{0,5}(?:到期|届满|期满).{0,5}今[天日]/.test(raw)) return
-  const reference = today
-    ? day
-    : new Date(Date.parse(day + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10)
-  const point =
-    /(?:截至|截止到?|到|回到)?(今[早晚天日]|昨[晚天日])\s*(?=(?:[上中下]午|晚上?|早上)?\s*[\d一二三四五六七八九十两]{1,3}[:点时])/.exec(
-      raw,
-    )
-  if (point) {
-    if (lastNight && today) return
-    const part = point[1].includes('晚') ? '晚' : point[1].includes('早') ? '早' : ''
-    const parsed = parseCutoff(
-      raw.slice(0, point.index) +
-        '截至' +
-        reference +
-        ' ' +
-        part +
-        raw.slice(point.index + point[0].length),
-    )
-    // If the question repeats the minute visible on a second-precision page,
-    // intersect it with the page limit. Do not unlock the rest of that minute.
-    if (parsed?.at.length === 16 && anchor.startsWith(parsed.at + ':')) return { ...parsed, at: anchor }
-    return parsed
-  }
-  if (/今早|早盘|盘中|午盘|收盘|上午|今[天日]下午|北京时间|[:点]\d/.test(raw)) return
-  if (/今晚/.test(raw) && visibleKey(anchor).slice(11) < '18:00:00') return
-  const subject = raw.replace(/(?:截至|截止到?|回到|到)?今[天日晚]|昨[天日晚]/g, ' ')
-  return { subject, at: today ? anchor : reference, exclusive: false }
+  if (absoluteDay.test(raw) || /\d{1,2}月\d{1,2}[号日]|上周|刚刚|明天|今年|去年/.test(raw)) return
+  // “昨天到期，今天…” states an event premise and one observation date.
+  const withPremise = raw.replace(/昨[天日晚](?=.{0,5}(?:到期|届满|期满).{0,5}今[天日])/, '')
+  // “今晚最新一条” refers to the latest item already on a specific evening
+  // replay. Never invent a time when only a day or a vague period is given.
+  const query = / (?:1[89]|2[0-3]):/.test(anchor)
+    ? withPremise.replace(/今晚(?=的?(?:最新|最后一篇|最近一条|最近一次))/, '今天')
+    : withPremise
+  const days = Array.from(query.matchAll(/(?:截至|截止到?|回到|到)?(今[早晚天日]|昨[早晚天日]|前天)/g))
+  if (days.length !== 1) throw Error(relativeError)
+  const hit = days[0]
+  const today = hit[1].startsWith('今')
+  const date = today ? anchor.slice(0, 10) : pastDay(anchor, hit[1] === '前天' ? 2 : 1)
+  const part = /晚/.test(hit[1]) ? '晚' : /早/.test(hit[1]) ? '早' : ''
+  const literal =
+    query.slice(0, hit.index) + '截至' + date + ' ' + part + query.slice(hit.index! + hit[0].length)
+  const result = withinMinute(parseCutoff(literal), anchor)
+  if (!result) throw Error(relativeError)
+  // “今天” on a replay page means “到这里为止”. An explicit day end,
+  // however, is a later request and must go through the normal page gate.
+  if (today && result.at === date && !/日末|全天|结束时/.test(raw)) return { ...result, at: anchor }
+  return result
 }
 
 export function askCutoff(text: string, previous?: Answer, pageAt = '') {
   const raw = text.normalize('NFKC').trim()
   const relative = anchoredDay(raw, previous?.queryAt || pageAt)
   if (relative) return relative
-  if (previous && parseWall(previous.at)) {
-    const day = previous.at.slice(0, 10)
+  const anchor = previous?.at || pageAt
+  if (parseWall(anchor) && !absoluteDay.test(raw)) {
+    const day = anchor.slice(0, 10)
     const clock = raw.match(clockStart)
-    if (clock) return parseCutoff('截至' + day + ' ' + raw.slice(clock[0].length))
+    if (clock) return withinMinute(parseCutoff('截至' + day + ' ' + raw.slice(clock[0].length)), anchor)
     const end = raw.match(endOfDay)
     if (
       end &&
@@ -164,10 +163,22 @@ export function askCutoff(text: string, previous?: Answer, pageAt = '') {
     )
       return parseCutoff('截至' + day + '，' + raw.slice(end[0].length))
     const shift = raw.match(dayShift)
-    if (shift)
-      return parseCutoff(
-        '截至' + addDay(day) + previous.at.slice(10) + '，' + raw.slice(shift[0].length),
+    if (shift) {
+      const next = /前/.test(shift[1]) ? pastDay(day) : addDay(day)
+      const rest = raw.slice(shift[0].length)
+      const specific =
+        clockStart.test(rest) ||
+        /^(?:盘[前中后]|收盘|开盘|夜里|晚间|夜间|凌晨|[上中下]午|日末)/.test(rest)
+      return parseCutoff('截至' + next + (specific ? ' ' : anchor.slice(10) + '，') + rest)
+    }
+    const relativeDay =
+      /^(?:那|再|如果)?(?:回到|按|看|截至|截止到?)?(前一天|上一天|次日|第二天|后一天|下一天)(?=呢|如何|[。，,?？\s]|$|[早晚上中下夜凌盘开收午正]|[\d一二三四五六七八九十]{1,2}[时点:])/.exec(
+        raw,
       )
+    if (relativeDay) {
+      const next = /前|上/.test(relativeDay[1]) ? pastDay(day) : addDay(day)
+      return parseCutoff('截至' + next + ' ' + raw.slice(relativeDay[0].length))
+    }
   }
   if (
     /^20\d{2}[-./年]\d{1,2}[-./月]\d{1,2}[日号]?(?:\s*\d{1,2}:\d{2}(?::\d{2})?)?(?:呢)?[?？]?$/.test(raw)
@@ -175,24 +186,34 @@ export function askCutoff(text: string, previous?: Answer, pageAt = '') {
     return parseCutoff('截至' + raw)
   if (
     aboutDocumentDate.test(normalize(raw)) &&
-    !/截至|截止|回放|回到|提前到|\d{1,2}\s*[:点时]\s*\d/.test(raw)
+    !/截至|截止|回放|回到|提前到|早于|不晚于|之前|以前|\d{1,2}\s*[:点时]\s*\d/.test(raw)
   )
     return
-  const parsed = parseCutoff(text)
-  if (parsed) return parsed
   if (
-    /20\d{2}\s*(?:年|[-./])\s*\d{1,2}\s*(?:月|[-./])\s*\d{1,2}(?:\s*[日号])?(?!(?:公告|发布|披露|发出))/u.test(
-      raw,
-    ) &&
-    /截至|截止|回到|回放|看当时|\d+[点时:]/.test(raw)
-  )
-    throw Error('没有读清核对时点，请使用完整日期和北京时间。')
-  if (
-    /(?:截[止至]|回[到放]|到|站在|当时|那天)?\s*\d{1,2}月\d{1,2}[日号]|(?<![0-9])\d{1,2}:\d\d|(?:今天|今早|今晚|昨天|昨日|昨晚|明天|上周|上个月|今年|去年|刚刚|刚公布|今日|本周|最近一周|实时|刚发|刚接|上月|第二天|次日|前天|前一晚|(?<!最)后一天)/.test(
+    /^20\d\d\s*(?:年\s*(?:\d{1,2}月|第?[1-4一二三四]季(?:度)?|年?)|年?\s*[Qq][1-4])(?:底|末)(?:呢)?[?？]?$/.test(
       raw,
     )
   )
-    throw Error('只查询档案中的历史材料。请写明完整年月日，若要查盘中情况，请同时写明北京时间。')
+    return parseCutoff('截至' + raw)
+  const parsed = parseCutoff(text)
+  if (parsed) return parsed
+  if (absoluteDay.test(raw)) {
+    if (
+      /截至|截止|回到|回放|看当时|\d+[点时:]/.test(raw) &&
+      !/(?:披露|公布|签署|刊登|发布|发出)的/.test(raw)
+    )
+      throw Error('没有读清核对时点，请使用完整日期和北京时间。')
+    // A dated document title or an event date is not an incomplete month/day.
+    return
+  }
+  if (
+    clockStart.test(raw) ||
+    dayShift.test(raw) ||
+    /(?:截[止至]|回[到放]|到|站在|当时|那天)?\s*\d{1,2}月\d{1,2}[日号]|(?<![0-9])\d{1,2}:\d\d|(?:今天|今早|今晚|昨天|昨日|昨早|昨晚|明天|上周|上个月|今年|去年|刚刚|刚公布|今日|本周|最近一周|实时|刚发|刚接|上月|第二天|次日|前天|前一晚|(?<!最)后一天|前一天|上季度|上个季度|本季度|本月初|近期|这几天|这两天|本周末|上周末|同一天(?:早晚|午前)|盘前|盘后|盘中|夜里|凌晨|开盘|收盘|(?:\d{1,2}|[一二三四五六七八九十两]{1,3})[点时](?:前|之前|以前|半|左右))/.test(
+      raw,
+    )
+  )
+    throw Error(relativeError)
   return undefined
 }
 
@@ -248,7 +269,7 @@ export function resolveStory(
       ? last
       : undefined
   const hasMoved =
-    /回到末条|最新(?:情况|进展|结论|披露|版本|公告)|后来|现在呢|到现在|最后呢|接下来|那最终|最终(?:结果|付清|数据)|之后呢|再往后/.test(
+    /回到末条|最新(?:情况|进展|结论|披露|版本|公告)|后来|现在呢|到现在|最后呢|接下来|那最终|最终(?:结果|付清|数据)|之后呢|再往后|从.*到.*(?:公告|最终|最后|年报|结清)/.test(
       t,
     )
   // A question can tighten the page scope. A bare “后来呢” can leave an

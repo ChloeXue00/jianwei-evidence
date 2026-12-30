@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { privateInput } from './core/finance'
+import { noticeIndex } from './core/notices'
 import { usePanels } from './components/WorkspacePanels'
 import {
   Dialogue,
@@ -39,7 +41,7 @@ import {
   X,
 } from 'lucide-react'
 import { stories as builtIn } from './data/stories'
-import type { Evidence, Ledger } from './core/types'
+import type { Evidence, Ledger, Story } from './core/types'
 import { empty, readLedger, STORAGE } from './core/data'
 import { addLocal, blankDraft, type Draft } from './core/input'
 import {
@@ -94,6 +96,7 @@ const workspaceParams = (page: Subpage | null) => {
   return new URLSearchParams()
 }
 type Panel =
+  | 'outside-time'
   | 'stocks'
   | 'help'
   | 'compare'
@@ -125,6 +128,7 @@ const localNow = () => wall().slice(0, 10)
 function App({ archive }: { archive: Evidence[] }) {
   const panels = usePanels()
   const [seed, seedWith] = useState<{ text?: string; code?: string }>({})
+  const [outsideTime, setOutsideTime] = useState<Story>()
   const [bookmark, setBookmark] = useState<Turn>()
   const [noteError, setNoteError] = useState('')
   const [noteBusy, setNoteBusy] = useState(false)
@@ -145,7 +149,9 @@ function App({ archive }: { archive: Evidence[] }) {
   const [warn, warning] = useState(start.warning)
   const [date, updateDate] = useState(localNow)
   const [page, setPage] = useState(readPage)
-  const [returnLabel, returnTo] = useState<string>(window.history.state?.returnLabel ?? '')
+  const [returnLabel, returnTo] = useState<string>(
+    window.history.state?.returnLabel === '问答' ? '' : (window.history.state?.returnLabel ?? ''),
+  )
   const [noticeQuery, setNoticeQuery] = useState('')
   // Keep search terms in memory only, keyed to a single browser entry. An
   // opened preview and its results list can have different searches.
@@ -185,7 +191,9 @@ function App({ archive }: { archive: Evidence[] }) {
       builtIn[0].id,
   )
   const [startOrigins, preferOrigins] = useState(false)
-  const [time, setTime] = useState(location.get('t') ?? restored?.askedAt ?? '')
+  const [time, setTime] = useState(
+    location.get('scope') === 'empty' ? 'empty' : (location.get('t') ?? restored?.askedAt ?? ''),
+  )
   const [focus, setFocus] = useState(location.get('r') ?? restored?.id ?? '')
   const [fragment, selectFragment] = useState(() => ({
     id: location.get('r') ?? '',
@@ -221,11 +229,13 @@ function App({ archive }: { archive: Evidence[] }) {
       : -1
   const invalid = !stories.some((s) => s.id === storyKey)
     ? '该事件不在当前档案内。'
-    : time && (!parseWall(time) || visibleKey(time) > visibleKey(wall()))
-      ? '链接中的回放时间无效。'
-      : index < 0 && !question?.askedAt
-        ? '该时点之前没有可用的披露。'
-        : ''
+    : time === 'empty'
+      ? '该事件在所选范围内尚无可核对的公开材料。'
+      : time && (!parseWall(time) || visibleKey(time) > visibleKey(wall()))
+        ? '链接中的回放时间无效。'
+        : index < 0 && !question?.askedAt
+          ? '该时点之前没有可用的披露。'
+          : ''
   const current = points[index]
   const at = time && parseWall(time) ? time : (current?.at ?? date)
   const future = index < points.length - 1
@@ -263,7 +273,7 @@ function App({ archive }: { archive: Evidence[] }) {
   const outOfList = following ? !record : picksOnly && !picked.events.includes(story)
   const code = marketCode(story.code)
   const stockSelected = !!ledger.stocks?.includes(code)
-  const chatLimit = future || question?.askedAt || at !== current?.at ? at : ''
+  const chatLimit = future || question?.askedAt || at !== current?.at || (time && !story.own) ? at : ''
   const conversationKey = story.id + '@' + chatLimit
   const thread = threads[conversationKey]
   const chatVisible = opened === conversationKey && !page && !outOfList
@@ -278,26 +288,41 @@ function App({ archive }: { archive: Evidence[] }) {
   )
   // Link only public archive milestones. For a private question between
   // disclosures, choose the last available public step, never a later one.
+  const preview =
+    page?.view === 'notices' ? noticeIndex(builtIn, archive, page, noticeQuery).chosen : undefined
+  const hostId =
+    preview?.story ??
+    (page?.view === 'compare' ? page.storyId : page?.view === 'notices' ? page.issuer : undefined) ??
+    displaySubject.id
+  const hostUntil =
+    preview?.published ??
+    (page?.view === 'compare'
+      ? (page.to ?? page.until)
+      : page?.view === 'notices'
+        ? page.until
+        : undefined) ??
+    publicCut
   const hostRow =
-    publicCut && parseWall(publicCut)
+    hostUntil && parseWall(hostUntil)
       ? stepsFor(
-          archive.filter((r) => r.story === displaySubject.id && !r.quarantined),
-          publicCut,
+          archive.filter((r) => r.story === hostId && !r.quarantined),
+          hostUntil,
         ).at(-1)
       : undefined
-  const linkCut = publicCut ? hostRow?.at : undefined
+  const linkCut = hostUntil ? hostRow?.at : undefined
   const hostAddress =
     './integration.html#wencai' +
-    (displaySubject.own
+    (!builtIn.some((s) => s.id === hostId)
       ? ''
       : '&' +
         new URLSearchParams({
-          s: displaySubject.id,
-          ...(linkCut ? { t: linkCut } : publicCut ? { scope: 'empty' } : {}),
+          s: hostId,
+          ...(linkCut ? { t: linkCut } : hostUntil ? { scope: 'empty' } : {}),
         }).toString())
   const citation = chatVisible && withinBound(thread?.selected, chatLimit) ? thread?.selected : undefined
   const isMobile = () => window.matchMedia('(max-width: 800px)').matches
   const overlay = useRef(false)
+  const backedOut = useRef<{ s: string; at: string; text: string } | null>(null)
   const sourceBefore = useRef<HTMLElement | null>(null)
   const evidencePosition = useRef({ top: 0, right: 0 })
   function enterChat() {
@@ -306,10 +331,30 @@ function App({ archive }: { archive: Evidence[] }) {
         top: primary.current?.scrollTop ?? 0,
         right: reader.current?.scrollTop ?? 0,
       }
+    if (!chatVisible && isMobile() && !overlay.current) {
+      rememberWorkspace()
+      const resumeChat = crypto.randomUUID()
+      chatFrames.current.set(resumeChat, {
+        key: conversationKey,
+        top: 0,
+        right: 0,
+        draft: '',
+        pageStart: 0,
+      })
+      window.history.pushState(
+        { ...window.history.state, resumeChat, chatLayer: true },
+        '',
+        window.location.href,
+      )
+    }
     play(false)
     chat(conversationKey)
   }
   function exitChat() {
+    if (window.history.state?.chatLayer && !overlay.current) {
+      window.history.back()
+      return
+    }
     chat('')
     requestAnimationFrame(() => {
       primary.current?.scrollTo(0, evidencePosition.current.top)
@@ -325,6 +370,7 @@ function App({ archive }: { archive: Evidence[] }) {
     if (!withinBound(s, chatLimit)) return
     if (!panels.hasRight) {
       if (!overlay.current) {
+        rememberWorkspace()
         sourceBefore.current = document.activeElement as HTMLElement
         window.history.pushState(
           { ...window.history.state, articlePopup: true },
@@ -356,9 +402,19 @@ function App({ archive }: { archive: Evidence[] }) {
     }
     dismiss()
   }
-  function toTimeline(id: string, stamp: string, key = '') {
+  function toTimeline(id: string, stamp: string, key = '', ix?: number) {
+    if (!parseWall(stamp) || visibleKey(stamp) > visibleKey(wall())) return
+    const sheet = overlay.current && window.history.state?.articlePopup
     unhookPopup()
+    if (chatVisible) {
+      if (!sheet) rememberWorkspace()
+      const state = { returnLabel: '问答' }
+      if (sheet) window.history.replaceState(state, '', window.location.href)
+      else window.history.pushState(state, '', window.location.href)
+      returnTo('问答')
+    }
     change(id, key)
+    if (key && ix !== undefined) selectFragment({ id: key, ix })
     setTime(stamp)
     if (key) panels.toggle('right', false)
   }
@@ -387,7 +443,10 @@ function App({ archive }: { archive: Evidence[] }) {
     )
   }
   function openIntake(text = '', code = '') {
-    seedWith({ text, code })
+    const draft = backedOut.current
+    const resume = !text && !code && draft?.s === story.id && draft.at === at
+    seedWith({ text: resume ? draft.text : text, code })
+    backedOut.current = null
     show('add')
   }
   const writeStocks: SaveStocks = async (add, remove, expected) => {
@@ -445,16 +504,36 @@ function App({ archive }: { archive: Evidence[] }) {
       if (isMobile()) show('library')
     }
   }
+  const boundedArchive = useMemo(
+    () => (publicCut ? publicSnapshot(archive, publicCut) : undefined),
+    [archive, publicCut],
+  )
   const matches = navList.filter((item) => {
-    const s =
-      displaySubject.id === item.id && publicCut
-        ? storyAt(item, publicSnapshot(archive, publicCut))
-        : item
+    const s = boundedArchive && !item.own ? storyAt(item, boundedArchive) : item
     return [s.name, s.short, s.code, s.question, stockAliases[s.code] ?? '', ...s.terms]
       .join(' ')
       .toLowerCase()
       .includes(query.toLowerCase().trim())
   })
+  function chooseLibrary(item: Story) {
+    if (!publicCut || item.own) {
+      change(item.id, '', true)
+      return
+    }
+    const atOrBefore = stepsFor(
+      archive.filter((r) => r.story === item.id && !r.local && !r.quarantined),
+      publicCut,
+    ).at(-1)?.at
+    if (!atOrBefore) {
+      setOutsideTime(item)
+      show('outside-time')
+      return
+    }
+    change(item.id, '', true)
+    // Keep the horizon across issuers. Exact times embedded in a private
+    // question are reduced to a visible public event for a different issuer.
+    setTime(activeAnswer && !knownPoint ? atOrBefore : publicCut)
+  }
   const currentShare = new URL(portable ? webHome : window.location.href)
   currentShare.search = ''
   currentShare.hash = new URLSearchParams({
@@ -579,7 +658,20 @@ function App({ archive }: { archive: Evidence[] }) {
   // Push after the URL has settled, so mobile Back closes the top sheet
   // without losing the replay position or returning to the referring site.
   useEffect(() => {
-    const sheet = !page && (panel === 'library' || panel === 'compare' || panel === 'evidence')
+    const sheet =
+      !page &&
+      !!panel &&
+      [
+        'library',
+        'compare',
+        'evidence',
+        'add',
+        'help',
+        'share',
+        'save-turn',
+        'outside-time',
+        'stocks',
+      ].includes(panel)
     if (sheet && !overlay.current && window.innerWidth <= 1100) {
       sourceBefore.current = document.activeElement as HTMLElement
       window.history.pushState({ ...window.history.state, articlePopup: true }, '', window.location.href)
@@ -598,6 +690,16 @@ function App({ archive }: { archive: Evidence[] }) {
     function onHash() {
       if (overlay.current && !window.history.state?.articlePopup) {
         overlay.current = false
+        const field = document.querySelector<HTMLTextAreaElement>('.text-box textarea')
+        if (field && field.value.trim() && !privateInput(field.value)) {
+          const active = new URLSearchParams(window.location.hash.slice(1))
+          const id = active.get('s'),
+            instant = active.get('t')
+          if (id && instant && parseWall(instant))
+            backedOut.current = { s: id, at: instant, text: field.value }
+        }
+        setBookmark(undefined)
+        setNoteError('')
         show(null)
         requestAnimationFrame(() => sourceBefore.current?.focus({ preventScroll: true }))
         return
@@ -611,6 +713,15 @@ function App({ archive }: { archive: Evidence[] }) {
           reader.current?.scrollTo(0, restored.right)
           window.scrollTo(0, restored.pageStart)
         })
+      const spot = window.history.state?.readingSpot
+      if (!restored && spot && !readPage())
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            primary.current?.scrollTo(0, spot.main)
+            reader.current?.scrollTo(0, spot.side)
+            window.scrollTo(0, spot.window)
+          }),
+        )
       tell('')
       const next = readPage()
       if (next?.view === 'notices')
@@ -623,7 +734,13 @@ function App({ archive }: { archive: Evidence[] }) {
         ? findRecord(initial().ledger, window.history.state?.localRecord)
         : undefined
       setStory(q.get('s') || local?.story || builtIn[0].id)
-      setTime(q.get('t') || local?.askedAt || '')
+      setTime(
+        q.get('scope') === 'empty'
+          ? 'empty'
+          : window.history.state?.latest === q.get('s') + '@' + q.get('t')
+            ? ''
+            : q.get('t') || local?.askedAt || '',
+      )
       setFocus(q.get('r') || local?.id || '')
       setShared(q.get('r') ?? '')
       selectFragment({ id: q.get('r') ?? '', ix: q.has('f') ? Number(q.get('f')) : -1 })
@@ -638,6 +755,33 @@ function App({ archive }: { archive: Evidence[] }) {
       window.removeEventListener('popstate', onHash)
     }
   }, [])
+  function rememberWorkspace() {
+    const resumeChat = chatVisible ? crypto.randomUUID() : undefined
+    if (resumeChat) {
+      chatFrames.current.set(resumeChat, {
+        key: conversationKey,
+        top: document.querySelector('.messages')?.scrollTop ?? 0,
+        right: reader.current?.scrollTop ?? 0,
+        draft: document.querySelector<HTMLInputElement>('.composer input')?.value ?? '',
+        pageStart: window.scrollY,
+      })
+    }
+    window.history.replaceState(
+      {
+        ...window.history.state,
+        following,
+        resumeChat,
+        latest: time ? undefined : story.id + '@' + at,
+        readingSpot: {
+          main: primary.current?.scrollTop ?? 0,
+          side: reader.current?.scrollTop ?? 0,
+          window: window.scrollY,
+        },
+      },
+      '',
+      window.location.href,
+    )
+  }
   function navigate(next: Subpage, replace = false) {
     unhookPopup()
     if (!replace && page?.view === next.view) return
@@ -656,23 +800,7 @@ function App({ archive }: { archive: Evidence[] }) {
     if (replace) {
       window.history.replaceState({ ...window.history.state, privatePage }, '', url)
     } else {
-      if (!page) {
-        const resumeChat = chatVisible ? crypto.randomUUID() : undefined
-        if (resumeChat) {
-          chatFrames.current.set(resumeChat, {
-            key: conversationKey,
-            top: document.querySelector('.messages')?.scrollTop ?? 0,
-            right: reader.current?.scrollTop ?? 0,
-            draft: document.querySelector<HTMLInputElement>('.composer input')?.value ?? '',
-            pageStart: window.scrollY,
-          })
-        }
-        window.history.replaceState(
-          { ...window.history.state, following, resumeChat },
-          '',
-          window.location.href,
-        )
-      }
+      if (!page) rememberWorkspace()
       window.history.pushState(
         {
           parent: page ? titles[page.view] : '事件追踪',
@@ -775,6 +903,7 @@ function App({ archive }: { archive: Evidence[] }) {
     chat('')
     limitList(false)
     chatFrames.current.clear()
+    backedOut.current = null
     comeBack.current = null
     setRecordFilter('all')
     setRecordQuery('')
@@ -952,6 +1081,10 @@ function App({ archive }: { archive: Evidence[] }) {
     else dismiss()
   }
   function dismiss() {
+    if (overlay.current && window.history.state?.articlePopup && !page) {
+      window.history.back()
+      return
+    }
     setBookmark(undefined)
     setNoteError('')
     seedWith({})
@@ -1068,13 +1201,21 @@ function App({ archive }: { archive: Evidence[] }) {
           const publicInfo = per.filter((r) => !r.local && !r.quarantined)
           const fromChat =
             selected && activeAnswer?.at && parseWall(activeAnswer.at) ? activeAnswer.at : ''
-          const reading = fromChat || (selected && (future || question?.askedAt)) ? fromChat || at : ''
+          const reading = s.own ? '' : publicCut
           const limit = reading || date + ' 23:59:59'
-          const available = reading ? publicSnapshot(publicInfo, limit) : publicInfo
+          const available =
+            reading && boundedArchive ? boundedArchive.filter((e) => e.story === s.id) : publicInfo
           const real = reading ? storyAt(s, available) : s
           const last = atTime(s.own ? per : available, limit).at(-1)
-          const d = fromChat ? decide(available, limit) : selected ? decision : decide(per, limit)
-          const example = s.own ? s.question : reading ? '当时披露了什么？' : questions[s.id]
+          const emptyAt = reading && !available.length
+          const d = reading ? decide(available, limit) : selected ? decision : decide(per, limit)
+          const example = s.own
+            ? s.question
+            : emptyAt
+              ? '当时暂无材料，查看其他时点'
+              : reading
+                ? '当时披露了什么？'
+                : questions[s.id]
           const association =
             picksOnly && !following && !ledger.stocks?.includes(s.code)
               ? ledger.stocks?.find((c) => watches(real, c))
@@ -1087,11 +1228,11 @@ function App({ archive }: { archive: Evidence[] }) {
                 aria-current={selected ? 'page' : undefined}
                 className="case-button"
                 data-testid={'story-' + s.id}
-                onClick={() => change(s.id, '', true)}
+                onClick={() => chooseLibrary(s)}
               >
                 <strong>
                   {real.short}
-                  <span className={'state ' + d.tone}>{d.status}</span>
+                  {!emptyAt && <span className={'state ' + d.tone}>{d.status}</span>}
                 </strong>
                 <span className="case-example">{example}</span>
                 <span className="case-info">
@@ -1100,7 +1241,7 @@ function App({ archive }: { archive: Evidence[] }) {
                     : last
                       ? (s.own ? '本机记录 ' : '公开披露 ') + last.published.slice(0, 10)
                       : '该时点暂无已收录披露'}
-                  {!s.own && per.some((x) => x.local) ? ' · 另有本机线索' : ''}
+                  {!reading && !s.own && per.some((x) => x.local) ? ' · 另有本机线索' : ''}
                 </span>
                 {association && (
                   <small>
@@ -1498,7 +1639,10 @@ function App({ archive }: { archive: Evidence[] }) {
                           onClick={() => favorite(story.id)}
                         >
                           <Star />
-                          <span>{record ? '已关注' : '关注'}</span>
+                          <span>
+                            {record ? '已关注' : '关注'}
+                            <span className="star-target">事件</span>
+                          </span>
                         </button>
                         <button
                           className="icon"
@@ -1520,7 +1664,7 @@ function App({ archive }: { archive: Evidence[] }) {
                       </span>
                       <small className="local-only">自选仅本机</small>
                       {!panels.hasRight && chosen && (
-                        <button onClick={() => view(chosen)}>
+                        <button onClick={() => view(chosen, excerpt)}>
                           <PanelRight />
                           看原文
                         </button>
@@ -1551,7 +1695,11 @@ function App({ archive }: { archive: Evidence[] }) {
                         )}
                         <span>
                           <span data-testid="status">{decision.status}</span>
-                          {lead?.id === 'se5' ? '，尾款待付' : ''}
+                          {decision.status === '过户已完成' &&
+                          lead?.role === 'transfer' &&
+                          lead.also?.some((q) => /尚需.*支付/.test(q))
+                            ? '，尾款待付'
+                            : ''}
                         </span>
                       </h2>
                       <p data-testid="summary">{decision.summary}</p>
@@ -1705,6 +1853,19 @@ function App({ archive }: { archive: Evidence[] }) {
           <Check />
           {toast}
         </div>
+      )}
+      {panel === 'outside-time' && outsideTime && (
+        <Dialog title={outsideTime.name + ' · 当前时点暂无材料'} onClose={dismiss}>
+          <p>截至 {publicCut}，档案中没有这只股票的可核对材料。未收录不能证明事情没有发生。</p>
+          <div className="range-options">
+            <button className="secondary" onClick={dismiss}>
+              保留当前回放
+            </button>
+            <button className="primary" onClick={() => change(outsideTime.id, '', true)}>
+              退出回放，打开完整档案
+            </button>
+          </div>
+        </Dialog>
       )}
       {panel === 'help' && (
         <Dialog title="使用说明与判定规则" onClose={dismiss}>

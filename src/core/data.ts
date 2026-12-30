@@ -2,7 +2,7 @@ import { packedCatalog } from './edition.ts'
 import { validList } from './watchlist.ts'
 import { stories } from '../data/stories.ts'
 import { grades, kinds, roles, type SourceResult, type Evidence, type Ledger } from './types.ts'
-import { parseWall, wall } from './time.ts'
+import { parseWall, wall, visibleKey } from './time.ts'
 export const STORAGE = 'jianwei:ledger:1'
 export const empty: Ledger = { follows: [], extras: [], own: [] }
 export function httpsLink(raw: string) {
@@ -70,6 +70,8 @@ export function isRecord(e: Evidence, local = false): boolean {
         parseWall(e.validThrough) &&
         e.validThrough >= e.published.slice(0, 10))) &&
     (e.checked === undefined || typeof e.checked === 'boolean') &&
+    (e.quarantined === undefined || typeof e.quarantined === 'boolean') &&
+    (e.local === undefined || typeof e.local === 'boolean') &&
     (e.askedAt === undefined || (local && e.kind === '提问' && parseWall(e.askedAt))) &&
     (e.recordedOnly === undefined ||
       (local &&
@@ -79,14 +81,14 @@ export function isRecord(e: Evidence, local = false): boolean {
     ['PDF', '网页', '摘录', '扶摇'].includes(e.format) &&
     [e.number, e.channel, e.origin, e.timeNote, e.replaces].every((v) => v === undefined || text(v)) &&
     (e.page === undefined || (Number.isInteger(e.page) && e.page > 0)) &&
-    (!e.also || (Array.isArray(e.also) && e.also.every((q) => text(q)))) &&
+    (e.also === undefined || (Array.isArray(e.also) && e.also.every((q) => text(q)))) &&
     (e.alsoPages === undefined ||
       (!local &&
         e.format === 'PDF' &&
         Array.isArray(e.alsoPages) &&
         e.alsoPages.length === e.also?.length &&
         e.alsoPages.every((p) => Number.isSafeInteger(p) && p > 0))) &&
-    (!e.requires || (Array.isArray(e.requires) && e.requires.every((q) => text(q)))) &&
+    (e.requires === undefined || (Array.isArray(e.requires) && e.requires.every((q) => text(q)))) &&
     (kinds.some((k) => k === e.kind) ||
       (local && e.kind === '提问' && e.role === 'context' && !e.checked)) &&
     roles.includes(e.role) &&
@@ -130,9 +132,20 @@ export function validateSet(content: unknown): SourceResult {
   for (const s of stories)
     if (!records.some((e) => e.story === s.id && !e.quarantined))
       issues.push(s.name + '没有可核查的记录。')
-  for (const e of records)
-    if ((e.replaces && !seen.has(e.replaces)) || e.requires?.some((k) => !seen.has(k)))
-      issues.push(e.source + '缺少对照版本。')
+  const byId = new Map(records.filter((e) => !e.quarantined).map((e) => [e.id, e]))
+  for (const e of byId.values()) {
+    const links = new Set([...(e.requires ?? []), ...(e.replaces ? [e.replaces] : [])])
+    for (const key of links) {
+      const earlier = byId.get(key)
+      if (!earlier) issues.push(e.source + '缺少对照版本。')
+      else if (
+        earlier.story !== e.story ||
+        visibleKey(earlier.published) >= visibleKey(e.published) ||
+        (e.grade === 'A' && (earlier.grade !== 'A' || e.source !== earlier.source))
+      )
+        issues.push(e.source + '的版本关系与主体、事项或披露先后不符。')
+    }
+  }
   return { records, issues: [...new Set(issues)] }
 }
 export async function fetchSet(url: string, expected: string, signal?: AbortSignal) {

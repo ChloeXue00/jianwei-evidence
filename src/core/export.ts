@@ -2,9 +2,13 @@ import type { Story, Evidence, Decision } from './types.ts'
 import { decide, atTime, rootGroups, pairsFor, sources, kindLabel } from './engine.ts'
 import { publicSnapshot, storyAt } from './temporal.ts'
 import { wall, clockTime, parseWall, visibleKey } from './time.ts'
+import { privateInput } from './finance.ts'
 import { citationLink, pageFor } from './data.ts'
 
-const safe = (s: string) => s.replace(/[\r\n]+/g, ' ').replace(/([\\*_[\]<>#\x60|~!])/g, '\\$1')
+const safe = (s: string) =>
+  privateInput(s)
+    ? '此项可能含个人信息，已从报告隐藏'
+    : s.replace(/[\r\n]+/g, ' ').replace(/([\\*_[\]<>#\x60|~!])/g, '\\$1')
 export function report(story: Story, input: Evidence[], _decision: Decision, at: string) {
   if (!parseWall(at) || visibleKey(at) > visibleKey(wall())) throw Error('核对报告需要有效的历史时点。')
   const subject = input.filter((r) => r.story === story.id && !r.quarantined)

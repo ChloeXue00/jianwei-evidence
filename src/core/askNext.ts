@@ -20,6 +20,8 @@ const order: Prompt[] = [
   ['origin', '最早是谁发的？', ['trace']],
   ['interview', '电话答复和接受采访有矛盾吗？', ['deny', 'rumor']],
   ['opinion', '行业观点能证实订单吗？', ['context']],
+  ['history', '从传闻到公司公告，媒体的说法怎么变的？', ['rumor', 'reported-deny', 'deny']],
+  ['reportedOriginal', '媒体转述和公司原件各证明什么？', ['reported-deny', 'deny']],
   ['quality', '媒体和公告哪个更可信？', ['reported-deny', 'deny']],
 ]
 const deal: Prompt[] = [
@@ -29,6 +31,7 @@ const deal: Prompt[] = [
   ['subtotal', '前两笔分别付了多少？', ['update']],
   ['parties', '股权受让方是谁？', ['update']],
   ['settlement', '一共分几笔付？', ['complete']],
+  ['settlementPath', '从股权过户到最后付清，尾款怎么变的？', ['transfer', 'complete']],
   ['installment', '第一笔付了多少？', ['update']],
 ]
 const earnings: Prompt[] = [
@@ -37,6 +40,7 @@ const earnings: Prompt[] = [
   ['range', '年报和修正区间差多少？', ['final']],
   ['response', '后续回复改了年报数值吗？', ['trace', 'final']],
   ['unit', '年报原表的元怎么换成万元？', ['final']],
+  ['forecastPath', '从最初预告到修正再到年报，数字怎么变的？', ['forecast', 'correct', 'final']],
   ['forecast', '最初预告是多少？', ['forecast']],
 ]
 const buyback: Prompt[] = [
@@ -45,12 +49,13 @@ const buyback: Prompt[] = [
   ['quantity', '累计买了多少股？', ['update']],
   ['cumulative', '进展和终期金额能相加吗？', ['complete']],
   ['threshold', '达到下限时就能算完成吗？', ['update']],
+  ['expiryPath', '从董事会通过、回购期限到结果公告，分别是哪天？', ['plan', 'update', 'complete']],
   ['first', '首次回购了多少股？', ['update']],
 ]
 const paths: Record<string, { start: Prompt[]; path: Prompt[] }> = {
   'sanhua-order': { start: [order[0], order[2], order[5]], path: order },
-  'seres-yinwang': { start: [deal[0], deal[1], deal[5]], path: deal },
-  'lin-earnings': { start: [earnings[0], earnings[5], earnings[2]], path: earnings },
+  'seres-yinwang': { start: [deal[0], deal[1], deal[6]], path: deal },
+  'lin-earnings': { start: [earnings[0], earnings[6], earnings[5]], path: earnings },
   'guoke-buyback': { start: [buyback[0], buyback[2], buyback[1]], path: buyback },
 }
 export function askExamples(story: Story) {

@@ -1,3 +1,4 @@
+import { numberValue, ranges } from './graphFields.ts'
 import { rootGroups } from './engine.ts'
 import { focusFields } from './fields.ts'
 import { orderAmounts } from './orderAmount.ts'
@@ -223,6 +224,14 @@ export function orderFinding(t: string, r: Review): Finding | undefined {
       cite(denial, '公司对具体传言的回应'),
     )
   }
+  if (denial && /公告.*否认.*(?:特斯拉|客户).*单/.test(t) && !/金额|正式合同|币种/.test(t))
+    return finding(
+      'state',
+      '公告否认的是大额订单传言',
+      denial.detail + '无法据此判断其他业务往来。',
+      cite(denial, '公告原句'),
+      cite(claim, '传闻中的客户'),
+    )
   if (
     /金额|多少钱|几亿|多少亿|美金|美元|港元|人民币|亿|汇率|折合|客户是谁|客户名称|哪[家个]客户|[谁哪家]下的单|合同额|公告.*(?:客户|特斯拉)|价格|价值/.test(
       t,
@@ -356,7 +365,8 @@ export function dealFinding(t: string, r: Review): Finding | undefined {
   const registered = line(complete, /办理完毕.*过户/, '工商登记日期') ?? filing
   const { a, b, c, total, agreement, first, second, third } = installments(r)
   const register = /过户|工商|登记|名下/.test(t)
-  const asksPaid = /结清|还差|尾款|付清|付完|付齐|款项|钱|还要付|未付|付没付|剩余|到位/.test(t)
+  const asksPaid =
+    /结清|还差|欠|余额|余款|尾款|付清|付款|付完|付齐|款项|钱|还要付|未付|付没付|剩余|到位/.test(t)
   const wantsStatement = /公告|文件|原文|文中|进展|约定/.test(t)
   const asksDate = /哪天|哪日|时间|几号|日子|日期|\d月\d{1,2}[号日]/.test(t)
   const plan = role(r, 'plan')
@@ -428,8 +438,19 @@ export function dealFinding(t: string, r: Review): Finding | undefined {
         filing,
       )
   }
-  if (register && asksPaid && transfer && !pending && (!complete || /过户时|登记时|当时|那天/.test(t)))
-    return gap('payment', '已看到登记信息，但缺少过户时的剩余价款原句，无法确认当时是否结清。', filing)
+  if (
+    register &&
+    asksPaid &&
+    transfer &&
+    (!pending || !/剩余第.{1,3}期.*?[\d.]+亿元/.test(pending.quote)) &&
+    (!complete || /过户时|登记时|当时|那天/.test(t))
+  )
+    return gap(
+      'payment',
+      '已看到登记信息，但缺少过户时可比的剩余价款原句，无法确认当时是否结清。',
+      filing,
+      pending,
+    )
   const breakdown = /三笔|分几笔|各笔|逐笔|每笔|前两笔.{0,8}尾款|分别|各是多少/.test(t)
   if (breakdown && (register || (asksDate && wantsStatement)) && !/页码|哪一?页|第几页|哪一期/.test(t)) {
     const registration = line(complete, /办理完毕.*过户/, '同份公告中的过户日')
@@ -790,6 +811,17 @@ export function earningsFinding(t: string, r: Review): Finding | undefined {
   const initial = role(r, 'forecast'),
     change = role(r, 'correct'),
     final = role(r, 'final')
+  function sign(row?: Evidence) {
+    const range = ranges(row?.quote ?? '').at(-1)
+    return range && numberValue(range[0]) > 0
+      ? '盈利'
+      : range && numberValue(range[1]) < 0
+        ? '亏损'
+        : '盈亏未定'
+  }
+  const before = sign(initial),
+    after = sign(change)
+  const reversal = before === '盈利' && after === '亏损'
   const original = cite(initial, '原预告 · 万元'),
     revised = cite(change, '修正前后 · 万元'),
     actual = cite(final, '年报原表 · 元')
@@ -813,7 +845,7 @@ export function earningsFinding(t: string, r: Review): Finding | undefined {
     return finding(
       'earningsScope',
       '这是归母净利润，扣非口径待核',
-      '年报原表为 ' + final.mark + ' 元，负值表示亏损。收录原句没有给出扣除非经常性损益后的净利润。',
+      '年报原表为 ' + final.mark + ' 元。收录原句没有给出扣除非经常性损益后的净利润。',
       actual,
     )
   }
@@ -878,7 +910,7 @@ export function earningsFinding(t: string, r: Review): Finding | undefined {
     if (!explanation) return gap('reason', '缺少可直接核对的修正原因原句。', revised ?? original)
     return finding(
       'reason',
-      '公司解释了预告为何由盈转亏',
+      reversal ? '公司解释了预告为何由盈转亏' : '公司说明了预告修正原因',
       '公司称，' + explanation.quote.replace(/。?$/, '。') + '这项说明仅涉及本次预告修正。',
       explanation,
       revised,
@@ -889,7 +921,16 @@ export function earningsFinding(t: string, r: Review): Finding | undefined {
     !/相比|对比|相差|变化|到年报|修正后|最终/.test(t)
   )
     return initial
-      ? finding('forecast', '首次预告为预盈', initial.detail, original)
+      ? finding(
+          'forecast',
+          before === '盈利'
+            ? '首次预告为预盈'
+            : before === '亏损'
+              ? '首次预告为预亏'
+              : '首次预告尚不能确定盈亏',
+          initial.detail,
+          original,
+        )
       : gap('forecast', '该时点没有初次预告的原文。')
   if (/年报|最终|实际|最后|审计|到底亏|相差|差多少/.test(t) && !final)
     return gap('range', '该时点仅能引用业绩预告，不能将预告当作年报实绩。', revised ?? original)
@@ -912,7 +953,7 @@ export function earningsFinding(t: string, r: Review): Finding | undefined {
   if (initial && change && /修正|由盈转亏|变亏|变了|预盈|预亏|预告|更正|前后|变脸|改了/.test(t))
     return finding(
       'revision',
-      '预告从盈利改为亏损',
+      before === after ? '修正后仍预计' + after : '预告从' + before + '改为' + after,
       (change.occurred ?? '本期') +
         '归母净利润。初版 ' +
         initial.mark +
