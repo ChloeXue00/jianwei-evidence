@@ -1,14 +1,16 @@
 {
-  "description": "Playwright 输出摘录。每轮 19 个流程各跑两个引擎。17 号用例直接打开本地 HTML，故障类用例使用请求拦截或本机构造数据。",
-  "sourceCommit": "27382051ed89e2fa7a9d591d5236369e0dc23a24",
+  "description": "Playwright 生产构建复核。每组 64 条操作流程分别在 Chromium 和 WebKit 执行，各 128 次。用例 17、N04 始终直接打开本机的独立文件。故障类用例使用请求拦截或构造响应，手机为视口模拟。公网检查期间更新了视频与封面，页面脚本与样式保持不变。",
+  "sourceCommit": "11a62406785b628d9f036b82b9fe4d1e6c3fc21e",
+  "recordingCommit": "f84b15b4ad0c5ff5d19e8ece1b316b00cc76cb03",
+  "publishedRevision": "42f36e33086d1153c173e0edfdbe3e8f7de2aae7",
   "production": "https://chloexue00.github.io/jianwei-evidence/",
   "localPreview": {
-    "completedAt": "2026-12-29T14:05:16+00:00",
-    "runnerSummary": "38 passed (36.8s)",
+    "completedAt": "2026-12-30T00:45:07+00:00",
+    "runnerSummary": "128 passed (2.2m)",
     "results": [
       {
         "engine": "chromium",
-        "scenario": 1,
+        "scenario": "01",
         "name": "打开原文、同源折叠、版本隔离、角色来源、回放和时间截面分享",
         "spec": "e2e/flows.spec.ts",
         "status": "passed",
@@ -16,23 +18,23 @@
       },
       {
         "engine": "chromium",
-        "scenario": 2,
+        "scenario": "02",
         "name": "切换案例、区分过户和付款、版本修订、截止日和终期结果",
         "spec": "e2e/flows.spec.ts",
         "status": "passed",
-        "elapsed": "4.2s"
+        "elapsed": "4.4s"
       },
       {
         "engine": "chromium",
-        "scenario": 3,
+        "scenario": "03",
         "name": "搜索、关注、筛选空态与恢复",
         "spec": "e2e/flows.spec.ts",
         "status": "passed",
-        "elapsed": "701ms"
+        "elapsed": "744ms"
       },
       {
         "engine": "chromium",
-        "scenario": 4,
+        "scenario": "04",
         "name": "真机加载语义模型、仅限同源、保存后拒绝重复、移动归属、删除",
         "spec": "e2e/flows.spec.ts",
         "status": "passed",
@@ -40,592 +42,2067 @@
       },
       {
         "engine": "chromium",
-        "scenario": 5,
+        "scenario": "05",
         "name": "模型不可用时明确提示降级，限制不合规输入，按用户选择的日期核对",
         "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "783ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "06",
+        "name": "数据源 HTTP 503、文件被替换、用户重试恢复",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "502ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "07",
+        "name": "本机存储故障不谎报成功",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "402ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "08",
+        "name": "移动端核对原文、切换事件、窄屏布局及 WCAG 扫描",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "2.9s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "09",
+        "name": "新建自己的事件，再补一条更正，同一时间线保留旧版，关闭重开仍在",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.5s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "10",
+        "name": "伪 PDF、坏索引和符合约定的测试索引，对标题不冒充正文",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "767ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "11",
+        "name": "明确截止时间不引用之后的材料，复核页无障碍扫描",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.3s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "12",
+        "name": "预填案例可逐个切换，允许修改类别，自己的消息不能覆盖公开结论",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.1s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "13",
+        "name": "指纹命中真实公告。字节改变后走本地 PDF 文本提取，不自动授予原件等级",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "14",
+        "name": "首次核对不请求大模型，金额限于传闻，回放不能提前引用澄清",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "771ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "15",
+        "name": "正在加载时切换回轻量，延迟的失败不会覆盖新结果",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "806ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "16",
+        "name": "无模型特征不能伪造语义结果",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "551ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "17",
+        "name": "单文件直接打开，不允许联网，核对、回放、导出、分享与本机保存",
+        "spec": "e2e/portable.spec.ts",
+        "status": "passed",
+        "elapsed": "879ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "18",
+        "name": "传入非节点、无效或过早的分享日期，绝不跳到未来结论，分享剥离外部参数",
+        "spec": "e2e/portable.spec.ts",
         "status": "passed",
         "elapsed": "701ms"
       },
       {
         "engine": "chromium",
-        "scenario": 6,
+        "scenario": "19",
+        "name": "真实公告同题三版可选，回放中隐去之后披露的文件",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "895ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "20",
+        "name": "指定截止时刻在核对卡、分享、报告中保留，遇模糊时刻拒绝猜测",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.1s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "21",
+        "name": "移动端读旧版和当时依据，数字之前显示版本，不提前暴露后续披露",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.5s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "22",
+        "name": "同一手机分享同时能读被分享的转载与结论依据",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "558ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "23",
+        "name": "同源两页同时保存、交叉关注和删除，刷新不丢记录且不复活",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.5s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "24",
+        "name": "本机断言无出处时不出现在事实里，补充来源保留原话和首次录入时间",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "858ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "25",
+        "name": "新订单和反向交易不套用旧结论，新建缺项时定位第一个必填字段",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "920ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "26",
+        "name": "追问首发只呈现可见溯源线索，点击直接还原来源视图",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "527ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "27",
+        "name": "核对表单键盘焦点和金额时点不被底栏遮挡",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.4s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "28",
+        "name": "括号里的钟点不丢失，直接问公告编号也不能提前获得原件",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "628ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "29",
+        "name": "同句话更换金额，只在明确等值的美元金额下关联历史传闻",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "30",
+        "name": "提问保存后不增加材料或来源，刷新仍保留问题",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "637ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "31",
+        "name": "盘中提问保存、刷新、从本机记录打开、导出都停在原来时点",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "32",
+        "name": "手机上保存早于首条披露的提问不跳转到已知结局",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "674ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "33",
+        "name": "合订本的首两笔和第三笔分别跳到摘句所在页",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "643ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "34",
+        "name": "关注或取消后在写入排队期间立刻刷新，恢复本页意图且不丢另一页的关注",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "813ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "35",
+        "name": "浏览器返回旧快照时等待本机版本一致，持续读旧则拒绝覆盖",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "3.5s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "36",
+        "name": "会话存储和版本库不可用时仍可单页关注，过期或破损的操作不能重放",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "505ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "A07.1",
+        "name": "从事件进入，核对同源转述和公告，回放起点后能回到原区间",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "910ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "A07.2",
+        "name": "窄屏同源转载共用原句，起止可分别聚焦，主动越过原回放才显示后续披露",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "4.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "A07.3",
+        "name": "日期精度按日末处理，过户与全部付款分别引证",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "5.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "A07.4",
+        "name": "到期不产生新材料，点击期限依据保留到期时点",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "5.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "A07.5",
+        "name": "预告先更正，再被年报替代，两次变更都可复核",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "1.9s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "A07.6",
+        "name": "倒序链接和首个节点均不自动显示最新结论",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "529ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "D01",
+        "name": "记录分类、搜索、返回、刷新与历史时点恢复，输入不进地址栏",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "1.9s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "D02",
+        "name": "窄屏直接补齐缺少的来源，原话及首次录入时间不被重写",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "1.5s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "D03",
+        "name": "导出包含个人提问与阅读位置，清空需再次确认，公开档案仍可用",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "1.3s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "D04",
+        "name": "确认清空期间另一页新增内容，旧确认不可覆盖",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "1.3s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "D05",
+        "name": "有附注的提问原样保存，仍回到当时；群内转述默认归为传闻",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "976ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "E01",
+        "name": "从主导航检索公告，区分披露日和落款日，输入内容只留在本页",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "914ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "E02",
+        "name": "同名公告逐一选择，键盘进入原文并跳回当时的事件",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "668ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "E03",
+        "name": "精确截止校验，只有日期的原件直到当日日末才显示",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "979ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "E04",
+        "name": "超过截止的文档、错误的公司与空截止均不回退到未来资料",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "642ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "E05",
+        "name": "窄屏直达指定原件，切换合订本，核查正文和附加页码",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "902ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "E06",
+        "name": "以单份编号查找后仍能查看同名公告，改搜或跨公司时不残留原文",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "491ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N01",
+        "name": "跨页返回不会压入重复的当前页，错误链接不替换为其他事件",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "726ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N02",
+        "name": "从公告库打开 AI 核对沿用截至时刻，用户主动指定日期可切换",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "636ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N03",
+        "name": "四页在 320 和 1440 视口可读可操作，含 WCAG 自动检查",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "3.6s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N04",
+        "name": "单文件无网络环境下仍可往返公告库、对比、关注与本机记录",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "927ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N05",
+        "name": "手机从关注和公告列表直接返回，浏览器返回只收起预览，检索词不离开本页内存",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "773ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N06",
+        "name": "本机提问在另一个标签页被清空，刷新历史页不再取出旧的提问时点",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "1.1s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N07",
+        "name": "提问进入公告库继承精确截止，同日未披露的进展不可见，复制链接也不泄漏时间",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "1.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "W01",
+        "name": "空态到关注，记住阅读位置后续看，再对比真实起止节点",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "959ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "W02",
+        "name": "窄屏续看到期限不打开旧原件，记住到期后继续看新披露",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "943ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "W03",
+        "name": "键盘设位置和清除，筛选列表变空时焦点可继续操作",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "1.1s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "W04",
+        "name": "本机存储写入失败，显示未保存并在刷新后保留原来的位置",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "703ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "01",
+        "name": "打开原文、同源折叠、版本隔离、角色来源、回放和时间截面分享",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "1.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "02",
+        "name": "切换案例、区分过户和付款、版本修订、截止日和终期结果",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "5.0s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "03",
+        "name": "搜索、关注、筛选空态与恢复",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "1.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "04",
+        "name": "真机加载语义模型、仅限同源、保存后拒绝重复、移动归属、删除",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "7.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "05",
+        "name": "模型不可用时明确提示降级，限制不合规输入，按用户选择的日期核对",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "1.2s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "06",
         "name": "数据源 HTTP 503、文件被替换、用户重试恢复",
         "spec": "e2e/flows.spec.ts",
         "status": "passed",
-        "elapsed": "409ms"
+        "elapsed": "644ms"
       },
       {
-        "engine": "chromium",
-        "scenario": 7,
+        "engine": "webkit",
+        "scenario": "07",
         "name": "本机存储故障不谎报成功",
         "spec": "e2e/flows.spec.ts",
         "status": "passed",
-        "elapsed": "351ms"
+        "elapsed": "593ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "08",
+        "name": "移动端核对原文、切换事件、窄屏布局及 WCAG 扫描",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "4.5s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "09",
+        "name": "新建自己的事件，再补一条更正，同一时间线保留旧版，关闭重开仍在",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "2.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "10",
+        "name": "伪 PDF、坏索引和符合约定的测试索引，对标题不冒充正文",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "11",
+        "name": "明确截止时间不引用之后的材料，复核页无障碍扫描",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "12",
+        "name": "预填案例可逐个切换，允许修改类别，自己的消息不能覆盖公开结论",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "13",
+        "name": "指纹命中真实公告。字节改变后走本地 PDF 文本提取，不自动授予原件等级",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "14",
+        "name": "首次核对不请求大模型，金额限于传闻，回放不能提前引用澄清",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "15",
+        "name": "正在加载时切换回轻量，延迟的失败不会覆盖新结果",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "16",
+        "name": "无模型特征不能伪造语义结果",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "949ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "17",
+        "name": "单文件直接打开，不允许联网，核对、回放、导出、分享与本机保存",
+        "spec": "e2e/portable.spec.ts",
+        "status": "passed",
+        "elapsed": "1.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "18",
+        "name": "传入非节点、无效或过早的分享日期，绝不跳到未来结论，分享剥离外部参数",
+        "spec": "e2e/portable.spec.ts",
+        "status": "passed",
+        "elapsed": "1.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "19",
+        "name": "真实公告同题三版可选，回放中隐去之后披露的文件",
+        "spec": "e2e/intake.spec.ts",
+        "status": "passed",
+        "elapsed": "1.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "20",
+        "name": "指定截止时刻在核对卡、分享、报告中保留，遇模糊时刻拒绝猜测",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "2.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "21",
+        "name": "移动端读旧版和当时依据，数字之前显示版本，不提前暴露后续披露",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "2.2s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "22",
+        "name": "同一手机分享同时能读被分享的转载与结论依据",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "974ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "23",
+        "name": "同源两页同时保存、交叉关注和删除，刷新不丢记录且不复活",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "3.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "24",
+        "name": "本机断言无出处时不出现在事实里，补充来源保留原话和首次录入时间",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "25",
+        "name": "新订单和反向交易不套用旧结论，新建缺项时定位第一个必填字段",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "26",
+        "name": "追问首发只呈现可见溯源线索，点击直接还原来源视图",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "986ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "27",
+        "name": "核对表单键盘焦点和金额时点不被底栏遮挡",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "28",
+        "name": "括号里的钟点不丢失，直接问公告编号也不能提前获得原件",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "29",
+        "name": "同句话更换金额，只在明确等值的美元金额下关联历史传闻",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "2.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "30",
+        "name": "提问保存后不增加材料或来源，刷新仍保留问题",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.2s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "31",
+        "name": "盘中提问保存、刷新、从本机记录打开、导出都停在原来时点",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "2.0s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "32",
+        "name": "手机上保存早于首条披露的提问不跳转到已知结局",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.2s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "33",
+        "name": "合订本的首两笔和第三笔分别跳到摘句所在页",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "34",
+        "name": "关注或取消后在写入排队期间立刻刷新，恢复本页意图且不丢另一页的关注",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "2.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "35",
+        "name": "浏览器返回旧快照时等待本机版本一致，持续读旧则拒绝覆盖",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "3.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "36",
+        "name": "会话存储和版本库不可用时仍可单页关注，过期或破损的操作不能重放",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "1.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "A07.1",
+        "name": "从事件进入，核对同源转述和公告，回放起点后能回到原区间",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "1.6s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "A07.2",
+        "name": "窄屏同源转载共用原句，起止可分别聚焦，主动越过原回放才显示后续披露",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "755ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "A07.3",
+        "name": "日期精度按日末处理，过户与全部付款分别引证",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "624ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "A07.4",
+        "name": "到期不产生新材料，点击期限依据保留到期时点",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "676ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "A07.5",
+        "name": "预告先更正，再被年报替代，两次变更都可复核",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "620ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "A07.6",
+        "name": "倒序链接和首个节点均不自动显示最新结论",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "627ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "D01",
+        "name": "记录分类、搜索、返回、刷新与历史时点恢复，输入不进地址栏",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "2.0s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "D02",
+        "name": "窄屏直接补齐缺少的来源，原话及首次录入时间不被重写",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "1.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "D03",
+        "name": "导出包含个人提问与阅读位置，清空需再次确认，公开档案仍可用",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "1.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "D04",
+        "name": "确认清空期间另一页新增内容，旧确认不可覆盖",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "2.5s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "D05",
+        "name": "有附注的提问原样保存，仍回到当时；群内转述默认归为传闻",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "1.5s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "E01",
+        "name": "从主导航检索公告，区分披露日和落款日，输入内容只留在本页",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "1.6s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "E02",
+        "name": "同名公告逐一选择，键盘进入原文并跳回当时的事件",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "1.0s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "E03",
+        "name": "精确截止校验，只有日期的原件直到当日日末才显示",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "1.2s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "E04",
+        "name": "超过截止的文档、错误的公司与空截止均不回退到未来资料",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "632ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "E05",
+        "name": "窄屏直达指定原件，切换合订本，核查正文和附加页码",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "1.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "E06",
+        "name": "以单份编号查找后仍能查看同名公告，改搜或跨公司时不残留原文",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "736ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N01",
+        "name": "跨页返回不会压入重复的当前页，错误链接不替换为其他事件",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "1.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N02",
+        "name": "从公告库打开 AI 核对沿用截至时刻，用户主动指定日期可切换",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "910ms"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N03",
+        "name": "四页在 320 和 1440 视口可读可操作，含 WCAG 自动检查",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "5.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N04",
+        "name": "单文件无网络环境下仍可往返公告库、对比、关注与本机记录",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "1.6s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N05",
+        "name": "手机从关注和公告列表直接返回，浏览器返回只收起预览，检索词不离开本页内存",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "1.2s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N06",
+        "name": "本机提问在另一个标签页被清空，刷新历史页不再取出旧的提问时点",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "2.2s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N07",
+        "name": "提问进入公告库继承精确截止，同日未披露的进展不可见，复制链接也不泄漏时间",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "1.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "W01",
+        "name": "空态到关注，记住阅读位置后续看，再对比真实起止节点",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "1.5s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "W02",
+        "name": "窄屏续看到期限不打开旧原件，记住到期后继续看新披露",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "1.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "W03",
+        "name": "键盘设位置和清除，筛选列表变空时焦点可继续操作",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "1.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "W04",
+        "name": "本机存储写入失败，显示未保存并在刷新后保留原来的位置",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "980ms"
+      }
+    ]
+  },
+  "publishedSite": {
+    "completedAt": "2026-12-30T01:04:54+00:00",
+    "runnerSummary": "128 passed (7.6m)",
+    "results": [
+      {
+        "engine": "chromium",
+        "scenario": "01",
+        "name": "打开原文、同源折叠、版本隔离、角色来源、回放和时间截面分享",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "8.9s"
       },
       {
         "engine": "chromium",
-        "scenario": 8,
-        "name": "移动端核对原文、切换事件、窄屏布局及 WCAG 扫描",
+        "scenario": "02",
+        "name": "切换案例、区分过户和付款、版本修订、截止日和终期结果",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "7.6s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "03",
+        "name": "搜索、关注、筛选空态与恢复",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "7.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "04",
+        "name": "真机加载语义模型、仅限同源、保存后拒绝重复、移动归属、删除",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "13.3s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "05",
+        "name": "模型不可用时明确提示降级，限制不合规输入，按用户选择的日期核对",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "3.8s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "06",
+        "name": "数据源 HTTP 503、文件被替换、用户重试恢复",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "2.7s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "07",
+        "name": "本机存储故障不谎报成功",
         "spec": "e2e/flows.spec.ts",
         "status": "passed",
         "elapsed": "2.5s"
       },
       {
         "engine": "chromium",
-        "scenario": 9,
+        "scenario": "08",
+        "name": "移动端核对原文、切换事件、窄屏布局及 WCAG 扫描",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "5.4s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "09",
         "name": "新建自己的事件，再补一条更正，同一时间线保留旧版，关闭重开仍在",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "1.7s"
+        "elapsed": "5.1s"
       },
       {
         "engine": "chromium",
-        "scenario": 10,
+        "scenario": "10",
         "name": "伪 PDF、坏索引和符合约定的测试索引，对标题不冒充正文",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "567ms"
+        "elapsed": "3.1s"
       },
       {
         "engine": "chromium",
-        "scenario": 11,
+        "scenario": "11",
         "name": "明确截止时间不引用之后的材料，复核页无障碍扫描",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "1.0s"
+        "elapsed": "4.2s"
       },
       {
         "engine": "chromium",
-        "scenario": 12,
+        "scenario": "12",
         "name": "预填案例可逐个切换，允许修改类别，自己的消息不能覆盖公开结论",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "788ms"
+        "elapsed": "3.0s"
       },
       {
         "engine": "chromium",
-        "scenario": 13,
+        "scenario": "13",
         "name": "指纹命中真实公告。字节改变后走本地 PDF 文本提取，不自动授予原件等级",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "680ms"
+        "elapsed": "7.0s"
       },
       {
         "engine": "chromium",
-        "scenario": 14,
+        "scenario": "14",
         "name": "首次核对不请求大模型，金额限于传闻，回放不能提前引用澄清",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "586ms"
+        "elapsed": "3.4s"
       },
       {
         "engine": "chromium",
-        "scenario": 15,
+        "scenario": "15",
         "name": "正在加载时切换回轻量，延迟的失败不会覆盖新结果",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "620ms"
+        "elapsed": "5.5s"
       },
       {
         "engine": "chromium",
-        "scenario": 16,
+        "scenario": "16",
         "name": "无模型特征不能伪造语义结果",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "428ms"
+        "elapsed": "5.1s"
       },
       {
         "engine": "chromium",
-        "scenario": 17,
+        "scenario": "17",
         "name": "单文件直接打开，不允许联网，核对、回放、导出、分享与本机保存",
         "spec": "e2e/portable.spec.ts",
         "status": "passed",
-        "elapsed": "1.1s"
+        "elapsed": "813ms"
       },
       {
         "engine": "chromium",
-        "scenario": 18,
+        "scenario": "18",
         "name": "传入非节点、无效或过早的分享日期，绝不跳到未来结论，分享剥离外部参数",
         "spec": "e2e/portable.spec.ts",
         "status": "passed",
-        "elapsed": "652ms"
+        "elapsed": "9.1s"
       },
       {
         "engine": "chromium",
-        "scenario": 19,
+        "scenario": "19",
         "name": "真实公告同题三版可选，回放中隐去之后披露的文件",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "707ms"
+        "elapsed": "5.7s"
       },
       {
-        "engine": "webkit",
-        "scenario": 1,
-        "name": "打开原文、同源折叠、版本隔离、角色来源、回放和时间截面分享",
-        "spec": "e2e/flows.spec.ts",
+        "engine": "chromium",
+        "scenario": "20",
+        "name": "指定截止时刻在核对卡、分享、报告中保留，遇模糊时刻拒绝猜测",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "4.2s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "21",
+        "name": "移动端读旧版和当时依据，数字之前显示版本，不提前暴露后续披露",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "4.8s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "22",
+        "name": "同一手机分享同时能读被分享的转载与结论依据",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "3.9s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "23",
+        "name": "同源两页同时保存、交叉关注和删除，刷新不丢记录且不复活",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "7.9s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "24",
+        "name": "本机断言无出处时不出现在事实里，补充来源保留原话和首次录入时间",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "3.5s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "25",
+        "name": "新订单和反向交易不套用旧结论，新建缺项时定位第一个必填字段",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "3.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "26",
+        "name": "追问首发只呈现可见溯源线索，点击直接还原来源视图",
+        "spec": "e2e/revision.spec.ts",
         "status": "passed",
         "elapsed": "2.8s"
       },
       {
-        "engine": "webkit",
-        "scenario": 2,
-        "name": "切换案例、区分过户和付款、版本修订、截止日和终期结果",
-        "spec": "e2e/flows.spec.ts",
+        "engine": "chromium",
+        "scenario": "27",
+        "name": "核对表单键盘焦点和金额时点不被底栏遮挡",
+        "spec": "e2e/revision.spec.ts",
         "status": "passed",
-        "elapsed": "4.6s"
+        "elapsed": "6.2s"
       },
       {
-        "engine": "webkit",
-        "scenario": 3,
-        "name": "搜索、关注、筛选空态与恢复",
-        "spec": "e2e/flows.spec.ts",
+        "engine": "chromium",
+        "scenario": "28",
+        "name": "括号里的钟点不丢失，直接问公告编号也不能提前获得原件",
+        "spec": "e2e/revision.spec.ts",
         "status": "passed",
-        "elapsed": "1.2s"
+        "elapsed": "6.6s"
       },
       {
-        "engine": "webkit",
-        "scenario": 4,
-        "name": "真机加载语义模型、仅限同源、保存后拒绝重复、移动归属、删除",
-        "spec": "e2e/flows.spec.ts",
+        "engine": "chromium",
+        "scenario": "29",
+        "name": "同句话更换金额，只在明确等值的美元金额下关联历史传闻",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "3.9s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "30",
+        "name": "提问保存后不增加材料或来源，刷新仍保留问题",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "5.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "31",
+        "name": "盘中提问保存、刷新、从本机记录打开、导出都停在原来时点",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "3.8s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "32",
+        "name": "手机上保存早于首条披露的提问不跳转到已知结局",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "3.9s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "33",
+        "name": "合订本的首两笔和第三笔分别跳到摘句所在页",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "8.3s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "34",
+        "name": "关注或取消后在写入排队期间立刻刷新，恢复本页意图且不丢另一页的关注",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "11.2s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "35",
+        "name": "浏览器返回旧快照时等待本机版本一致，持续读旧则拒绝覆盖",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "9.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "36",
+        "name": "会话存储和版本库不可用时仍可单页关注，过期或破损的操作不能重放",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "8.7s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "A07.1",
+        "name": "从事件进入，核对同源转述和公告，回放起点后能回到原区间",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "6.1s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "A07.2",
+        "name": "窄屏同源转载共用原句，起止可分别聚焦，主动越过原回放才显示后续披露",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "3.4s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "A07.3",
+        "name": "日期精度按日末处理，过户与全部付款分别引证",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "4.3s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "A07.4",
+        "name": "到期不产生新材料，点击期限依据保留到期时点",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "2.9s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "A07.5",
+        "name": "预告先更正，再被年报替代，两次变更都可复核",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "6.1s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "A07.6",
+        "name": "倒序链接和首个节点均不自动显示最新结论",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "2.5s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "D01",
+        "name": "记录分类、搜索、返回、刷新与历史时点恢复，输入不进地址栏",
+        "spec": "e2e/navigation.spec.ts",
         "status": "passed",
         "elapsed": "6.0s"
       },
       {
+        "engine": "chromium",
+        "scenario": "D02",
+        "name": "窄屏直接补齐缺少的来源，原话及首次录入时间不被重写",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "4.2s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "D03",
+        "name": "导出包含个人提问与阅读位置，清空需再次确认，公开档案仍可用",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "5.4s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "D04",
+        "name": "确认清空期间另一页新增内容，旧确认不可覆盖",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "6.1s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "D05",
+        "name": "有附注的提问原样保存，仍回到当时；群内转述默认归为传闻",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "4.3s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "E01",
+        "name": "从主导航检索公告，区分披露日和落款日，输入内容只留在本页",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "3.4s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "E02",
+        "name": "同名公告逐一选择，键盘进入原文并跳回当时的事件",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "3.5s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "E03",
+        "name": "精确截止校验，只有日期的原件直到当日日末才显示",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "7.0s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "E04",
+        "name": "超过截止的文档、错误的公司与空截止均不回退到未来资料",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "3.1s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "E05",
+        "name": "窄屏直达指定原件，切换合订本，核查正文和附加页码",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "4.1s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "E06",
+        "name": "以单份编号查找后仍能查看同名公告，改搜或跨公司时不残留原文",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "3.3s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N01",
+        "name": "跨页返回不会压入重复的当前页，错误链接不替换为其他事件",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "3.5s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N02",
+        "name": "从公告库打开 AI 核对沿用截至时刻，用户主动指定日期可切换",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "3.5s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N03",
+        "name": "四页在 320 和 1440 视口可读可操作，含 WCAG 自动检查",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "5.9s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N04",
+        "name": "单文件无网络环境下仍可往返公告库、对比、关注与本机记录",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "778ms"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N05",
+        "name": "手机从关注和公告列表直接返回，浏览器返回只收起预览，检索词不离开本页内存",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "3.3s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N06",
+        "name": "本机提问在另一个标签页被清空，刷新历史页不再取出旧的提问时点",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "4.5s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "N07",
+        "name": "提问进入公告库继承精确截止，同日未披露的进展不可见，复制链接也不泄漏时间",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "6.2s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "W01",
+        "name": "空态到关注，记住阅读位置后续看，再对比真实起止节点",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "5.3s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "W02",
+        "name": "窄屏续看到期限不打开旧原件，记住到期后继续看新披露",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "4.3s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "W03",
+        "name": "键盘设位置和清除，筛选列表变空时焦点可继续操作",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "5.6s"
+      },
+      {
+        "engine": "chromium",
+        "scenario": "W04",
+        "name": "本机存储写入失败，显示未保存并在刷新后保留原来的位置",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "4.7s"
+      },
+      {
         "engine": "webkit",
-        "scenario": 5,
+        "scenario": "01",
+        "name": "打开原文、同源折叠、版本隔离、角色来源、回放和时间截面分享",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "8.0s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "02",
+        "name": "切换案例、区分过户和付款、版本修订、截止日和终期结果",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "10.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "03",
+        "name": "搜索、关注、筛选空态与恢复",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "7.6s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "04",
+        "name": "真机加载语义模型、仅限同源、保存后拒绝重复、移动归属、删除",
+        "spec": "e2e/flows.spec.ts",
+        "status": "passed",
+        "elapsed": "25.0s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "05",
         "name": "模型不可用时明确提示降级，限制不合规输入，按用户选择的日期核对",
         "spec": "e2e/flows.spec.ts",
         "status": "passed",
-        "elapsed": "993ms"
+        "elapsed": "7.7s"
       },
       {
         "engine": "webkit",
-        "scenario": 6,
+        "scenario": "06",
         "name": "数据源 HTTP 503、文件被替换、用户重试恢复",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "632ms"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 7,
-        "name": "本机存储故障不谎报成功",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "590ms"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 8,
-        "name": "移动端核对原文、切换事件、窄屏布局及 WCAG 扫描",
         "spec": "e2e/flows.spec.ts",
         "status": "passed",
         "elapsed": "5.1s"
       },
       {
         "engine": "webkit",
-        "scenario": 9,
-        "name": "新建自己的事件，再补一条更正，同一时间线保留旧版，关闭重开仍在",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "2.3s"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 10,
-        "name": "伪 PDF、坏索引和符合约定的测试索引，对标题不冒充正文",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "921ms"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 11,
-        "name": "明确截止时间不引用之后的材料，复核页无障碍扫描",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "2.1s"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 12,
-        "name": "预填案例可逐个切换，允许修改类别，自己的消息不能覆盖公开结论",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "1.3s"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 13,
-        "name": "指纹命中真实公告。字节改变后走本地 PDF 文本提取，不自动授予原件等级",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "1.3s"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 14,
-        "name": "首次核对不请求大模型，金额限于传闻，回放不能提前引用澄清",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "997ms"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 15,
-        "name": "正在加载时切换回轻量，延迟的失败不会覆盖新结果",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "1.2s"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 16,
-        "name": "无模型特征不能伪造语义结果",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "712ms"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 17,
-        "name": "单文件直接打开，不允许联网，核对、回放、导出、分享与本机保存",
-        "spec": "e2e/portable.spec.ts",
-        "status": "passed",
-        "elapsed": "1.7s"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 18,
-        "name": "传入非节点、无效或过早的分享日期，绝不跳到未来结论，分享剥离外部参数",
-        "spec": "e2e/portable.spec.ts",
-        "status": "passed",
-        "elapsed": "1.1s"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 19,
-        "name": "真实公告同题三版可选，回放中隐去之后披露的文件",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "1.6s"
-      }
-    ]
-  },
-  "publishedSite": {
-    "completedAt": "2026-12-29T14:13:25+00:00",
-    "runnerSummary": "38 passed (1.3m)",
-    "results": [
-      {
-        "engine": "chromium",
-        "scenario": 1,
-        "name": "打开原文、同源折叠、版本隔离、角色来源、回放和时间截面分享",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "3.1s"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 2,
-        "name": "切换案例、区分过户和付款、版本修订、截止日和终期结果",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "4.5s"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 3,
-        "name": "搜索、关注、筛选空态与恢复",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "1.3s"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 4,
-        "name": "真机加载语义模型、仅限同源、保存后拒绝重复、移动归属、删除",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "14.9s"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 5,
-        "name": "模型不可用时明确提示降级，限制不合规输入，按用户选择的日期核对",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "999ms"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 6,
-        "name": "数据源 HTTP 503、文件被替换、用户重试恢复",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "863ms"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 7,
+        "scenario": "07",
         "name": "本机存储故障不谎报成功",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "653ms"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 8,
-        "name": "移动端核对原文、切换事件、窄屏布局及 WCAG 扫描",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "4.2s"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 9,
-        "name": "新建自己的事件，再补一条更正，同一时间线保留旧版，关闭重开仍在",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "3.2s"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 10,
-        "name": "伪 PDF、坏索引和符合约定的测试索引，对标题不冒充正文",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "757ms"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 11,
-        "name": "明确截止时间不引用之后的材料，复核页无障碍扫描",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "1.4s"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 12,
-        "name": "预填案例可逐个切换，允许修改类别，自己的消息不能覆盖公开结论",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "1.0s"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 13,
-        "name": "指纹命中真实公告。字节改变后走本地 PDF 文本提取，不自动授予原件等级",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "2.3s"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 14,
-        "name": "首次核对不请求大模型，金额限于传闻，回放不能提前引用澄清",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "968ms"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 15,
-        "name": "正在加载时切换回轻量，延迟的失败不会覆盖新结果",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "947ms"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 16,
-        "name": "无模型特征不能伪造语义结果",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "1.2s"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 17,
-        "name": "单文件直接打开，不允许联网，核对、回放、导出、分享与本机保存",
-        "spec": "e2e/portable.spec.ts",
-        "status": "passed",
-        "elapsed": "884ms"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 18,
-        "name": "传入非节点、无效或过早的分享日期，绝不跳到未来结论，分享剥离外部参数",
-        "spec": "e2e/portable.spec.ts",
-        "status": "passed",
-        "elapsed": "1.1s"
-      },
-      {
-        "engine": "chromium",
-        "scenario": 19,
-        "name": "真实公告同题三版可选，回放中隐去之后披露的文件",
-        "spec": "e2e/intake.spec.ts",
-        "status": "passed",
-        "elapsed": "4.5s"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 1,
-        "name": "打开原文、同源折叠、版本隔离、角色来源、回放和时间截面分享",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "5.3s"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 2,
-        "name": "切换案例、区分过户和付款、版本修订、截止日和终期结果",
         "spec": "e2e/flows.spec.ts",
         "status": "passed",
         "elapsed": "6.5s"
       },
       {
         "engine": "webkit",
-        "scenario": 3,
-        "name": "搜索、关注、筛选空态与恢复",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "6.9s"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 4,
-        "name": "真机加载语义模型、仅限同源、保存后拒绝重复、移动归属、删除",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "25.5s"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 5,
-        "name": "模型不可用时明确提示降级，限制不合规输入，按用户选择的日期核对",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "1.6s"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 6,
-        "name": "数据源 HTTP 503、文件被替换、用户重试恢复",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "989ms"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 7,
-        "name": "本机存储故障不谎报成功",
-        "spec": "e2e/flows.spec.ts",
-        "status": "passed",
-        "elapsed": "890ms"
-      },
-      {
-        "engine": "webkit",
-        "scenario": 8,
+        "scenario": "08",
         "name": "移动端核对原文、切换事件、窄屏布局及 WCAG 扫描",
         "spec": "e2e/flows.spec.ts",
         "status": "passed",
-        "elapsed": "5.7s"
+        "elapsed": "9.4s"
       },
       {
         "engine": "webkit",
-        "scenario": 9,
+        "scenario": "09",
         "name": "新建自己的事件，再补一条更正，同一时间线保留旧版，关闭重开仍在",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "3.8s"
+        "elapsed": "12.6s"
       },
       {
         "engine": "webkit",
-        "scenario": 10,
+        "scenario": "10",
         "name": "伪 PDF、坏索引和符合约定的测试索引，对标题不冒充正文",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "3.3s"
+        "elapsed": "6.8s"
       },
       {
         "engine": "webkit",
-        "scenario": 11,
+        "scenario": "11",
         "name": "明确截止时间不引用之后的材料，复核页无障碍扫描",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "13.1s"
+        "elapsed": "10.6s"
       },
       {
         "engine": "webkit",
-        "scenario": 12,
+        "scenario": "12",
         "name": "预填案例可逐个切换，允许修改类别，自己的消息不能覆盖公开结论",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "2.1s"
+        "elapsed": "6.3s"
       },
       {
         "engine": "webkit",
-        "scenario": 13,
+        "scenario": "13",
         "name": "指纹命中真实公告。字节改变后走本地 PDF 文本提取，不自动授予原件等级",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "2.8s"
+        "elapsed": "9.5s"
       },
       {
         "engine": "webkit",
-        "scenario": 14,
+        "scenario": "14",
         "name": "首次核对不请求大模型，金额限于传闻，回放不能提前引用澄清",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "1.4s"
+        "elapsed": "7.8s"
       },
       {
         "engine": "webkit",
-        "scenario": 15,
+        "scenario": "15",
         "name": "正在加载时切换回轻量，延迟的失败不会覆盖新结果",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "1.4s"
+        "elapsed": "5.9s"
       },
       {
         "engine": "webkit",
-        "scenario": 16,
+        "scenario": "16",
         "name": "无模型特征不能伪造语义结果",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
-        "elapsed": "1.1s"
+        "elapsed": "8.2s"
       },
       {
         "engine": "webkit",
-        "scenario": 17,
+        "scenario": "17",
         "name": "单文件直接打开，不允许联网，核对、回放、导出、分享与本机保存",
         "spec": "e2e/portable.spec.ts",
         "status": "passed",
-        "elapsed": "1.7s"
+        "elapsed": "1.2s"
       },
       {
         "engine": "webkit",
-        "scenario": 18,
+        "scenario": "18",
         "name": "传入非节点、无效或过早的分享日期，绝不跳到未来结论，分享剥离外部参数",
         "spec": "e2e/portable.spec.ts",
         "status": "passed",
-        "elapsed": "2.4s"
+        "elapsed": "11.9s"
       },
       {
         "engine": "webkit",
-        "scenario": 19,
+        "scenario": "19",
         "name": "真实公告同题三版可选，回放中隐去之后披露的文件",
         "spec": "e2e/intake.spec.ts",
         "status": "passed",
+        "elapsed": "5.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "20",
+        "name": "指定截止时刻在核对卡、分享、报告中保留，遇模糊时刻拒绝猜测",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "9.9s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "21",
+        "name": "移动端读旧版和当时依据，数字之前显示版本，不提前暴露后续披露",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "16.6s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "22",
+        "name": "同一手机分享同时能读被分享的转载与结论依据",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "6.6s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "23",
+        "name": "同源两页同时保存、交叉关注和删除，刷新不丢记录且不复活",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "9.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "24",
+        "name": "本机断言无出处时不出现在事实里，补充来源保留原话和首次录入时间",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "6.0s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "25",
+        "name": "新订单和反向交易不套用旧结论，新建缺项时定位第一个必填字段",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "4.6s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "26",
+        "name": "追问首发只呈现可见溯源线索，点击直接还原来源视图",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "4.6s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "27",
+        "name": "核对表单键盘焦点和金额时点不被底栏遮挡",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "6.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "28",
+        "name": "括号里的钟点不丢失，直接问公告编号也不能提前获得原件",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "9.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "29",
+        "name": "同句话更换金额，只在明确等值的美元金额下关联历史传闻",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "4.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "30",
+        "name": "提问保存后不增加材料或来源，刷新仍保留问题",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "4.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "31",
+        "name": "盘中提问保存、刷新、从本机记录打开、导出都停在原来时点",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "7.0s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "32",
+        "name": "手机上保存早于首条披露的提问不跳转到已知结局",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "7.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "33",
+        "name": "合订本的首两笔和第三笔分别跳到摘句所在页",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "3.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "34",
+        "name": "关注或取消后在写入排队期间立刻刷新，恢复本页意图且不丢另一页的关注",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "10.2s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "35",
+        "name": "浏览器返回旧快照时等待本机版本一致，持续读旧则拒绝覆盖",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "8.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "36",
+        "name": "会话存储和版本库不可用时仍可单页关注，过期或破损的操作不能重放",
+        "spec": "e2e/revision.spec.ts",
+        "status": "passed",
+        "elapsed": "8.5s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "A07.1",
+        "name": "从事件进入，核对同源转述和公告，回放起点后能回到原区间",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "6.5s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "A07.2",
+        "name": "窄屏同源转载共用原句，起止可分别聚焦，主动越过原回放才显示后续披露",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "5.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "A07.3",
+        "name": "日期精度按日末处理，过户与全部付款分别引证",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "5.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "A07.4",
+        "name": "到期不产生新材料，点击期限依据保留到期时点",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "3.2s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "A07.5",
+        "name": "预告先更正，再被年报替代，两次变更都可复核",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "4.6s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "A07.6",
+        "name": "倒序链接和首个节点均不自动显示最新结论",
+        "spec": "e2e/compare.spec.ts",
+        "status": "passed",
+        "elapsed": "3.9s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "D01",
+        "name": "记录分类、搜索、返回、刷新与历史时点恢复，输入不进地址栏",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "10.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "D02",
+        "name": "窄屏直接补齐缺少的来源，原话及首次录入时间不被重写",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "6.0s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "D03",
+        "name": "导出包含个人提问与阅读位置，清空需再次确认，公开档案仍可用",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "6.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "D04",
+        "name": "确认清空期间另一页新增内容，旧确认不可覆盖",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "15.2s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "D05",
+        "name": "有附注的提问原样保存，仍回到当时；群内转述默认归为传闻",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "5.9s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "E01",
+        "name": "从主导航检索公告，区分披露日和落款日，输入内容只留在本页",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "6.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "E02",
+        "name": "同名公告逐一选择，键盘进入原文并跳回当时的事件",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "9.1s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "E03",
+        "name": "精确截止校验，只有日期的原件直到当日日末才显示",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "7.5s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "E04",
+        "name": "超过截止的文档、错误的公司与空截止均不回退到未来资料",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "5.5s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "E05",
+        "name": "窄屏直达指定原件，切换合订本，核查正文和附加页码",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "6.6s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "E06",
+        "name": "以单份编号查找后仍能查看同名公告，改搜或跨公司时不残留原文",
+        "spec": "e2e/notices.spec.ts",
+        "status": "passed",
+        "elapsed": "6.2s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N01",
+        "name": "跨页返回不会压入重复的当前页，错误链接不替换为其他事件",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "6.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N02",
+        "name": "从公告库打开 AI 核对沿用截至时刻，用户主动指定日期可切换",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "4.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N03",
+        "name": "四页在 320 和 1440 视口可读可操作，含 WCAG 自动检查",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "8.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N04",
+        "name": "单文件无网络环境下仍可往返公告库、对比、关注与本机记录",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
         "elapsed": "1.7s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N05",
+        "name": "手机从关注和公告列表直接返回，浏览器返回只收起预览，检索词不离开本页内存",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "5.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N06",
+        "name": "本机提问在另一个标签页被清空，刷新历史页不再取出旧的提问时点",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "11.4s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "N07",
+        "name": "提问进入公告库继承精确截止，同日未披露的进展不可见，复制链接也不泄漏时间",
+        "spec": "e2e/navigation.spec.ts",
+        "status": "passed",
+        "elapsed": "13.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "W01",
+        "name": "空态到关注，记住阅读位置后续看，再对比真实起止节点",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "7.6s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "W02",
+        "name": "窄屏续看到期限不打开旧原件，记住到期后继续看新披露",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "6.3s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "W03",
+        "name": "键盘设位置和清除，筛选列表变空时焦点可继续操作",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "6.8s"
+      },
+      {
+        "engine": "webkit",
+        "scenario": "W04",
+        "name": "本机存储写入失败，显示未保存并在刷新后保留原来的位置",
+        "spec": "e2e/watch.spec.ts",
+        "status": "passed",
+        "elapsed": "10.2s"
       }
     ]
   },
   "fileDigests": {
-    "index.html": "e54d2274bbccea91ecf9e2097f9c66fc2455c3ad71bce470cfd8c8175a65b6f9",
-    "evidence.json": "9a64eabcfa36b5ad2fcf162534eba1904d2f91b5481626a649f2bb55e0a94fb9",
-    "offline.html": "286e7a1e70bdb8bf014cdc8523f3a52b80764ca3bb0bee14754e8a6f4764f35c",
-    "demo.mp4": "e7accc167e9629d40949a54d2ebbaa96125244b3044b49ac87e30f944315a63b"
+    "index.html": "1d1d9f250b5222177f4bf5be07f8a281722de10f6fa70ac273c60b1384926165",
+    "offline.html": "826e2bb4bacded97658e4515ca17b27bb6d608a6567226f719be41f95f962b40",
+    "evidence.json": "e6967e75674c2206b30a7de55a86523fb3c7a7e66861a19ff62c39fbaf005939",
+    "demo.mp4": "8986b67791b74a6fc55f4c8ced921c2be049dbbf747ed1aba5222818c2e0ed88",
+    "demo.html": "bf22fb5b35acb2775bed58cacba10c007aa63ce47e589acd4697dfc0c62cd01f",
+    "poster.jpg": "6a146e9e27855fb62383ae5b6d0526499a928d199accb0189acfa9ab42a91a66",
+    "demo.js": "2378c407bf7e1238514ede3bd1471d49ce875993887835467172126baad84c5f",
+    "assets/index-C2q6CgrY.js": "b11779ef9946fc7dbd75e780e90bf8e26603656ed01e79f24b7fd177143b7cec",
+    "assets/index-Drwwc7m_.css": "ac3dc2a56d1912740329a2e87fb6f55bdb2906a8d728ab7a673137de00e36098"
+  },
+  "additionalChecks": {
+    "unitTests": 409,
+    "cleanBuild": "Node 22.23.2 / npm 10.9.8, npm ci --offline, identical production files",
+    "reviewRegression": {
+      "cases": 75,
+      "quotes": 56,
+      "links": 60,
+      "differences": 0
+    },
+    "layoutViews": 47,
+    "map": {
+      "sheets": 4,
+      "links": 9,
+      "browserChecks": 18,
+      "sha256": "e6e1e0e92ffeada05f0dccefde99093a7b2d368e610347428fbb1fca26a50bdc"
+    },
+    "recording": {
+      "seconds": 106.235,
+      "resolution": [
+        1440,
+        990
+      ],
+      "actions": 46,
+      "chaptersEachEngine": 6,
+      "engines": [
+        "chromium",
+        "webkit"
+      ]
+    }
   }
 }
