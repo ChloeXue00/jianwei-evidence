@@ -1,7 +1,7 @@
 {
-  "startedAt": "2026-12-29T23:11:21+00:00",
-  "finishedAt": "2026-12-29T23:11:22+00:00",
-  "catalogSha256": "e6967e75674c2206b30a7de55a86523fb3c7a7e66861a19ff62c39fbaf005939",
+  "startedAt": "2026-12-30T05:22:09+00:00",
+  "finishedAt": "2026-12-30T05:22:11+00:00",
+  "catalogSha256": "22c2c517eddc4b915e4d07ec25f3b5199ee313019ffa6c348facab8ed72b36f3",
   "items": [
     {
       "id": "cls",
@@ -16,7 +16,7 @@
     {
       "id": "south",
       "http": 200,
-      "retrievedSha256": "8a6eea0b7737b0dacf9573e192185c34d74e5ae96ec46c430ca7f45331965082",
+      "retrievedSha256": "07df5951ca122de10039c0178a061ea4ceeb1d49f3e5a311d31915185c171be6",
       "sameBytes": false,
       "checks": {
         "quotedPage": true
@@ -26,7 +26,7 @@
     {
       "id": "ths",
       "http": 200,
-      "retrievedSha256": "ab653ced1cc510c5d6c12ee3c5792b29012c7013cfbd96c326d42f3ca61a8306",
+      "retrievedSha256": "0cb691ec568f5aceb6425c660a829093d2b8c80894b370421e25a1df576056a4",
       "sameBytes": false,
       "checks": {
         "quotedPage": true
@@ -36,7 +36,7 @@
     {
       "id": "daily",
       "http": 200,
-      "retrievedSha256": "163fa864ab2afa39ed095e9546e6912bccba124e453af3f0085469adac967416",
+      "retrievedSha256": "0c1b4645589eda04112d1c42848c336ac4e9e437bb78b59cb383243f9b669ace",
       "sameBytes": false,
       "checks": {
         "quotedPage": true
@@ -46,8 +46,8 @@
     {
       "id": "yicai",
       "http": 200,
-      "retrievedSha256": "2091e6a8b7a2c104b62f570d90ba18cb7002904ab4437438dccda143544e2a85",
-      "sameBytes": true,
+      "retrievedSha256": "757331cea28dfba691ead06713daf5772eb43e6a46a8eccbd9e4df0ba6aee8e6",
+      "sameBytes": false,
       "checks": {
         "quotedPage": true
       },
@@ -78,8 +78,8 @@
     {
       "id": "yi2",
       "http": 200,
-      "retrievedSha256": "1e5c998f83884847c3e187945d9242346b73447ebf1c80f43dc4147109865ec9",
-      "sameBytes": true,
+      "retrievedSha256": "e85fe87eec34232db61c317b557fbc05dfd0765fe3f706a76006a2152e9594be",
+      "sameBytes": false,
       "checks": {
         "quotedPage": true,
         "additional1": true,
@@ -209,7 +209,8 @@
       "checks": {
         "filingNumber": true,
         "explanation": true,
-        "quotedPage": true
+        "quotedPage": true,
+        "additional1": true
       },
       "ok": true
     },
