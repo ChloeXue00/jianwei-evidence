@@ -1,0 +1,28 @@
+{
+  "phase": "regression",
+  "runner": {
+    "run.mjs": "843e3234697b72b3679bc35dad6388bd91edf82248191caec0df0c3918d753a7",
+    "measure.mjs": "b84197fd720da7c27cd3f90eb717fa5caa6142318c6934b8fd09578384115722",
+    "aggregate.mjs": "aa3aa299413191c123c60c9fde63b8621cd15b4e18ad76fbca6a5f6bf0434744"
+  },
+  "head": "85a4003a81f8beccaca5c4ceac62d3a54e513cd6",
+  "dirty": false,
+  "created": "2026-12-30T10:21:33.946Z",
+  "node": "v26.0.0",
+  "platform": "darwin x64",
+  "suites": [
+    {
+      "suite": "blind",
+      "sha256": "d84f8a369e4d9d3e8f0694a650c839d84d244545192e2675060bd94594c508bf",
+      "n": 40,
+      "frozenAt": "2026-12-30T06:50:54Z"
+    }
+  ],
+  "catalogHash": "22c2c517eddc4b915e4d07ec25f3b5199ee313019ffa6c348facab8ed72b36f3",
+  "modelHash": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+  "vocabHash": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+  "sentenceVectorsHash": "5704cdae17a78dc5f0dfd3c13ef57995408b2527dcf42b47cffa25bb91320431",
+  "documents": 25,
+  "passages": 45,
+  "seed": "eb68d2e714c2c0c1d9dccc0bc748cd75777e24cdc386c29747662c966d606f56"
+}

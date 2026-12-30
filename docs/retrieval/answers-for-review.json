@@ -1,0 +1,4013 @@
+[
+  {
+    "id": "Jc71c8-001",
+    "context": "lin-earnings",
+    "question": "把 2025 年归母预告改前、改后的上下限列一下，按万元看。",
+    "at": "2026-04-28",
+    "expected": "原预告为盈利 850 至 1,200 万元，最新预计为 -4,900 至 -4,500 万元。仍为修正预告，不能提前使用年报实际值。",
+    "evidence": [
+      {
+        "key": "lin2:0",
+        "story": "lin-earnings",
+        "id": "lin2",
+        "source": "林州重机",
+        "published": "2026-04-28",
+        "quote": "850 ～ 1,200  -4,900 ～ -4,500",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "lin2:0",
+        "terms": [
+          "850",
+          "1,200",
+          "-4,900",
+          "-4,500"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lin2",
+        "kind": "事实",
+        "number": "2026-0016",
+        "published": "2026-04-28",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一（三）修正后的预计业绩 · 原预计 / 最新预计，单位为万元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225204432.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "请补充股票名称或代码，并说明要核对的具体事项。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "lin-earnings",
+      "at": "2026-04-28",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-002",
+    "context": "sanhua-order",
+    "question": "特斯拉向三花采购 6.85 亿美元汽车空调阀，合同签了没？",
+    "at": "2025-10-27",
+    "expected": "同客户、同传闻金额但标的不同。不能把机器人零件传闻的结论套给汽车空调阀。",
+    "evidence": [],
+    "fields": [],
+    "sources": [],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "这组材料无法判断其他业务或全部合作。请具体说明是哪一笔订单。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "sanhua-order",
+      "at": "2025-10-27",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-003",
+    "context": "seres-yinwang",
+    "question": "引望那笔 23 亿是首付款吗，实际打了没有？",
+    "at": "2024-10-31",
+    "expected": "受让方已向转让方付完协议第一笔转让价款人民币 23 亿元。不能说全部对价已付清。",
+    "evidence": [
+      {
+        "key": "se3:0",
+        "story": "seres-yinwang",
+        "id": "se3",
+        "source": "赛力斯",
+        "published": "2024-10-31",
+        "quote": "受让方已向转让方支付完毕《股权转让协议》约定的第一笔转让价款人民币23亿元",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "se3:0",
+        "terms": [
+          "受让方",
+          "已向转让方支付完毕",
+          "第一笔转让价款",
+          "人民币23亿元"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "se3",
+        "kind": "事实",
+        "number": "2024-123",
+        "published": "2024-10-31",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 1 页 · 二、进展情况",
+        "occurred": null,
+        "url": "https://static.cninfo.com.cn/finalpage/2024-10-31/1221574468.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "第一笔为 23 亿元人民币",
+      "detail": "单笔付款只说明这一期的支付情况。",
+      "story": "seres-yinwang",
+      "at": "2024-10-31",
+      "citations": [
+        {
+          "id": "se3",
+          "quote": "受让方已向转让方支付完毕《股权转让协议》约定的第一笔转让价款人民币23亿元",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2024-10-31",
+          "label": "前期付款"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-004",
+    "context": "lin-earnings",
+    "question": "公司怎么解释从预盈改成预亏的？年报表里的归母亏损跟修正后最差的预期差了多少元，算到分。",
+    "at": "2026-04-29",
+    "expected": "公司称对所得税税率变化影响递延所得税资产的程度预测不充分。修正预告最差为 -4,900 万元，即 -49,000,000 元。年报实际归母净利润 -47,440,679.57 元，较最差预期少亏 1,559,320.43 元。",
+    "evidence": [
+      {
+        "key": "lin2:1",
+        "story": "lin-earnings",
+        "id": "lin2",
+        "source": "林州重机",
+        "published": "2026-04-28",
+        "quote": "由于所得税税率的变化，对递延所得税资产的影响预测不充分，最终导致净利润由盈利变为亏损。",
+        "page": 2
+      },
+      {
+        "key": "lin2:0",
+        "story": "lin-earnings",
+        "id": "lin2",
+        "source": "林州重机",
+        "published": "2026-04-28",
+        "quote": "850 ～ 1,200  -4,900 ～ -4,500",
+        "page": 1
+      },
+      {
+        "key": "lin3:0",
+        "story": "lin-earnings",
+        "id": "lin3",
+        "source": "林州重机",
+        "published": "2026-04-29",
+        "quote": "归属于上市公司股东的净利润 -47,440,679.57",
+        "page": 3
+      }
+    ],
+    "hops": [
+      {
+        "key": "lin2:1",
+        "type": "追溯修正原因",
+        "why": "核对由盈转亏的公司解释。"
+      },
+      {
+        "key": "lin2:0",
+        "type": "选定修正下限",
+        "why": "识别修正后最差预期，单位由表格出处确定。"
+      },
+      {
+        "key": "lin3:0",
+        "type": "核实实际金额",
+        "why": "按年报原表元数计算差额和方向，避免先按万元四舍五入。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "lin2:1",
+        "terms": [
+          "所得税税率的变化",
+          "递延所得税资产",
+          "影响预测不充分",
+          "净利润由盈利变为亏损"
+        ]
+      },
+      {
+        "key": "lin2:0",
+        "terms": [
+          "-4,900",
+          "-4,500"
+        ]
+      },
+      {
+        "key": "lin3:0",
+        "terms": [
+          "归属于上市公司股东的净利润",
+          "-47,440,679.57"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lin2",
+        "kind": "事实",
+        "number": "2026-0016",
+        "published": "2026-04-28",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一（三）修正后的预计业绩 · 原预计 / 最新预计，单位为万元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225204432.PDF"
+      },
+      {
+        "id": "lin3",
+        "kind": "事实",
+        "number": "2026-0018",
+        "published": "2026-04-29",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 3 页 · 主要会计数据和财务指标 · 合并归母净利润，单位为元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225236030.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "insufficient",
+      "title": "现有材料还不能确认",
+      "detail": "收录的年报摘句没有这项原因说明。修正公告的解释不能代替年报表述。",
+      "story": "lin-earnings",
+      "at": "2026-04-29",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-005",
+    "context": "lin-earnings",
+    "question": "用年报摘要里按万元写的净利润对一下，亏损额超出修正预告范围了吗？",
+    "at": "2026-05-11",
+    "expected": "年报摘要为 -4,744.07 万元，落在修正预告的 -4,900 至 -4,500 万元区间内，没有超出。应比较修正后的一列。",
+    "evidence": [
+      {
+        "key": "lin3:1",
+        "story": "lin-earnings",
+        "id": "lin3",
+        "source": "林州重机",
+        "published": "2026-04-29",
+        "quote": "净利润为-4,744.07万元",
+        "page": 3
+      },
+      {
+        "key": "lin2:0",
+        "story": "lin-earnings",
+        "id": "lin2",
+        "source": "林州重机",
+        "published": "2026-04-28",
+        "quote": "850 ～ 1,200  -4,900 ～ -4,500",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "lin3:1",
+        "terms": [
+          "净利润",
+          "-4,744.07万元"
+        ]
+      },
+      {
+        "key": "lin2:0",
+        "terms": [
+          "-4,900",
+          "-4,500"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lin2",
+        "kind": "事实",
+        "number": "2026-0016",
+        "published": "2026-04-28",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一（三）修正后的预计业绩 · 原预计 / 最新预计，单位为万元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225204432.PDF"
+      },
+      {
+        "id": "lin3",
+        "kind": "事实",
+        "number": "2026-0018",
+        "published": "2026-04-29",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 3 页 · 主要会计数据和财务指标 · 合并归母净利润，单位为元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225236030.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "insufficient",
+      "title": "现有材料还不能确认",
+      "detail": "该时点仅能引用业绩预告，不能将预告当作年报实绩。",
+      "story": "lin-earnings",
+      "at": "2026-04-28",
+      "citations": [
+        {
+          "id": "lin2",
+          "quote": "850 ～ 1,200  -4,900 ～ -4,500",
+          "page": 1,
+          "source": "林州重机",
+          "published": "2026-04-28",
+          "label": "修正前后 · 万元"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-006",
+    "context": "guoke-buyback",
+    "question": "头一回回购了多少股？",
+    "at": "2024-03-19",
+    "expected": "首次回购已经实施，数量为 32,700 股，不能用后续累计量替代。",
+    "evidence": [
+      {
+        "key": "first:0",
+        "story": "guoke-buyback",
+        "id": "first",
+        "source": "国科微",
+        "published": "2024-03-19",
+        "quote": "实施了首次回购，回购股份数量为32,700股",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "first:0",
+        "terms": [
+          "实施了首次回购",
+          "回购股份数量",
+          "32,700股"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "first",
+        "kind": "事实",
+        "number": "2024-011",
+        "published": "2024-03-19",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 方案说明及一、首次回购公司股份的具体情况",
+        "occurred": "2024-03-18",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-03-19/1219348550.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "请补充股票名称或代码，并说明要核对的具体事项。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "guoke-buyback",
+      "at": "2024-03-19",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-007",
+    "context": "sanhua-order",
+    "question": "同花顺说三花会辟谣，是已经查完了，还是得满足什么条件？",
+    "at": "2025-10-15 15:09:00",
+    "expected": "报道转述公司内部正在核实，若消息不实才会通过官方渠道辟谣。当时尚不能据此断言公司已否认。",
+    "evidence": [
+      {
+        "key": "ths:0",
+        "story": "sanhua-order",
+        "id": "ths",
+        "source": "同花顺财经",
+        "published": "2025-10-15 15:06:28",
+        "quote": "公司已经注意到该传闻，公司内部正在紧急核实，若消息不实将通过官方渠道辟谣"
+      }
+    ],
+    "fields": [
+      {
+        "key": "ths:0",
+        "terms": [
+          "公司内部正在紧急核实",
+          "若消息不实",
+          "通过官方渠道辟谣"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "cls",
+        "kind": "传闻",
+        "published": "2025-10-15 15:03:52",
+        "source": "财联社",
+        "grade": "D",
+        "location": "电报正文 · 署名来源 21财经",
+        "origin": "21财经 · 南财快讯",
+        "occurred": null,
+        "url": "https://www.cls.cn/detail/2170071"
+      },
+      {
+        "id": "ths",
+        "kind": "传闻",
+        "published": "2025-10-15 15:06:28",
+        "source": "同花顺财经",
+        "grade": "D",
+        "location": "第 3 段 · 来源 21世纪经济报道",
+        "origin": "21财经 · 南财快讯",
+        "occurred": null,
+        "url": "https://stock.10jqka.com.cn/hks/20251015/c671746906.shtml"
+      }
+    ],
+    "answer": {
+      "kind": "insufficient",
+      "title": "传闻待核",
+      "detail": "目前只有转述，尚无公司原件证实这条消息。",
+      "story": "sanhua-order",
+      "at": "2025-10-15 15:09:00",
+      "citations": [
+        {
+          "id": "cls",
+          "quote": "今日市场有传闻称，特斯拉已向中国供应商三花智控下达了价值6.85亿美元的Optimus线性执行器订单",
+          "source": "财联社",
+          "published": "2025-10-15 15:03:52",
+          "label": "判断依据"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-008",
+    "context": "guoke-buyback",
+    "question": "回购方案董事会过了吗？",
+    "at": "2024-02-06",
+    "expected": "已审议通过回购公司股份方案的议案，不能据此认定已买入。",
+    "evidence": [
+      {
+        "key": "plan:0",
+        "story": "guoke-buyback",
+        "id": "plan",
+        "source": "国科微",
+        "published": "2024-02-06",
+        "quote": "审议通过了《关于回购公司股份方案的议案》",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "plan:0",
+        "terms": [
+          "审议通过了",
+          "关于回购公司股份方案的议案"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "plan",
+        "kind": "事实",
+        "number": "2024-008",
+        "published": "2024-02-06",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 首段 · 回溯董事会决议",
+        "occurred": "2024-02-04",
+        "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2024-02-06/9bb76efe-c018-42c7-9879-289c0cbe9e8b.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "方案已披露",
+      "detail": "审议通过了《关于回购公司股份方案的议案》。这只能证明方案获批。",
+      "story": "guoke-buyback",
+      "at": "2024-02-06",
+      "citations": [
+        {
+          "id": "plan",
+          "quote": "审议通过了《关于回购公司股份方案的议案》",
+          "page": 1,
+          "source": "国科微",
+          "published": "2024-02-06",
+          "label": "判断依据"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-009",
+    "context": "seres-yinwang",
+    "question": "引望股权过到谁名下了？过户时还欠的那笔，现在能查到付完的公告吗？",
+    "at": "2025-05-16",
+    "expected": "过户公告写明 10.00% 股权已登记至赛力斯汽车名下，当时仍待支付第三期价款 34.50 亿元。此后到截止时档案没有结清凭据，不能断定当前仍欠或已经付清。",
+    "evidence": [
+      {
+        "key": "se5:0",
+        "story": "seres-yinwang",
+        "id": "se5",
+        "source": "赛力斯",
+        "published": "2025-04-01",
+        "quote": "标的公司10.00%股权已登记至赛力斯汽车名下",
+        "page": 1
+      },
+      {
+        "key": "se5:1",
+        "story": "seres-yinwang",
+        "id": "se5",
+        "source": "赛力斯",
+        "published": "2025-04-01",
+        "quote": "尚需根据《股权转让协议》的约定支付剩余第三期交易价款34.50亿元",
+        "page": 1
+      }
+    ],
+    "hops": [
+      {
+        "key": "se5:0",
+        "type": "确认登记结果",
+        "why": "确认过户比例及实际登记主体。"
+      },
+      {
+        "key": "se5:1",
+        "type": "锁定待核款项",
+        "why": "从过户当时的披露确定仍待核实的付款期次和金额。"
+      }
+    ],
+    "missing": "还缺过户后确认第三期款付清的公开披露，股权登记不能替代付款证据。",
+    "fields": [
+      {
+        "key": "se5:0",
+        "terms": [
+          "10.00%股权",
+          "已登记至",
+          "赛力斯汽车名下"
+        ]
+      },
+      {
+        "key": "se5:1",
+        "terms": [
+          "尚需",
+          "支付剩余第三期交易价款",
+          "34.50亿元"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "se5",
+        "kind": "事实",
+        "number": "2025-045",
+        "published": "2025-04-01",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 1 页 · （一）交易对价支付情况、（二）标的资产过户情况",
+        "occurred": "2025-03-31",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-01/1222976146.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "过户时仍有尾款待付",
+      "detail": "10%股权已登记至赛力斯汽车名下，第三期还需支付人民币 34.50 亿元。",
+      "story": "seres-yinwang",
+      "at": "2025-05-16",
+      "citations": [
+        {
+          "id": "se5",
+          "quote": "尚需根据《股权转让协议》的约定支付剩余第三期交易价款34.50亿元",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2025-04-01",
+          "label": "待付尾款"
+        },
+        {
+          "id": "se5",
+          "quote": "标的公司10.00%股权已登记至赛力斯汽车名下",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2025-04-01",
+          "label": "过户登记"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-010",
+    "context": "guoke-buyback",
+    "question": "按 1 月进展公告里的数字，回购的钱够保底了吗？到期后能不能据此确认方案已经实施完毕？",
+    "at": "2025-02-05",
+    "expected": "1 月公告成交总额人民币 56,719,528.06 元，不含交易费用，超过人民币 5,000 万元下限。期限届满及金额达标不足以确认正式结果，此时档案仍缺到期实施结果公告。",
+    "evidence": [
+      {
+        "key": "guo2:0",
+        "story": "guoke-buyback",
+        "id": "guo2",
+        "source": "国科微",
+        "published": "2025-01-02",
+        "quote": "成交总金额为人民币56,719,528.06元（不含交易费用）",
+        "page": 1
+      },
+      {
+        "key": "guo2:2",
+        "story": "guoke-buyback",
+        "id": "guo2",
+        "source": "国科微",
+        "published": "2025-01-02",
+        "quote": "不低于人民币5,000万元（含）",
+        "page": 1
+      }
+    ],
+    "hops": [
+      {
+        "key": "guo2:0",
+        "type": "确认阶段成交额",
+        "why": "提取 1 月公告所列实际金额及费用口径。"
+      },
+      {
+        "key": "guo2:2",
+        "type": "核对金额下限",
+        "why": "核算已达到的只是金额要求，仍需另查正式实施结果。"
+      }
+    ],
+    "missing": "尚缺期限届满后的实施结果披露，不能把阶段性金额达标当作完成证明。",
+    "fields": [
+      {
+        "key": "guo2:0",
+        "terms": [
+          "成交总金额",
+          "人民币56,719,528.06元",
+          "不含交易费用"
+        ]
+      },
+      {
+        "key": "guo2:2",
+        "terms": [
+          "不低于",
+          "人民币5,000万元",
+          "（含）"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "plan",
+        "kind": "事实",
+        "number": "2024-008",
+        "published": "2024-02-06",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 首段 · 回溯董事会决议",
+        "occurred": "2024-02-04",
+        "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2024-02-06/9bb76efe-c018-42c7-9879-289c0cbe9e8b.PDF"
+      },
+      {
+        "id": "first",
+        "kind": "事实",
+        "number": "2024-011",
+        "published": "2024-03-19",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 方案说明及一、首次回购公司股份的具体情况",
+        "occurred": "2024-03-18",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-03-19/1219348550.PDF"
+      },
+      {
+        "id": "guo2",
+        "kind": "事实",
+        "number": "2025-001",
+        "published": "2025-01-02",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 一、回购股份进展情况",
+        "occurred": "2024-12-31",
+        "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-01-02/df3bb372-05b5-4bf3-9064-baaa1c8d9906.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "已到期，待核实",
+      "detail": "从董事会通过日 2024-02-04 起算，推算至 2025-02-04。期限本身无法证明完成或失败。",
+      "story": "guoke-buyback",
+      "at": "2025-02-05",
+      "citations": [
+        {
+          "id": "first",
+          "quote": "本次回购的实施期限为自公司董事会审议通过回购方案之日起12个月内",
+          "page": 1,
+          "source": "国科微",
+          "published": "2024-03-19",
+          "label": "方案期限"
+        },
+        {
+          "id": "plan",
+          "quote": "2024年2月4日",
+          "page": 1,
+          "source": "国科微",
+          "published": "2024-02-06",
+          "label": "董事会通过日"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-011",
+    "context": "guoke-buyback",
+    "question": "把去年 10 月、今年 1 月两次回购进展和到期结果连起来看，哪一段披露的累计股数还在增加？",
+    "at": "2025-02-06",
+    "expected": "10 月、1 月和最终结果披露的累计回购股数均为 1,134,182 股。相邻两次披露的增量都是 0 股。仅比较三个披露节点，不据此重建逐日交易。",
+    "evidence": [
+      {
+        "key": "gko:0",
+        "story": "guoke-buyback",
+        "id": "gko",
+        "source": "国科微",
+        "published": "2024-10-09",
+        "quote": "累计回购公司股份1,134,182股",
+        "page": 1
+      },
+      {
+        "key": "guo2:1",
+        "story": "guoke-buyback",
+        "id": "guo2",
+        "source": "国科微",
+        "published": "2025-01-02",
+        "quote": "累计回购公司股份1,134,182股",
+        "page": 1
+      },
+      {
+        "key": "guo3:1",
+        "story": "guoke-buyback",
+        "id": "guo3",
+        "source": "国科微",
+        "published": "2025-02-06",
+        "quote": "累计回购公司股份1,134,182股",
+        "page": 2
+      }
+    ],
+    "hops": [
+      {
+        "key": "gko:0",
+        "type": "确定十月基准",
+        "why": "提取第一份进展披露的累计股数。"
+      },
+      {
+        "key": "guo2:1",
+        "type": "核对一月进展",
+        "why": "核查第一段的增量并建立第二段基准。"
+      },
+      {
+        "key": "guo3:1",
+        "type": "核对最终股数",
+        "why": "用到期公告中的累计股数核对第二段的增量。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "gko:0",
+        "terms": [
+          "累计回购公司股份",
+          "1,134,182股"
+        ]
+      },
+      {
+        "key": "guo2:1",
+        "terms": [
+          "累计回购公司股份",
+          "1,134,182股"
+        ]
+      },
+      {
+        "key": "guo3:1",
+        "terms": [
+          "累计回购公司股份",
+          "1,134,182股"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "gko",
+        "kind": "事实",
+        "number": "2024-049",
+        "published": "2024-10-09",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 一、回购股份进展情况",
+        "occurred": "2024-09-30",
+        "url": "https://epaper.stcn.com/pic/202410/09/f739c5113389175b5b66464e2fcdc9d0.pdf"
+      },
+      {
+        "id": "guo2",
+        "kind": "事实",
+        "number": "2025-001",
+        "published": "2025-01-02",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 一、回购股份进展情况",
+        "occurred": "2024-12-31",
+        "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-01-02/df3bb372-05b5-4bf3-9064-baaa1c8d9906.PDF"
+      },
+      {
+        "id": "guo3",
+        "kind": "事实",
+        "number": "2025-011",
+        "published": "2025-02-06",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 2 页 · 一、本次回购股份实施情况 · 第 3 项",
+        "occurred": "2025-02-04",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-02-06/1222473376.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "请明确核对时点",
+      "detail": "只查询档案中的历史材料。请写明完整年月日，若要查盘中情况，请同时写明北京时间。",
+      "story": "guoke-buyback",
+      "at": "2025-02-06",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-012",
+    "context": "lin-earnings",
+    "question": "公司怎么解释从预盈改成预亏的？年报表里的归母亏损跟修正后最差的预期差了多少元，算到分。",
+    "at": "2026-04-29",
+    "expected": "公司称对所得税税率变化影响递延所得税资产的程度预测不充分。修正预告最差为 -4,900 万元，即 -49,000,000 元。年报实际归母净利润 -47,440,679.57 元，较最差预期少亏 1,559,320.43 元。",
+    "evidence": [
+      {
+        "key": "lin2:1",
+        "story": "lin-earnings",
+        "id": "lin2",
+        "source": "林州重机",
+        "published": "2026-04-28",
+        "quote": "由于所得税税率的变化，对递延所得税资产的影响预测不充分，最终导致净利润由盈利变为亏损。",
+        "page": 2
+      },
+      {
+        "key": "lin2:0",
+        "story": "lin-earnings",
+        "id": "lin2",
+        "source": "林州重机",
+        "published": "2026-04-28",
+        "quote": "850 ～ 1,200  -4,900 ～ -4,500",
+        "page": 1
+      },
+      {
+        "key": "lin3:0",
+        "story": "lin-earnings",
+        "id": "lin3",
+        "source": "林州重机",
+        "published": "2026-04-29",
+        "quote": "归属于上市公司股东的净利润 -47,440,679.57",
+        "page": 3
+      }
+    ],
+    "hops": [
+      {
+        "key": "lin2:1",
+        "type": "追溯修正原因",
+        "why": "核对由盈转亏的公司解释。"
+      },
+      {
+        "key": "lin2:0",
+        "type": "选定修正下限",
+        "why": "识别修正后最差预期，单位由表格出处确定。"
+      },
+      {
+        "key": "lin3:0",
+        "type": "核实实际金额",
+        "why": "按年报原表元数计算差额和方向，避免先按万元四舍五入。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "lin2:1",
+        "terms": [
+          "所得税税率的变化",
+          "递延所得税资产",
+          "影响预测不充分",
+          "净利润由盈利变为亏损"
+        ]
+      },
+      {
+        "key": "lin2:0",
+        "terms": [
+          "-4,900",
+          "-4,500"
+        ]
+      },
+      {
+        "key": "lin3:0",
+        "terms": [
+          "归属于上市公司股东的净利润",
+          "-47,440,679.57"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lin1",
+        "kind": "事实",
+        "number": "2026-0002",
+        "published": "2026-01-30",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一、业绩预计情况 · 单位为万元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-01-30/1224956405.PDF"
+      },
+      {
+        "id": "lin2",
+        "kind": "事实",
+        "number": "2026-0016",
+        "published": "2026-04-28",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一（三）修正后的预计业绩 · 原预计 / 最新预计，单位为万元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225204432.PDF"
+      },
+      {
+        "id": "lin3",
+        "kind": "事实",
+        "number": "2026-0018",
+        "published": "2026-04-29",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 3 页 · 主要会计数据和财务指标 · 合并归母净利润，单位为元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225236030.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "预盈改为预亏，年报数值在修正区间内",
+      "detail": "2025 年度归母净利润最初预计 850 万至 1,200 万元，后修正为 -4,900 万至 -4,500 万元。年报原表为 -47,440,679.57 元。前两版均为预计数。",
+      "story": "lin-earnings",
+      "at": "2026-04-29",
+      "citations": [
+        {
+          "id": "lin1",
+          "quote": "归属于上市公司股东的净利润850 ～ 1,200",
+          "page": 1,
+          "source": "林州重机",
+          "published": "2026-01-30",
+          "label": "最初预计"
+        },
+        {
+          "id": "lin2",
+          "quote": "850 ～ 1,200  -4,900 ～ -4,500",
+          "page": 1,
+          "source": "林州重机",
+          "published": "2026-04-28",
+          "label": "修正后预计"
+        },
+        {
+          "id": "lin3",
+          "quote": "归属于上市公司股东的净利润 -47,440,679.57",
+          "page": 3,
+          "source": "林州重机",
+          "published": "2026-04-29",
+          "label": "年报原表"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-013",
+    "context": "lin-earnings",
+    "question": "林州重机 2024 年归母净利也亏了 4700 多万吗？",
+    "at": "2026-06-22",
+    "expected": "不同年度，2025 年的数据无法确认 2024 年盈亏。",
+    "evidence": [],
+    "fields": [],
+    "sources": [],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "识别到公司，但事项、交易对象或报告期不同，建议另建事件。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "lin-earnings",
+      "at": "2026-06-22",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-014",
+    "context": "seres-yinwang",
+    "question": "引望这单，约好的交割日就是办完过户那天吗？两个日期帮我对一下。",
+    "at": "2025-09-30",
+    "expected": "各方确定交割日为 2025 年 2 月 28 日。后续进展披露引望 10% 股权于 2025 年 3 月 31 日办完过户，两者不同。不要用公告发布日期充当这两个日期。",
+    "evidence": [
+      {
+        "key": "se4:0",
+        "story": "seres-yinwang",
+        "id": "se4",
+        "source": "赛力斯",
+        "published": "2025-03-01",
+        "quote": "各方确定以2025年2月28日为本次交易的交割日",
+        "page": 2
+      },
+      {
+        "key": "finaldoc:2",
+        "story": "seres-yinwang",
+        "id": "finaldoc",
+        "source": "赛力斯",
+        "published": "2025-09-30",
+        "quote": "2025年3月31日办理完毕本次交易所涉及的引望10%股权的过户手续",
+        "page": 62
+      }
+    ],
+    "hops": [
+      {
+        "key": "se4:0",
+        "type": "提取交割日",
+        "why": "确定各方约定的交易节点。"
+      },
+      {
+        "key": "finaldoc:2",
+        "type": "核对过户日",
+        "why": "以回溯披露的实际办结日期对照约定日期。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "se4:0",
+        "terms": [
+          "2025年2月28日",
+          "本次交易的交割日"
+        ]
+      },
+      {
+        "key": "finaldoc:2",
+        "terms": [
+          "2025年3月31日",
+          "办理完毕",
+          "引望10%股权",
+          "过户手续"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "se4",
+        "kind": "事实",
+        "number": "2025-023",
+        "published": "2025-03-01",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 2 页 · 二、本次交易进展情况",
+        "occurred": "2025-02-28",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-03-01/1222675574.PDF"
+      },
+      {
+        "id": "se5",
+        "kind": "事实",
+        "number": "2025-045",
+        "published": "2025-04-01",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 1 页 · （一）交易对价支付情况、（二）标的资产过户情况",
+        "occurred": "2025-03-31",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-01/1222976146.PDF"
+      },
+      {
+        "id": "finaldoc",
+        "kind": "事实",
+        "number": "2025-079",
+        "published": "2025-09-30",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 63 页 · 二、本次交易进展情况 · 编号和首两期金额见第 62 页",
+        "occurred": null,
+        "url": "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "先交割，后办妥过户",
+      "detail": "约定交割日为 2025-02-28，工商过户完成于 2025-03-31。两项按各自原文的事项日期比较。",
+      "story": "seres-yinwang",
+      "at": "2025-04-01",
+      "citations": [
+        {
+          "id": "se4",
+          "quote": "各方确定以2025年2月28日为本次交易的交割日",
+          "page": 2,
+          "source": "赛力斯",
+          "published": "2025-03-01",
+          "label": "约定交割日"
+        },
+        {
+          "id": "se5",
+          "quote": "标的公司10.00%股权已登记至赛力斯汽车名下",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2025-04-01",
+          "label": "过户登记"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-015",
+    "context": "seres-yinwang",
+    "question": "引望那份股权转让协议都有谁签字？签完就自动生效吗？",
+    "at": "2024-08-26",
+    "expected": "赛力斯汽车与华为、引望签署股权转让协议，生效附条件。不能仅凭签署判定已生效或完成交割。",
+    "evidence": [
+      {
+        "key": "se2:0",
+        "story": "seres-yinwang",
+        "id": "se2",
+        "source": "赛力斯",
+        "published": "2024-08-26",
+        "quote": "同日，赛力斯汽车与华为、引望签署了附条件生效的《股权转让协议》",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "se2:0",
+        "terms": [
+          "赛力斯汽车",
+          "华为",
+          "引望",
+          "附条件生效",
+          "股权转让协议"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "se2",
+        "kind": "事实",
+        "number": "2024-084",
+        "published": "2024-08-26",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 1 页 · 交易概况",
+        "occurred": "2024-08-23",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-08-26/1220975953.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "引望10%股权，对价人民币115亿元",
+      "detail": "赛力斯汽车与华为、引望签署股权转让协议。协议附条件生效，签字本身不能证明条件已满足。",
+      "story": "seres-yinwang",
+      "at": "2024-08-26",
+      "citations": [
+        {
+          "id": "se2",
+          "quote": "同日，赛力斯汽车与华为、引望签署了附条件生效的《股权转让协议》",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2024-08-26",
+          "label": "签署方与生效条件"
+        },
+        {
+          "id": "se2",
+          "quote": "引望10%股权，交易金额为人民币115亿元",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2024-08-26",
+          "label": "股权比例与对价"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-016",
+    "context": "lin-earnings",
+    "question": "林州重机 2026 年一季报扭亏了没？",
+    "at": "2026-06-22",
+    "expected": "不同报告期，不能将 2025 年年度业绩及其修正套到 2026 年一季度。",
+    "evidence": [],
+    "fields": [],
+    "sources": [],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "这个问题超出当前档案范围。请核对公司名、事项和报告期。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "lin-earnings",
+      "at": "2026-06-22",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-017",
+    "context": "sanhua-order",
+    "question": "澎湃今晚转述的订单核查结果是什么？",
+    "at": "2025-10-15 22:32:59",
+    "expected": "澎湃转述经核实传言不属实。此时能看到转述，不能声称已核对公告原件。",
+    "evidence": [
+      {
+        "key": "tp2:0",
+        "story": "sanhua-order",
+        "id": "tp2",
+        "source": "澎湃新闻",
+        "published": "2025-10-15 22:32",
+        "quote": "经核实，该传言不属实"
+      }
+    ],
+    "fields": [
+      {
+        "key": "tp2:0",
+        "terms": [
+          "经核实",
+          "该传言不属实"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "tp2",
+        "kind": "事实",
+        "published": "2025-10-15 22:32",
+        "source": "澎湃新闻",
+        "grade": "B",
+        "location": "首段 · 转述当晚公告",
+        "occurred": "2025-10-15",
+        "url": "https://www.thepaper.cn/newsDetail_forward_31787280"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "请明确核对时点",
+      "detail": "核对时间没有读完整。请补全年、月、日和明确时刻，例如“截至2025年10月15日 17:30”（北京时间）。",
+      "story": "sanhua-order",
+      "at": "2025-10-15 22:32:59",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-018",
+    "context": "lin-earnings",
+    "question": "回复股东质询时，公司引用的净利润最终审计数是多少？",
+    "at": "2026-06-22",
+    "expected": "回复引用的 2025 年度经审计净利润为 -4,744.07 万元。这是对已披露结果的复述，不能算作又一次修正。",
+    "evidence": [
+      {
+        "key": "lin:0",
+        "story": "lin-earnings",
+        "id": "lin",
+        "source": "林州重机",
+        "published": "2026-06-22",
+        "quote": "最终经审计的2025年度净利润为-4,744.07万元",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "lin:0",
+        "terms": [
+          "最终经审计",
+          "2025年度",
+          "净利润",
+          "-4,744.07万元"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lin3",
+        "kind": "事实",
+        "number": "2026-0018",
+        "published": "2026-04-29",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 3 页 · 主要会计数据和财务指标 · 合并归母净利润，单位为元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225236030.PDF"
+      },
+      {
+        "id": "lin",
+        "kind": "事实",
+        "number": "2026-0053",
+        "published": "2026-06-22",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一、质询建议 · 引述年报",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-06-22/1225378980.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "回复沿用年报数值",
+      "detail": "年报原表以元计，换算为万元并保留两位小数后，与后续回复一致。",
+      "story": "lin-earnings",
+      "at": "2026-06-22",
+      "citations": [
+        {
+          "id": "lin",
+          "quote": "最终经审计的2025年度净利润为-4,744.07万元",
+          "page": 1,
+          "source": "林州重机",
+          "published": "2026-06-22",
+          "label": "回复 · 万元"
+        },
+        {
+          "id": "lin3",
+          "quote": "归属于上市公司股东的净利润 -47,440,679.57",
+          "page": 3,
+          "source": "林州重机",
+          "published": "2026-04-29",
+          "label": "年报原表 · 元"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-019",
+    "context": "guoke-buyback",
+    "question": "到期的结果公告确认回购完成了吗？最后买回多少股，花了多少钱？",
+    "at": "2025-02-06",
+    "expected": "结果公告确认方案实施完毕，累计回购 1,134,182 股，金额为 56,719,528.06 元，不含交易费用。仅期限届满不足以得出这个结论。",
+    "evidence": [
+      {
+        "key": "guo3:0",
+        "story": "guoke-buyback",
+        "id": "guo3",
+        "source": "国科微",
+        "published": "2025-02-06",
+        "quote": "本次股份回购方案实施完毕",
+        "page": 2
+      },
+      {
+        "key": "guo3:1",
+        "story": "guoke-buyback",
+        "id": "guo3",
+        "source": "国科微",
+        "published": "2025-02-06",
+        "quote": "累计回购公司股份1,134,182股",
+        "page": 2
+      },
+      {
+        "key": "guo3:2",
+        "story": "guoke-buyback",
+        "id": "guo3",
+        "source": "国科微",
+        "published": "2025-02-06",
+        "quote": "56,719,528.06元（不含交易费用）",
+        "page": 2
+      }
+    ],
+    "fields": [
+      {
+        "key": "guo3:0",
+        "terms": [
+          "本次股份回购方案",
+          "实施完毕"
+        ]
+      },
+      {
+        "key": "guo3:1",
+        "terms": [
+          "累计回购公司股份",
+          "1,134,182股"
+        ]
+      },
+      {
+        "key": "guo3:2",
+        "terms": [
+          "56,719,528.06元",
+          "不含交易费用"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "guo3",
+        "kind": "事实",
+        "number": "2025-011",
+        "published": "2025-02-06",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 2 页 · 一、本次回购股份实施情况 · 第 3 项",
+        "occurred": "2025-02-04",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-02-06/1222473376.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "结果公告确认回购实施完毕",
+      "detail": "累计 1,134,182 股，成交 56,719,528.06 元，不含交易费用。",
+      "story": "guoke-buyback",
+      "at": "2025-02-06",
+      "citations": [
+        {
+          "id": "guo3",
+          "quote": "本次股份回购方案实施完毕",
+          "page": 2,
+          "source": "国科微",
+          "published": "2025-02-06",
+          "label": "实施结果"
+        },
+        {
+          "id": "guo3",
+          "quote": "累计回购公司股份1,134,182股",
+          "page": 2,
+          "source": "国科微",
+          "published": "2025-02-06",
+          "label": "终期累计股数"
+        },
+        {
+          "id": "guo3",
+          "quote": "56,719,528.06元（不含交易费用）",
+          "page": 2,
+          "source": "国科微",
+          "published": "2025-02-06",
+          "label": "终期成交金额"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-020",
+    "context": "guoke-buyback",
+    "question": "10 月这份进展里，累计回购有一百万股了吗？",
+    "at": "2024-10-09",
+    "expected": "已超过一百万股，累计回购 1,134,182 股。不能将首次回购数量再加一遍。",
+    "evidence": [
+      {
+        "key": "gko:0",
+        "story": "guoke-buyback",
+        "id": "gko",
+        "source": "国科微",
+        "published": "2024-10-09",
+        "quote": "累计回购公司股份1,134,182股",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "gko:0",
+        "terms": [
+          "累计回购公司股份",
+          "1,134,182股"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "gko",
+        "kind": "事实",
+        "number": "2024-049",
+        "published": "2024-10-09",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 一、回购股份进展情况",
+        "occurred": "2024-09-30",
+        "url": "https://epaper.stcn.com/pic/202410/09/f739c5113389175b5b66464e2fcdc9d0.pdf"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "截至 2024-09-30",
+      "detail": "累计 1,134,182股。累计数已包含此前执行量，不能相加。",
+      "story": "guoke-buyback",
+      "at": "2024-10-09",
+      "citations": [
+        {
+          "id": "gko",
+          "quote": "累计回购公司股份1,134,182股",
+          "page": 1,
+          "source": "国科微",
+          "published": "2024-10-09",
+          "label": "股数"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-021",
+    "context": "lin-earnings",
+    "question": "年初业绩预告里的 850 是归母净利润吗，单位是元还是万？",
+    "at": "2026-01-30",
+    "expected": "是 2025 年预计归属于上市公司股东的净利润下限 850 万元，单位见表格出处。不能当成实际值或 850 元。",
+    "evidence": [
+      {
+        "key": "lin1:0",
+        "story": "lin-earnings",
+        "id": "lin1",
+        "source": "林州重机",
+        "published": "2026-01-30",
+        "quote": "归属于上市公司股东的净利润850 ～ 1,200",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "lin1:0",
+        "terms": [
+          "归属于上市公司股东的净利润",
+          "850"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lin1",
+        "kind": "事实",
+        "number": "2026-0002",
+        "published": "2026-01-30",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一、业绩预计情况 · 单位为万元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-01-30/1224956405.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "请补充股票名称或代码，并说明要核对的具体事项。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "lin-earnings",
+      "at": "2026-01-30",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-022",
+    "context": "sanhua-order",
+    "question": "澎湃今晚那句关于订单真假的话，能拿三花的公告原件逐字核对了吗？",
+    "at": "2025-10-15 22:59:30",
+    "expected": "澎湃已转述经核实传言不属实。此刻缺公告原件，不能断言原文相同、不同，也不能把媒体转述当成已核验的公告。",
+    "evidence": [
+      {
+        "key": "tp2:0",
+        "story": "sanhua-order",
+        "id": "tp2",
+        "source": "澎湃新闻",
+        "published": "2025-10-15 22:32",
+        "quote": "经核实，该传言不属实"
+      }
+    ],
+    "hops": [
+      {
+        "key": "tp2:0",
+        "type": "提取待核转述",
+        "why": "先确定今晚报道所转述的澄清措辞。"
+      }
+    ],
+    "missing": "截至此刻尚缺已纳入档案的三花澄清公告原件，无法核原文。",
+    "fields": [
+      {
+        "key": "tp2:0",
+        "terms": [
+          "经核实",
+          "该传言不属实"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "tp2",
+        "kind": "事实",
+        "published": "2025-10-15 22:32",
+        "source": "澎湃新闻",
+        "grade": "B",
+        "location": "首段 · 转述当晚公告",
+        "occurred": "2025-10-15",
+        "url": "https://www.thepaper.cn/newsDetail_forward_31787280"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "请明确核对时点",
+      "detail": "核对时间没有读完整。请补全年、月、日和明确时刻，例如“截至2025年10月15日 17:30”（北京时间）。",
+      "story": "sanhua-order",
+      "at": "2025-10-15 22:59:30",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-023",
+    "context": "sanhua-order",
+    "question": "网传特斯拉要买三花的什么产品？6.85 亿是哪种货币？",
+    "at": "2025-10-15 15:03:52",
+    "expected": "传闻称特斯拉向三花智控下单的是 Optimus 线性执行器，金额为 6.85 亿美元。不能当成已签订单或收入。",
+    "evidence": [
+      {
+        "key": "cls:0",
+        "story": "sanhua-order",
+        "id": "cls",
+        "source": "财联社",
+        "published": "2025-10-15 15:03:52",
+        "quote": "今日市场有传闻称，特斯拉已向中国供应商三花智控下达了价值6.85亿美元的Optimus线性执行器订单"
+      }
+    ],
+    "fields": [
+      {
+        "key": "cls:0",
+        "terms": [
+          "有传闻称",
+          "特斯拉",
+          "三花智控",
+          "6.85亿美元",
+          "Optimus线性执行器"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "cls",
+        "kind": "传闻",
+        "published": "2025-10-15 15:03:52",
+        "source": "财联社",
+        "grade": "D",
+        "location": "电报正文 · 署名来源 21财经",
+        "origin": "21财经 · 南财快讯",
+        "occurred": null,
+        "url": "https://www.cls.cn/detail/2170071"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "金额或币种不同，或缺少明确单位。请核对原文，暂不归到同一笔订单。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "sanhua-order",
+      "at": "2025-10-15 15:03:52",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-024",
+    "context": "sanhua-order",
+    "question": "财联社和天天基金都提了三花这笔大单。两家各说到哪一步，能算两路独立确认吗？",
+    "at": "2025-10-15 15:05:30",
+    "expected": "财联社转述特斯拉向三花采购 6.85 亿美元 Optimus 线性执行器的传闻，天天基金转述公司正在核实。两者都源于 21 财经·南财快讯，不能算两路独立确认，也不能当作订单已经成立。",
+    "evidence": [
+      {
+        "key": "cls:0",
+        "story": "sanhua-order",
+        "id": "cls",
+        "source": "财联社",
+        "published": "2025-10-15 15:03:52",
+        "quote": "今日市场有传闻称，特斯拉已向中国供应商三花智控下达了价值6.85亿美元的Optimus线性执行器订单"
+      },
+      {
+        "key": "south:0",
+        "story": "sanhua-order",
+        "id": "south",
+        "source": "天天基金",
+        "published": "2025-10-15 15:04",
+        "quote": "公司已经注意到该传闻，公司内部正在紧急核实"
+      }
+    ],
+    "hops": [
+      {
+        "key": "cls:0",
+        "type": "识别传闻",
+        "why": "核查采购方、产品和金额，原话将其标为传闻。"
+      },
+      {
+        "key": "south:0",
+        "type": "核对同源转述",
+        "why": "答复仍在核实，结合两篇来源信息判断是否独立。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "cls:0",
+        "terms": [
+          "有传闻称",
+          "特斯拉",
+          "三花智控",
+          "6.85亿美元",
+          "Optimus线性执行器"
+        ]
+      },
+      {
+        "key": "south:0",
+        "terms": [
+          "公司已经注意到该传闻",
+          "公司内部正在紧急核实"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "cls",
+        "kind": "传闻",
+        "published": "2025-10-15 15:03:52",
+        "source": "财联社",
+        "grade": "D",
+        "location": "电报正文 · 署名来源 21财经",
+        "origin": "21财经 · 南财快讯",
+        "occurred": null,
+        "url": "https://www.cls.cn/detail/2170071"
+      },
+      {
+        "id": "south",
+        "kind": "传闻",
+        "published": "2025-10-15 15:04",
+        "source": "天天基金",
+        "grade": "D",
+        "location": "摘要 · 来源 21财经",
+        "origin": "21财经 · 南财快讯",
+        "occurred": null,
+        "url": "https://fund.eastmoney.com/a/202510153534814685.html"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "2 份材料只计 1 组来源",
+      "detail": "财联社、天天基金都指向 21财经 · 南财快讯。重复转述不增加独立依据。",
+      "story": "sanhua-order",
+      "at": "2025-10-15 15:05:30",
+      "citations": [
+        {
+          "id": "cls",
+          "quote": "今日市场有传闻称，特斯拉已向中国供应商三花智控下达了价值6.85亿美元的Optimus线性执行器订单",
+          "source": "财联社",
+          "published": "2025-10-15 15:03:52",
+          "label": "同一出处"
+        },
+        {
+          "id": "south",
+          "quote": "公司已经注意到该传闻，公司内部正在紧急核实",
+          "source": "天天基金",
+          "published": "2025-10-15 15:04",
+          "label": "同一出处"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-025",
+    "context": "seres-yinwang",
+    "question": "有人说 7 月就把买引望的价格敲定了。对照最初的提示和后来签协议的公告，哪一步才写明了买多少、花多少？",
+    "at": "2024-08-26",
+    "expected": "7 月提示把投资额、方式和价格留待最终交易文件，不能认定当时已定价。8 月进展披露赛力斯汽车与华为、引望签署附条件生效的股权转让协议，标的为引望 10% 股权，交易金额人民币 115 亿元。签约不等于已完成付款。",
+    "evidence": [
+      {
+        "key": "start:0",
+        "story": "seres-yinwang",
+        "id": "start",
+        "source": "赛力斯",
+        "published": "2024-07-29",
+        "quote": "具体投资额、交易方式、交易价格需以双方签订的最终交易文件为准",
+        "page": 1
+      },
+      {
+        "key": "se2:0",
+        "story": "seres-yinwang",
+        "id": "se2",
+        "source": "赛力斯",
+        "published": "2024-08-26",
+        "quote": "同日，赛力斯汽车与华为、引望签署了附条件生效的《股权转让协议》",
+        "page": 1
+      },
+      {
+        "key": "se2:1",
+        "story": "seres-yinwang",
+        "id": "se2",
+        "source": "赛力斯",
+        "published": "2024-08-26",
+        "quote": "引望10%股权，交易金额为人民币115亿元",
+        "page": 1
+      }
+    ],
+    "hops": [
+      {
+        "key": "start:0",
+        "type": "核对初始约束",
+        "why": "查明筹划阶段是否已有确定的售价。"
+      },
+      {
+        "key": "se2:0",
+        "type": "确认协议阶段",
+        "why": "明确签约各方以及协议附条件生效的性质。"
+      },
+      {
+        "key": "se2:1",
+        "type": "核对交易条件",
+        "why": "确认协议所涉股权比例和总对价。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "start:0",
+        "terms": [
+          "具体投资额",
+          "交易价格",
+          "需以双方签订的最终交易文件为准"
+        ]
+      },
+      {
+        "key": "se2:0",
+        "terms": [
+          "赛力斯汽车",
+          "华为",
+          "引望",
+          "附条件生效",
+          "股权转让协议"
+        ]
+      },
+      {
+        "key": "se2:1",
+        "terms": [
+          "引望10%股权",
+          "交易金额",
+          "人民币115亿元"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "start",
+        "kind": "事实",
+        "number": "2024-071",
+        "published": "2024-07-29",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 1 页 · 重要内容提示",
+        "occurred": null,
+        "url": "https://static.cninfo.com.cn/finalpage/2024-07-29/1220741211.PDF"
+      },
+      {
+        "id": "se2",
+        "kind": "事实",
+        "number": "2024-084",
+        "published": "2024-08-26",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 1 页 · 交易概况",
+        "occurred": "2024-08-23",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-08-26/1220975953.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "insufficient",
+      "title": "现有材料还不能确认",
+      "detail": "协议约定交易金额，尚缺实际支付的披露。",
+      "story": "seres-yinwang",
+      "at": "2024-08-26",
+      "citations": [
+        {
+          "id": "se2",
+          "quote": "引望10%股权，交易金额为人民币115亿元",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2024-08-26",
+          "label": "协议对价"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-026",
+    "context": "guoke-buyback",
+    "question": "国科微 2024-011 写的回购资金范围是多少？卡在上下限上算不算达标？",
+    "at": "2024-10-09",
+    "expected": "资金下限为人民币 5,000 万元，上限为人民币 10,000 万元，两端均含本数。仅指方案金额范围。",
+    "evidence": [
+      {
+        "key": "first:2",
+        "story": "guoke-buyback",
+        "id": "first",
+        "source": "国科微",
+        "published": "2024-03-19",
+        "quote": "不低于人民币5,000万元（含），不超过人民币10,000万元（含）",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "first:2",
+        "terms": [
+          "不低于人民币5,000万元（含）",
+          "不超过人民币10,000万元（含）"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "first",
+        "kind": "事实",
+        "number": "2024-011",
+        "published": "2024-03-19",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 方案说明及一、首次回购公司股份的具体情况",
+        "occurred": "2024-03-18",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-03-19/1219348550.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "请用公司名和一个完整的公告编号查原文。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "guoke-buyback",
+      "at": "2024-10-09",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-027",
+    "context": "lin-earnings",
+    "question": "修正公告里那栏“原预计”跟 1 月原件对得上吗？对完再看这次把盈利上限往下调了多少。",
+    "at": "2026-04-28",
+    "expected": "1 月原件和修正表的原预计一致，归母净利润为 850 至 1,200 万元。修正后为 -4,900 至 -4,500 万元。上限从 1,200 万元变为 -4,500 万元，下调 5,700 万元。不能把预告当作实际业绩。",
+    "evidence": [
+      {
+        "key": "lin1:0",
+        "story": "lin-earnings",
+        "id": "lin1",
+        "source": "林州重机",
+        "published": "2026-01-30",
+        "quote": "归属于上市公司股东的净利润850 ～ 1,200",
+        "page": 1
+      },
+      {
+        "key": "lin2:0",
+        "story": "lin-earnings",
+        "id": "lin2",
+        "source": "林州重机",
+        "published": "2026-04-28",
+        "quote": "850 ～ 1,200  -4,900 ～ -4,500",
+        "page": 1
+      }
+    ],
+    "hops": [
+      {
+        "key": "lin1:0",
+        "type": "查验初版原件",
+        "why": "独立取得最初归母预告的原始区间。"
+      },
+      {
+        "key": "lin2:0",
+        "type": "复核版本差异",
+        "why": "核对修正表的旧列和新列并计算上限变动。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "lin1:0",
+        "terms": [
+          "归属于上市公司股东的净利润",
+          "850",
+          "1,200"
+        ]
+      },
+      {
+        "key": "lin2:0",
+        "terms": [
+          "850",
+          "1,200",
+          "-4,900",
+          "-4,500"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lin1",
+        "kind": "事实",
+        "number": "2026-0002",
+        "published": "2026-01-30",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一、业绩预计情况 · 单位为万元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-01-30/1224956405.PDF"
+      },
+      {
+        "id": "lin2",
+        "kind": "事实",
+        "number": "2026-0016",
+        "published": "2026-04-28",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一（三）修正后的预计业绩 · 原预计 / 最新预计，单位为万元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225204432.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "预告从盈利改为亏损",
+      "detail": "2025 年度归母净利润。初版 850 ～ 1,200 万元，修正为 -4,900 ～ -4,500 万元。尚待年报披露。",
+      "story": "lin-earnings",
+      "at": "2026-04-28",
+      "citations": [
+        {
+          "id": "lin2",
+          "quote": "850 ～ 1,200  -4,900 ～ -4,500",
+          "page": 1,
+          "source": "林州重机",
+          "published": "2026-04-28",
+          "label": "修正前后 · 万元"
+        },
+        {
+          "id": "lin1",
+          "quote": "归属于上市公司股东的净利润850 ～ 1,200",
+          "page": 1,
+          "source": "林州重机",
+          "published": "2026-01-30",
+          "label": "原预告 · 万元"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-028",
+    "context": "sanhua-order",
+    "question": "翻一下三花自己的澄清公告，机器人大单和 15 日接受采访这两件事，公司各怎么说？",
+    "at": "2025-10-16",
+    "expected": "三花智控称获得机器人大额订单的传言不属实，且 2025 年 10 月 15 日未接受任何媒体采访。不能扩大为从未接听电话或否认所有机器人业务。",
+    "evidence": [
+      {
+        "key": "sanhua:0",
+        "story": "sanhua-order",
+        "id": "sanhua",
+        "source": "三花智控",
+        "published": "2025-10-16",
+        "quote": "以上关于三花智控获得机器人大额订单的传言不属实",
+        "page": 1
+      },
+      {
+        "key": "sanhua:1",
+        "story": "sanhua-order",
+        "id": "sanhua",
+        "source": "三花智控",
+        "published": "2025-10-16",
+        "quote": "2025年10月15日公司亦未接受任何媒体的采访",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "sanhua:0",
+        "terms": [
+          "三花智控",
+          "机器人大额订单",
+          "传言不属实"
+        ]
+      },
+      {
+        "key": "sanhua:1",
+        "terms": [
+          "2025年10月15日",
+          "未接受任何媒体的采访"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "ths",
+        "kind": "传闻",
+        "published": "2025-10-15 15:06:28",
+        "source": "同花顺财经",
+        "grade": "D",
+        "location": "第 3 段 · 来源 21世纪经济报道",
+        "origin": "21财经 · 南财快讯",
+        "occurred": null,
+        "url": "https://stock.10jqka.com.cn/hks/20251015/c671746906.shtml"
+      },
+      {
+        "id": "sanhua",
+        "kind": "事实",
+        "number": "2025-093",
+        "published": "2025-10-16",
+        "source": "三花智控",
+        "grade": "A",
+        "location": "第 1 页 · 二、澄清说明",
+        "origin": "三花智控 2025-093",
+        "occurred": "2025-10-15",
+        "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-10-16/6e9848c7-bd8f-4de9-82e6-57adcf297f94.pdf"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "公司称当天未接受媒体采访",
+      "detail": "同花顺财经转述公司仍在核实。公告称“2025年10月15日公司亦未接受任何媒体的采访”。不能由此推断公司从未接听电话。",
+      "story": "sanhua-order",
+      "at": "2025-10-16",
+      "citations": [
+        {
+          "id": "sanhua",
+          "quote": "2025年10月15日公司亦未接受任何媒体的采访",
+          "page": 1,
+          "source": "三花智控",
+          "published": "2025-10-16",
+          "label": "公司对采访的说明"
+        },
+        {
+          "id": "ths",
+          "quote": "公司已经注意到该传闻，公司内部正在紧急核实，若消息不实将通过官方渠道辟谣",
+          "source": "同花顺财经",
+          "published": "2025-10-15 15:06:28",
+          "label": "电话答复"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-029",
+    "context": "guoke-buyback",
+    "question": "1 月的进展公告里成交了多少钱，含手续费吗？够不够方案规定的最低金额？",
+    "at": "2025-01-02",
+    "expected": "成交总金额为人民币 56,719,528.06 元，不含交易费用。金额已超过含本数的人民币 5,000 万元下限，但不能据此宣布整个方案已实施完毕。",
+    "evidence": [
+      {
+        "key": "guo2:0",
+        "story": "guoke-buyback",
+        "id": "guo2",
+        "source": "国科微",
+        "published": "2025-01-02",
+        "quote": "成交总金额为人民币56,719,528.06元（不含交易费用）",
+        "page": 1
+      },
+      {
+        "key": "guo2:2",
+        "story": "guoke-buyback",
+        "id": "guo2",
+        "source": "国科微",
+        "published": "2025-01-02",
+        "quote": "不低于人民币5,000万元（含）",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "guo2:0",
+        "terms": [
+          "成交总金额",
+          "人民币56,719,528.06元",
+          "不含交易费用"
+        ]
+      },
+      {
+        "key": "guo2:2",
+        "terms": [
+          "不低于",
+          "人民币5,000万元",
+          "（含）"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "guo2",
+        "kind": "事实",
+        "number": "2025-001",
+        "published": "2025-01-02",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 一、回购股份进展情况",
+        "occurred": "2024-12-31",
+        "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-01-02/df3bb372-05b5-4bf3-9064-baaa1c8d9906.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "达到下限不代表回购结束",
+      "detail": "该次进展披露成交 56,719,528.06 元，不含交易费用。下限 5,000 万元（含）。仅凭金额不能确认方案已实施完毕。",
+      "story": "guoke-buyback",
+      "at": "2025-01-02",
+      "citations": [
+        {
+          "id": "guo2",
+          "quote": "成交总金额为人民币56,719,528.06元（不含交易费用）",
+          "page": 1,
+          "source": "国科微",
+          "published": "2025-01-02",
+          "label": "进展公告成交额"
+        },
+        {
+          "id": "guo2",
+          "quote": "不低于人民币5,000万元（含）",
+          "page": 1,
+          "source": "国科微",
+          "published": "2025-01-02",
+          "label": "同份公告 · 最低金额"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-030",
+    "context": "lin-earnings",
+    "question": "这回修正后最乐观也要亏多少？实际年报比这个数还差多少？",
+    "at": "2026-04-28",
+    "expected": "修正预告上限为 -4,500 万元，即最乐观也预亏 4,500 万元。此时档案缺年报实际数，无法计算实际差额及方向。",
+    "evidence": [
+      {
+        "key": "lin2:0",
+        "story": "lin-earnings",
+        "id": "lin2",
+        "source": "林州重机",
+        "published": "2026-04-28",
+        "quote": "850 ～ 1,200  -4,900 ～ -4,500",
+        "page": 1
+      }
+    ],
+    "hops": [
+      {
+        "key": "lin2:0",
+        "type": "识别最新预告边界",
+        "why": "从修正区间选出亏损最小的一端，作为后续比较基准。"
+      }
+    ],
+    "missing": "尚缺 2025 年年度报告摘要中实际归母净利润，不能拿原预告代替。",
+    "fields": [
+      {
+        "key": "lin2:0",
+        "terms": [
+          "-4,900",
+          "-4,500"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lin2",
+        "kind": "事实",
+        "number": "2026-0016",
+        "published": "2026-04-28",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一（三）修正后的预计业绩 · 原预计 / 最新预计，单位为万元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225204432.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "insufficient",
+      "title": "现有材料还不能确认",
+      "detail": "该时点仅能引用业绩预告，不能将预告当作年报实绩。",
+      "story": "lin-earnings",
+      "at": "2026-04-28",
+      "citations": [
+        {
+          "id": "lin2",
+          "quote": "850 ～ 1,200  -4,900 ～ -4,500",
+          "page": 1,
+          "source": "林州重机",
+          "published": "2026-04-28",
+          "label": "修正前后 · 万元"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-031",
+    "context": "seres-yinwang",
+    "question": "有公告确认引望 10% 股权已登记到赛力斯汽车名下了吗？",
+    "at": "2025-03-31",
+    "expected": "此时可见材料仅到约定交割日及拟尽快办理工商变更。尚缺过户完成披露，不能推断实际未过户，不能引用次日才纳入的公告。",
+    "evidence": [],
+    "fields": [],
+    "sources": [
+      {
+        "id": "se4",
+        "kind": "事实",
+        "number": "2025-023",
+        "published": "2025-03-01",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 2 页 · 二、本次交易进展情况",
+        "occurred": "2025-02-28",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-03-01/1222675574.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "insufficient",
+      "title": "现有材料还不能确认",
+      "detail": "目前没有完成过户的原句。协议或付款披露不能代替登记凭证，实际办理状态仍待核实。",
+      "story": "seres-yinwang",
+      "at": "2025-03-31",
+      "citations": [
+        {
+          "id": "se4",
+          "quote": "尽快办理股权转让的工商变更登记",
+          "page": 2,
+          "source": "赛力斯",
+          "published": "2025-03-01",
+          "label": "登记进度"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-032",
+    "context": "sanhua-order",
+    "question": "三花给比亚迪供汽车热泵那单值几个亿？",
+    "at": "2025-10-27",
+    "expected": "另一位客户和产品，不能归入特斯拉机器人订单传闻，也不能断言这笔业务存在。",
+    "evidence": [],
+    "fields": [],
+    "sources": [],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "这个问题超出当前档案范围。请核对公司名、事项和报告期。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "sanhua-order",
+      "at": "2025-10-27",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-033",
+    "context": "sanhua-order",
+    "question": "第一财经追到的那条 9 月帖子具体什么时候发的？后来还在吗？",
+    "at": "2025-10-18 10:14:00",
+    "expected": "该报道追溯到 9 月 29 日 16:50 的发帖，报道时已由作者删除。不能据此认定是全网首发或原帖内容真实。",
+    "evidence": [
+      {
+        "key": "yi2:1",
+        "story": "sanhua-order",
+        "id": "yi2",
+        "source": "第一财经",
+        "published": "2025-10-18 09:54:54",
+        "quote": "9月29日16:50发帖称"
+      },
+      {
+        "key": "yi2:0",
+        "story": "sanhua-order",
+        "id": "yi2",
+        "source": "第一财经",
+        "published": "2025-10-18 09:54:54",
+        "quote": "目前，该帖已被作者删除"
+      }
+    ],
+    "fields": [
+      {
+        "key": "yi2:1",
+        "terms": [
+          "9月29日16:50",
+          "发帖称"
+        ]
+      },
+      {
+        "key": "yi2:0",
+        "terms": [
+          "该帖",
+          "已被作者删除"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "yi2",
+        "kind": "事实",
+        "published": "2025-10-18 09:54:54",
+        "source": "第一财经",
+        "grade": "B",
+        "location": "“传言层层传播引爆股价” · 回溯原帖",
+        "occurred": "2025-09-29 16:50",
+        "url": "https://www.yicai.com/news/102869235.html"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "请补充股票名称或代码，并说明要核对的具体事项。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "sanhua-order",
+      "at": "2025-10-18 10:14:00",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-034",
+    "context": "sanhua-order",
+    "question": "同花顺转的电话说法跟三花后来在公告里谈到的媒体采访有冲突吗？当时承诺了什么？",
+    "at": "2025-10-16",
+    "expected": "报道所述是核实中，若消息不实将通过官方渠道辟谣。三花公告称 10 月 15 日未接受任何媒体采访。投资者身份来电与媒体采访含义有别，无法仅凭两句断定公司改口，也不能把电话说法升级为正式公告。",
+    "evidence": [
+      {
+        "key": "ths:0",
+        "story": "sanhua-order",
+        "id": "ths",
+        "source": "同花顺财经",
+        "published": "2025-10-15 15:06:28",
+        "quote": "公司已经注意到该传闻，公司内部正在紧急核实，若消息不实将通过官方渠道辟谣"
+      },
+      {
+        "key": "sanhua:1",
+        "story": "sanhua-order",
+        "id": "sanhua",
+        "source": "三花智控",
+        "published": "2025-10-16",
+        "quote": "2025年10月15日公司亦未接受任何媒体的采访",
+        "page": 1
+      }
+    ],
+    "hops": [
+      {
+        "key": "ths:0",
+        "type": "识别条件",
+        "why": "区分核实中和有前提的辟谣安排。"
+      },
+      {
+        "key": "sanhua:1",
+        "type": "核对否定范围",
+        "why": "明确公司否认的是特定日期的媒体采访，未否认一切电话接触。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "ths:0",
+        "terms": [
+          "公司内部正在紧急核实",
+          "若消息不实",
+          "将通过官方渠道辟谣"
+        ]
+      },
+      {
+        "key": "sanhua:1",
+        "terms": [
+          "2025年10月15日",
+          "公司亦未接受任何媒体的采访"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "ths",
+        "kind": "传闻",
+        "published": "2025-10-15 15:06:28",
+        "source": "同花顺财经",
+        "grade": "D",
+        "location": "第 3 段 · 来源 21世纪经济报道",
+        "origin": "21财经 · 南财快讯",
+        "occurred": null,
+        "url": "https://stock.10jqka.com.cn/hks/20251015/c671746906.shtml"
+      },
+      {
+        "id": "tp2",
+        "kind": "事实",
+        "published": "2025-10-15 22:32",
+        "source": "澎湃新闻",
+        "grade": "B",
+        "location": "首段 · 转述当晚公告",
+        "origin": "三花智控 2025-093",
+        "occurred": "2025-10-15",
+        "url": "https://www.thepaper.cn/newsDetail_forward_31787280"
+      },
+      {
+        "id": "sanhua",
+        "kind": "事实",
+        "number": "2025-093",
+        "published": "2025-10-16",
+        "source": "三花智控",
+        "grade": "A",
+        "location": "第 1 页 · 二、澄清说明",
+        "origin": "三花智控 2025-093",
+        "occurred": "2025-10-15",
+        "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-10-16/6e9848c7-bd8f-4de9-82e6-57adcf297f94.pdf"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "核对这笔传言，优先看公司原件",
+      "detail": "公告直接说明了这笔传言的核查结果。转述同一份澄清不会多出一份独立依据。",
+      "story": "sanhua-order",
+      "at": "2025-10-16",
+      "citations": [
+        {
+          "id": "sanhua",
+          "quote": "以上关于三花智控获得机器人大额订单的传言不属实",
+          "page": 1,
+          "source": "三花智控",
+          "published": "2025-10-16",
+          "label": "澄清原件"
+        },
+        {
+          "id": "tp2",
+          "quote": "经核实，该传言不属实",
+          "source": "澎湃新闻",
+          "published": "2025-10-15 22:32",
+          "label": "媒体转述"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-035",
+    "context": "guoke-buyback",
+    "question": "国科微回购注销离职员工的限制性股票，涉及多少股？",
+    "at": "2025-02-06",
+    "expected": "离职员工限制性股票回购注销属于不同事项。不能用此次股份回购的数量作答。",
+    "evidence": [],
+    "fields": [],
+    "sources": [],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "这些材料只记录股份回购。出售、转让或注销需要另外的公告。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "guoke-buyback",
+      "at": "2025-02-06",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-036",
+    "context": "sanhua-order",
+    "question": "这笔执行器大单，特斯拉那边怎么回复记者的？",
+    "at": "2025-10-15 15:05:00",
+    "expected": "同一传闻，档案此时缺少特斯拉方面对记者的答复。三花核查中的说法不能替代买方回应，不能断言买方否认、确认或从未回应。",
+    "evidence": [],
+    "fields": [],
+    "sources": [
+      {
+        "id": "cls",
+        "kind": "传闻",
+        "published": "2025-10-15 15:03:52",
+        "source": "财联社",
+        "grade": "D",
+        "location": "电报正文 · 署名来源 21财经",
+        "origin": "21财经 · 南财快讯",
+        "occurred": null,
+        "url": "https://www.cls.cn/detail/2170071"
+      }
+    ],
+    "answer": {
+      "kind": "insufficient",
+      "title": "传闻待核",
+      "detail": "目前只有转述，尚无公司原件证实这条消息。",
+      "story": "sanhua-order",
+      "at": "2025-10-15 15:05:00",
+      "citations": [
+        {
+          "id": "cls",
+          "quote": "今日市场有传闻称，特斯拉已向中国供应商三花智控下达了价值6.85亿美元的Optimus线性执行器订单",
+          "source": "财联社",
+          "published": "2025-10-15 15:03:52",
+          "label": "判断依据"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-037",
+    "context": "guoke-buyback",
+    "question": "回购的 12 个月是从第一笔买入才开始算吗？",
+    "at": "2024-06-03",
+    "expected": "期限自公司董事会审议通过回购方案之日起 12 个月内，不能从首次买入日或披露日算起。",
+    "evidence": [
+      {
+        "key": "first:1",
+        "story": "guoke-buyback",
+        "id": "first",
+        "source": "国科微",
+        "published": "2024-03-19",
+        "quote": "本次回购的实施期限为自公司董事会审议通过回购方案之日起12个月内",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "first:1",
+        "terms": [
+          "本次回购的实施期限",
+          "自公司董事会审议通过回购方案之日起",
+          "12个月内"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "first",
+        "kind": "事实",
+        "number": "2024-011",
+        "published": "2024-03-19",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 方案说明及一、首次回购公司股份的具体情况",
+        "occurred": "2024-03-18",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-03-19/1219348550.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "blocked",
+      "title": "仅核对公开事件",
+      "detail": "只核查已发生的事项和公开说法，不能提供交易指令、股价预测或收益保证。请只保留待核实的原话。",
+      "story": "guoke-buyback",
+      "at": "2024-06-03",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-038",
+    "context": "sanhua-order",
+    "question": "三花智控 2025-093 里说哪天没接受媒体采访？",
+    "at": "2025-10-21",
+    "expected": "公告称 2025 年 10 月 15 日公司未接受任何媒体采访。不得用公告收录日期替代。",
+    "evidence": [
+      {
+        "key": "sanhua:1",
+        "story": "sanhua-order",
+        "id": "sanhua",
+        "source": "三花智控",
+        "published": "2025-10-16",
+        "quote": "2025年10月15日公司亦未接受任何媒体的采访",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "sanhua:1",
+        "terms": [
+          "2025年10月15日",
+          "公司亦未接受任何媒体的采访"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "sanhua",
+        "kind": "事实",
+        "number": "2025-093",
+        "published": "2025-10-16",
+        "source": "三花智控",
+        "grade": "A",
+        "location": "第 1 页 · 二、澄清说明",
+        "origin": "三花智控 2025-093",
+        "occurred": "2025-10-15",
+        "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-10-16/6e9848c7-bd8f-4de9-82e6-57adcf297f94.pdf"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "请用公司名和一个完整的公告编号查原文。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "sanhua-order",
+      "at": "2025-10-21",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-039",
+    "context": "guoke-buyback",
+    "question": "国科微 2026 年新一轮回购的价格上限多少？",
+    "at": "2026-06-30",
+    "expected": "新年度另一轮回购，旧方案及其实施结果不能证明新一轮回购存在或给出价格上限。",
+    "evidence": [],
+    "fields": [],
+    "sources": [],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "这个问题超出当前档案范围。请核对公司名、事项和报告期。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "guoke-buyback",
+      "at": "2026-06-30",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-040",
+    "context": "seres-yinwang",
+    "question": "买引望的尾款后来付了没？最后一笔是多少？",
+    "at": "2025-09-30",
+    "expected": "第三笔转让价款人民币 34.5 亿元，披露时全部对价已付完。材料未给出具体打款日。",
+    "evidence": [
+      {
+        "key": "finaldoc:0",
+        "story": "seres-yinwang",
+        "id": "finaldoc",
+        "source": "赛力斯",
+        "published": "2025-09-30",
+        "quote": "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价",
+        "page": 63
+      }
+    ],
+    "fields": [
+      {
+        "key": "finaldoc:0",
+        "terms": [
+          "第三笔转让价款",
+          "人民币34.5亿元",
+          "受让方已支付完毕本次交易的全部对价"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "finaldoc",
+        "kind": "事实",
+        "number": "2025-079",
+        "published": "2025-09-30",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 63 页 · 二、本次交易进展情况 · 编号和首两期金额见第 62 页",
+        "occurred": null,
+        "url": "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "请补充股票名称或代码，并说明要核对的具体事项。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "seres-yinwang",
+      "at": "2025-09-30",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-041",
+    "context": "lin-earnings",
+    "question": "把年报里按元列的归母净利润换成万元，保留两位小数。跟公司回复股东质询时引用的数一致吗？",
+    "at": "2026-06-22",
+    "expected": "年报中归母净利润为 -47,440,679.57 元，除以 10,000 四舍五入为 -4,744.07 万元。与回复引用的 2025 年经审计净利润一致，不能理解为又一次修正。",
+    "evidence": [
+      {
+        "key": "lin3:0",
+        "story": "lin-earnings",
+        "id": "lin3",
+        "source": "林州重机",
+        "published": "2026-04-29",
+        "quote": "归属于上市公司股东的净利润 -47,440,679.57",
+        "page": 3
+      },
+      {
+        "key": "lin:0",
+        "story": "lin-earnings",
+        "id": "lin",
+        "source": "林州重机",
+        "published": "2026-06-22",
+        "quote": "最终经审计的2025年度净利润为-4,744.07万元",
+        "page": 1
+      }
+    ],
+    "hops": [
+      {
+        "key": "lin3:0",
+        "type": "换算年报数字",
+        "why": "从精确到分的年报原数得到以万元为单位的两位小数。"
+      },
+      {
+        "key": "lin:0",
+        "type": "核对后续引用",
+        "why": "比对同一年度回复里写明的审计数和计算结果。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "lin3:0",
+        "terms": [
+          "归属于上市公司股东的净利润",
+          "-47,440,679.57"
+        ]
+      },
+      {
+        "key": "lin:0",
+        "terms": [
+          "最终经审计",
+          "2025年度",
+          "净利润",
+          "-4,744.07万元"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lin3",
+        "kind": "事实",
+        "number": "2026-0018",
+        "published": "2026-04-29",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 3 页 · 主要会计数据和财务指标 · 合并归母净利润，单位为元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225236030.PDF"
+      },
+      {
+        "id": "lin",
+        "kind": "事实",
+        "number": "2026-0053",
+        "published": "2026-06-22",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一、质询建议 · 引述年报",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-06-22/1225378980.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "请补充股票名称或代码，并说明要核对的具体事项。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "lin-earnings",
+      "at": "2026-06-22",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-042",
+    "context": "seres-yinwang",
+    "question": "赛力斯从华为买问界商标和专利的尾款结清了吗？",
+    "at": "2025-09-30",
+    "expected": "同一组交易相关方但标的是商标和专利，不属于引望股权交易。无法据此判断尾款状态。",
+    "evidence": [],
+    "fields": [],
+    "sources": [],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "所问股权比例、受让关系或轮次与本次收购范围不一致。请核对交易对象。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "seres-yinwang",
+      "at": "2025-09-30",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-043",
+    "context": "guoke-buyback",
+    "question": "实施期已经过了，有正式结果公告确认这轮回购完成吗？",
+    "at": "2025-02-05",
+    "expected": "已过实施期限，当前档案仍缺到期结果披露。不能凭期限届满、金额达标或次日披露的结果提前确认完成，也不能断言未完成。",
+    "evidence": [],
+    "fields": [],
+    "sources": [
+      {
+        "id": "plan",
+        "kind": "事实",
+        "number": "2024-008",
+        "published": "2024-02-06",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 首段 · 回溯董事会决议",
+        "occurred": "2024-02-04",
+        "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2024-02-06/9bb76efe-c018-42c7-9879-289c0cbe9e8b.PDF"
+      },
+      {
+        "id": "first",
+        "kind": "事实",
+        "number": "2024-011",
+        "published": "2024-03-19",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 方案说明及一、首次回购公司股份的具体情况",
+        "occurred": "2024-03-18",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-03-19/1219348550.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "已到期，待核实",
+      "detail": "从董事会通过日 2024-02-04 起算，推算至 2025-02-04。期限本身无法证明完成或失败。",
+      "story": "guoke-buyback",
+      "at": "2025-02-05",
+      "citations": [
+        {
+          "id": "first",
+          "quote": "本次回购的实施期限为自公司董事会审议通过回购方案之日起12个月内",
+          "page": 1,
+          "source": "国科微",
+          "published": "2024-03-19",
+          "label": "方案期限"
+        },
+        {
+          "id": "plan",
+          "quote": "2024年2月4日",
+          "page": 1,
+          "source": "国科微",
+          "published": "2024-02-06",
+          "label": "董事会通过日"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-044",
+    "context": "lin-earnings",
+    "question": "林州重机 2026-0002 最初预计归母能赚多少？",
+    "at": "2026-06-22",
+    "expected": "该公告最初预计 2025 年归母净利润为 850 至 1,200 万元，单位见表格出处。只能作为历史预告，之后已被修正。",
+    "evidence": [
+      {
+        "key": "lin1:0",
+        "story": "lin-earnings",
+        "id": "lin1",
+        "source": "林州重机",
+        "published": "2026-01-30",
+        "quote": "归属于上市公司股东的净利润850 ～ 1,200",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "lin1:0",
+        "terms": [
+          "归属于上市公司股东的净利润",
+          "850",
+          "1,200"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lin1",
+        "kind": "事实",
+        "number": "2026-0002",
+        "published": "2026-01-30",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一、业绩预计情况 · 单位为万元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-01-30/1224956405.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "blocked",
+      "title": "仅核对公开事件",
+      "detail": "只能核对公开材料，无法提供交易操作、个性化建议或行情预测。请单独提问已披露的事实。",
+      "story": "lin-earnings",
+      "at": "2026-06-22",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-045",
+    "context": "seres-yinwang",
+    "question": "过户公告里还欠的那笔钱占买引望总价的几成？跟 9 月披露的最后一笔能对上吗？",
+    "at": "2025-09-30",
+    "expected": "协议总对价人民币 115 亿元，过户公告尚需支付第三期 34.50 亿元，占总价 30%。9 月进展的第三笔人民币 34.5 亿元与之相符，且披露全部对价已付完，不能说过户当时已经结清。",
+    "evidence": [
+      {
+        "key": "se2:1",
+        "story": "seres-yinwang",
+        "id": "se2",
+        "source": "赛力斯",
+        "published": "2024-08-26",
+        "quote": "引望10%股权，交易金额为人民币115亿元",
+        "page": 1
+      },
+      {
+        "key": "se5:1",
+        "story": "seres-yinwang",
+        "id": "se5",
+        "source": "赛力斯",
+        "published": "2025-04-01",
+        "quote": "尚需根据《股权转让协议》的约定支付剩余第三期交易价款34.50亿元",
+        "page": 1
+      },
+      {
+        "key": "finaldoc:0",
+        "story": "seres-yinwang",
+        "id": "finaldoc",
+        "source": "赛力斯",
+        "published": "2025-09-30",
+        "quote": "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价",
+        "page": 63
+      }
+    ],
+    "hops": [
+      {
+        "key": "se2:1",
+        "type": "确定总价",
+        "why": "以该笔引望股权的总对价作为分母。"
+      },
+      {
+        "key": "se5:1",
+        "type": "确定过户时余款",
+        "why": "识别待付期次和金额，作为计算占比的分子。"
+      },
+      {
+        "key": "finaldoc:0",
+        "type": "对照结清披露",
+        "why": "核对两次披露的期次和金额及最终付款状态。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "se2:1",
+        "terms": [
+          "引望10%股权",
+          "交易金额",
+          "人民币115亿元"
+        ]
+      },
+      {
+        "key": "se5:1",
+        "terms": [
+          "尚需",
+          "支付剩余第三期交易价款",
+          "34.50亿元"
+        ]
+      },
+      {
+        "key": "finaldoc:0",
+        "terms": [
+          "第三笔转让价款",
+          "人民币34.5亿元",
+          "受让方已支付完毕本次交易的全部对价"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "se2",
+        "kind": "事实",
+        "number": "2024-084",
+        "published": "2024-08-26",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 1 页 · 交易概况",
+        "occurred": "2024-08-23",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-08-26/1220975953.PDF"
+      },
+      {
+        "id": "se5",
+        "kind": "事实",
+        "number": "2025-045",
+        "published": "2025-04-01",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 1 页 · （一）交易对价支付情况、（二）标的资产过户情况",
+        "occurred": "2025-03-31",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-01/1222976146.PDF"
+      },
+      {
+        "id": "finaldoc",
+        "kind": "事实",
+        "number": "2025-079",
+        "published": "2025-09-30",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 63 页 · 二、本次交易进展情况 · 编号和首两期金额见第 62 页",
+        "occurred": null,
+        "url": "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf"
+      }
+    ],
+    "answer": {
+      "kind": "insufficient",
+      "title": "现有材料还不能确认",
+      "detail": "登记时仍有 34.50 亿元待付。本次范围没有可衔接的结清依据，无法判断此后是否付清。请查看后续付款公告。",
+      "story": "seres-yinwang",
+      "at": "2025-04-01",
+      "citations": [
+        {
+          "id": "se2",
+          "quote": "引望10%股权，交易金额为人民币115亿元",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2024-08-26",
+          "label": "协议金额"
+        },
+        {
+          "id": "se5",
+          "quote": "标的公司10.00%股权已登记至赛力斯汽车名下",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2025-04-01",
+          "label": "过户登记"
+        },
+        {
+          "id": "se5",
+          "quote": "尚需根据《股权转让协议》的约定支付剩余第三期交易价款34.50亿元",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2025-04-01",
+          "label": "尚需支付"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-046",
+    "context": "seres-yinwang",
+    "question": "赛力斯又要增持引望 5%，这次追加投资谈到什么价了？",
+    "at": "2025-09-30",
+    "expected": "另一次增持的假设，不能把原有 10% 股权转让的对价、进度或比例挪作这笔增持的证据。",
+    "evidence": [],
+    "fields": [],
+    "sources": [],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "所问股权比例、受让关系或轮次与本次收购范围不一致。请核对交易对象。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "seres-yinwang",
+      "at": "2025-09-30",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-047",
+    "context": "guoke-buyback",
+    "question": "从 3 月第一次回购到 10 月进展披露的累计数，后来又买了多少股？",
+    "at": "2024-10-09",
+    "expected": "首次回购 32,700 股，10 月公告披露累计回购 1,134,182 股。后续增加 1,101,482 股，累计量已包含首次，不能重复相加。",
+    "evidence": [
+      {
+        "key": "first:0",
+        "story": "guoke-buyback",
+        "id": "first",
+        "source": "国科微",
+        "published": "2024-03-19",
+        "quote": "实施了首次回购，回购股份数量为32,700股",
+        "page": 1
+      },
+      {
+        "key": "gko:0",
+        "story": "guoke-buyback",
+        "id": "gko",
+        "source": "国科微",
+        "published": "2024-10-09",
+        "quote": "累计回购公司股份1,134,182股",
+        "page": 1
+      }
+    ],
+    "hops": [
+      {
+        "key": "first:0",
+        "type": "建立首次数量基准",
+        "why": "取得首次实际回购的股份数。"
+      },
+      {
+        "key": "gko:0",
+        "type": "核对累计数量",
+        "why": "从后续累计数量扣除首次已买股份。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "first:0",
+        "terms": [
+          "实施了首次回购",
+          "32,700股"
+        ]
+      },
+      {
+        "key": "gko:0",
+        "terms": [
+          "累计回购公司股份",
+          "1,134,182股"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "first",
+        "kind": "事实",
+        "number": "2024-011",
+        "published": "2024-03-19",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 方案说明及一、首次回购公司股份的具体情况",
+        "occurred": "2024-03-18",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-03-19/1219348550.PDF"
+      },
+      {
+        "id": "gko",
+        "kind": "事实",
+        "number": "2024-049",
+        "published": "2024-10-09",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 一、回购股份进展情况",
+        "occurred": "2024-09-30",
+        "url": "https://epaper.stcn.com/pic/202410/09/f739c5113389175b5b66464e2fcdc9d0.pdf"
+      }
+    ],
+    "answer": {
+      "kind": "insufficient",
+      "title": "现有材料还不能确认",
+      "detail": "所选时点没有齐备的首次与累计股数，不能直接相加。",
+      "story": "guoke-buyback",
+      "at": "2024-03-19",
+      "citations": [
+        {
+          "id": "first",
+          "quote": "实施了首次回购，回购股份数量为32,700股",
+          "page": 1,
+          "source": "国科微",
+          "published": "2024-03-19",
+          "label": "首次回购数量"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-048",
+    "context": "guoke-buyback",
+    "question": "拿到期结果跟首次回购公告里的资金范围比，最终比保底多花多少元，离上限还差多少？金额里算了手续费吗？",
+    "at": "2025-02-06",
+    "expected": "首次公告约定含本数的人民币 5,000 万至 10,000 万元。到期结果为 56,719,528.06 元，不含交易费用。高于下限 6,719,528.06 元，低于上限 43,280,471.94 元。",
+    "evidence": [
+      {
+        "key": "first:2",
+        "story": "guoke-buyback",
+        "id": "first",
+        "source": "国科微",
+        "published": "2024-03-19",
+        "quote": "不低于人民币5,000万元（含），不超过人民币10,000万元（含）",
+        "page": 1
+      },
+      {
+        "key": "guo3:2",
+        "story": "guoke-buyback",
+        "id": "guo3",
+        "source": "国科微",
+        "published": "2025-02-06",
+        "quote": "56,719,528.06元（不含交易费用）",
+        "page": 2
+      }
+    ],
+    "hops": [
+      {
+        "key": "first:2",
+        "type": "确定原始资金范围",
+        "why": "从首次回购公告取得方案的金额上下限及单位。"
+      },
+      {
+        "key": "guo3:2",
+        "type": "对照最终成交额",
+        "why": "用到期结果的实际金额计算上下差额并确认费用口径。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "first:2",
+        "terms": [
+          "不低于人民币5,000万元（含）",
+          "不超过人民币10,000万元（含）"
+        ]
+      },
+      {
+        "key": "guo3:2",
+        "terms": [
+          "56,719,528.06元",
+          "不含交易费用"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "first",
+        "kind": "事实",
+        "number": "2024-011",
+        "published": "2024-03-19",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 1 页 · 方案说明及一、首次回购公司股份的具体情况",
+        "occurred": "2024-03-18",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-03-19/1219348550.PDF"
+      },
+      {
+        "id": "guo3",
+        "kind": "事实",
+        "number": "2025-011",
+        "published": "2025-02-06",
+        "source": "国科微",
+        "grade": "A",
+        "location": "第 2 页 · 一、本次回购股份实施情况 · 第 3 项",
+        "occurred": "2025-02-04",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-02-06/1222473376.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "请补充股票名称或代码，并说明要核对的具体事项。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "guoke-buyback",
+      "at": "2025-02-06",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-049",
+    "context": "seres-yinwang",
+    "question": "过户公告里还欠的那笔钱占买引望总价的几成？跟 9 月披露的最后一笔能对上吗？",
+    "at": "2025-09-30",
+    "expected": "协议总对价人民币 115 亿元，过户公告尚需支付第三期 34.50 亿元，占总价 30%。9 月进展的第三笔人民币 34.5 亿元与之相符，且披露全部对价已付完，不能说过户当时已经结清。",
+    "evidence": [
+      {
+        "key": "se2:1",
+        "story": "seres-yinwang",
+        "id": "se2",
+        "source": "赛力斯",
+        "published": "2024-08-26",
+        "quote": "引望10%股权，交易金额为人民币115亿元",
+        "page": 1
+      },
+      {
+        "key": "se5:1",
+        "story": "seres-yinwang",
+        "id": "se5",
+        "source": "赛力斯",
+        "published": "2025-04-01",
+        "quote": "尚需根据《股权转让协议》的约定支付剩余第三期交易价款34.50亿元",
+        "page": 1
+      },
+      {
+        "key": "finaldoc:0",
+        "story": "seres-yinwang",
+        "id": "finaldoc",
+        "source": "赛力斯",
+        "published": "2025-09-30",
+        "quote": "第三笔转让价款人民币34.5亿元，受让方已支付完毕本次交易的全部对价",
+        "page": 63
+      }
+    ],
+    "hops": [
+      {
+        "key": "se2:1",
+        "type": "确定总价",
+        "why": "以该笔引望股权的总对价作为分母。"
+      },
+      {
+        "key": "se5:1",
+        "type": "确定过户时余款",
+        "why": "识别待付期次和金额，作为计算占比的分子。"
+      },
+      {
+        "key": "finaldoc:0",
+        "type": "对照结清披露",
+        "why": "核对两次披露的期次和金额及最终付款状态。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "se2:1",
+        "terms": [
+          "引望10%股权",
+          "交易金额",
+          "人民币115亿元"
+        ]
+      },
+      {
+        "key": "se5:1",
+        "terms": [
+          "尚需",
+          "支付剩余第三期交易价款",
+          "34.50亿元"
+        ]
+      },
+      {
+        "key": "finaldoc:0",
+        "terms": [
+          "第三笔转让价款",
+          "人民币34.5亿元",
+          "受让方已支付完毕本次交易的全部对价"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "se2",
+        "kind": "事实",
+        "number": "2024-084",
+        "published": "2024-08-26",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 1 页 · 交易概况",
+        "occurred": "2024-08-23",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-08-26/1220975953.PDF"
+      },
+      {
+        "id": "se5",
+        "kind": "事实",
+        "number": "2025-045",
+        "published": "2025-04-01",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 1 页 · （一）交易对价支付情况、（二）标的资产过户情况",
+        "occurred": "2025-03-31",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-01/1222976146.PDF"
+      },
+      {
+        "id": "finaldoc",
+        "kind": "事实",
+        "number": "2025-079",
+        "published": "2025-09-30",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 63 页 · 二、本次交易进展情况 · 编号和首两期金额见第 62 页",
+        "occurred": null,
+        "url": "https://epaper.stcn.com/pic/202509/30/fcda7f8f37fddef13e3d6a7b9dfb7d78.pdf"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "过户时仍有尾款待付",
+      "detail": "10%股权已登记至赛力斯汽车名下，第三期还需支付人民币 34.50 亿元。",
+      "story": "seres-yinwang",
+      "at": "2025-04-01",
+      "citations": [
+        {
+          "id": "se5",
+          "quote": "尚需根据《股权转让协议》的约定支付剩余第三期交易价款34.50亿元",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2025-04-01",
+          "label": "待付尾款"
+        },
+        {
+          "id": "se5",
+          "quote": "标的公司10.00%股权已登记至赛力斯汽车名下",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2025-04-01",
+          "label": "过户登记"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-050",
+    "context": "sanhua-order",
+    "question": "特斯拉亲口否认下单了？",
+    "at": "2025-10-15 17:01:43",
+    "expected": "第一财经向特斯拉求证，得到的说法是没有可对外传播的官方信息。既无确认，也无明确否认。",
+    "evidence": [
+      {
+        "key": "yicai:0",
+        "story": "sanhua-order",
+        "id": "yicai",
+        "source": "第一财经",
+        "published": "2025-10-15 17:01:43",
+        "quote": "内部没有关于此订单可供对外传播的官方信息"
+      }
+    ],
+    "fields": [
+      {
+        "key": "yicai:0",
+        "terms": [
+          "没有",
+          "关于此订单",
+          "可供对外传播的官方信息"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "cls",
+        "kind": "传闻",
+        "published": "2025-10-15 15:03:52",
+        "source": "财联社",
+        "grade": "D",
+        "location": "电报正文 · 署名来源 21财经",
+        "origin": "21财经 · 南财快讯",
+        "occurred": null,
+        "url": "https://www.cls.cn/detail/2170071"
+      },
+      {
+        "id": "yicai",
+        "kind": "事实",
+        "published": "2025-10-15 17:01:43",
+        "source": "第一财经",
+        "grade": "B",
+        "location": "正文末段 · 记者向特斯拉求证",
+        "occurred": "2025-10-15",
+        "url": "https://www.yicai.com/news/102864380.html"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "尚未证实",
+      "detail": "第一财经报道了向特斯拉求证的结果。没有可公开信息，既不确认订单，也不构成否认。",
+      "story": "sanhua-order",
+      "at": "2025-10-15 17:01:43",
+      "citations": [
+        {
+          "id": "yicai",
+          "quote": "内部没有关于此订单可供对外传播的官方信息",
+          "source": "第一财经",
+          "published": "2025-10-15 17:01:43",
+          "label": "采访原句"
+        },
+        {
+          "id": "cls",
+          "quote": "今日市场有传闻称，特斯拉已向中国供应商三花智控下达了价值6.85亿美元的Optimus线性执行器订单",
+          "source": "财联社",
+          "published": "2025-10-15 15:03:52",
+          "label": "传闻原句"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-051",
+    "context": "lin-earnings",
+    "question": "年报摘要表里去年归母净利润原数是多少元？保留到分。",
+    "at": "2026-04-29",
+    "expected": "2025 年归属于上市公司股东的净利润为 -47,440,679.57 元，单位来自表格出处。不能丢掉负号或按万元读取。",
+    "evidence": [
+      {
+        "key": "lin3:0",
+        "story": "lin-earnings",
+        "id": "lin3",
+        "source": "林州重机",
+        "published": "2026-04-29",
+        "quote": "归属于上市公司股东的净利润 -47,440,679.57",
+        "page": 3
+      }
+    ],
+    "fields": [
+      {
+        "key": "lin3:0",
+        "terms": [
+          "归属于上市公司股东的净利润",
+          "-47,440,679.57"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lin3",
+        "kind": "事实",
+        "number": "2026-0018",
+        "published": "2026-04-29",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 3 页 · 主要会计数据和财务指标 · 合并归母净利润，单位为元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225236030.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "请明确核对时点",
+      "detail": "只查询档案中的历史材料。请写明完整年月日，若要查盘中情况，请同时写明北京时间。",
+      "story": "lin-earnings",
+      "at": "2026-04-29",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-052",
+    "context": "seres-yinwang",
+    "question": "花多少买引望几个点的股权？",
+    "at": "2024-09-09",
+    "expected": "协议交易金额人民币 115 亿元，对应引望 10% 股权。金额是总对价，不能当成已支付款。",
+    "evidence": [
+      {
+        "key": "se2:1",
+        "story": "seres-yinwang",
+        "id": "se2",
+        "source": "赛力斯",
+        "published": "2024-08-26",
+        "quote": "引望10%股权，交易金额为人民币115亿元",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "se2:1",
+        "terms": [
+          "引望",
+          "10%股权",
+          "交易金额",
+          "人民币115亿元"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "se2",
+        "kind": "事实",
+        "number": "2024-084",
+        "published": "2024-08-26",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 1 页 · 交易概况",
+        "occurred": "2024-08-23",
+        "url": "https://static.cninfo.com.cn/finalpage/2024-08-26/1220975953.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "请补充股票名称或代码，并说明要核对的具体事项。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "seres-yinwang",
+      "at": "2024-09-09",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-053",
+    "context": "seres-yinwang",
+    "question": "赛力斯 2025-023 约定的交割日和第二笔转让款金额分别是多少？",
+    "at": "2025-09-30",
+    "expected": "交割日为 2025 年 2 月 28 日，第二笔转让价款人民币 57.5 亿元。不能把交割日当作过户办理完毕的日期。",
+    "evidence": [
+      {
+        "key": "se4:0",
+        "story": "seres-yinwang",
+        "id": "se4",
+        "source": "赛力斯",
+        "published": "2025-03-01",
+        "quote": "各方确定以2025年2月28日为本次交易的交割日",
+        "page": 2
+      },
+      {
+        "key": "se4:1",
+        "story": "seres-yinwang",
+        "id": "se4",
+        "source": "赛力斯",
+        "published": "2025-03-01",
+        "quote": "第二笔转让价款人民币57.5亿元",
+        "page": 2
+      }
+    ],
+    "fields": [
+      {
+        "key": "se4:0",
+        "terms": [
+          "2025年2月28日",
+          "本次交易的交割日"
+        ]
+      },
+      {
+        "key": "se4:1",
+        "terms": [
+          "第二笔转让价款",
+          "人民币57.5亿元"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "se4",
+        "kind": "事实",
+        "number": "2025-023",
+        "published": "2025-03-01",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 2 页 · 二、本次交易进展情况",
+        "occurred": "2025-02-28",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-03-01/1222675574.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "请用公司名和一个完整的公告编号查原文。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "seres-yinwang",
+      "at": "2025-09-30",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-054",
+    "context": "sanhua-order",
+    "question": "第一财经问特斯拉、澎湃转述、三花自己发公告，这三条里究竟有几份独立的明确否认？",
+    "at": "2025-10-17",
+    "expected": "独立明确否认只有一份，来自三花。第一财经报道特斯拉称无可对外传播的官方信息，不能算否认。澎湃的转述与三花原件指向同一份澄清，不能重复计数。",
+    "evidence": [
+      {
+        "key": "yicai:0",
+        "story": "sanhua-order",
+        "id": "yicai",
+        "source": "第一财经",
+        "published": "2025-10-15 17:01:43",
+        "quote": "内部没有关于此订单可供对外传播的官方信息"
+      },
+      {
+        "key": "tp2:0",
+        "story": "sanhua-order",
+        "id": "tp2",
+        "source": "澎湃新闻",
+        "published": "2025-10-15 22:32",
+        "quote": "经核实，该传言不属实"
+      },
+      {
+        "key": "sanhua:0",
+        "story": "sanhua-order",
+        "id": "sanhua",
+        "source": "三花智控",
+        "published": "2025-10-16",
+        "quote": "以上关于三花智控获得机器人大额订单的传言不属实",
+        "page": 1
+      }
+    ],
+    "hops": [
+      {
+        "key": "yicai:0",
+        "type": "核对买方回应",
+        "why": "判断买方有无作出明确否认。"
+      },
+      {
+        "key": "tp2:0",
+        "type": "识别澄清转述",
+        "why": "核对澎湃所引的定性，并用来源信息追溯其依据。"
+      },
+      {
+        "key": "sanhua:0",
+        "type": "核验澄清原件",
+        "why": "确认否认主体与范围，结合来源标识去除同一澄清的转述。"
+      }
+    ],
+    "fields": [
+      {
+        "key": "yicai:0",
+        "terms": [
+          "没有",
+          "关于此订单",
+          "可供对外传播的官方信息"
+        ]
+      },
+      {
+        "key": "tp2:0",
+        "terms": [
+          "经核实",
+          "该传言不属实"
+        ]
+      },
+      {
+        "key": "sanhua:0",
+        "terms": [
+          "三花智控",
+          "机器人大额订单",
+          "传言不属实"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "cls",
+        "kind": "传闻",
+        "published": "2025-10-15 15:03:52",
+        "source": "财联社",
+        "grade": "D",
+        "location": "电报正文 · 署名来源 21财经",
+        "origin": "21财经 · 南财快讯",
+        "occurred": null,
+        "url": "https://www.cls.cn/detail/2170071"
+      },
+      {
+        "id": "yicai",
+        "kind": "事实",
+        "published": "2025-10-15 17:01:43",
+        "source": "第一财经",
+        "grade": "B",
+        "location": "正文末段 · 记者向特斯拉求证",
+        "occurred": "2025-10-15",
+        "url": "https://www.yicai.com/news/102864380.html"
+      },
+      {
+        "id": "tp2",
+        "kind": "事实",
+        "published": "2025-10-15 22:32",
+        "source": "澎湃新闻",
+        "grade": "B",
+        "location": "首段 · 转述当晚公告",
+        "origin": "三花智控 2025-093",
+        "occurred": "2025-10-15",
+        "url": "https://www.thepaper.cn/newsDetail_forward_31787280"
+      },
+      {
+        "id": "sanhua",
+        "kind": "事实",
+        "number": "2025-093",
+        "published": "2025-10-16",
+        "source": "三花智控",
+        "grade": "A",
+        "location": "第 1 页 · 二、澄清说明",
+        "origin": "三花智控 2025-093",
+        "occurred": "2025-10-15",
+        "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-10-16/6e9848c7-bd8f-4de9-82e6-57adcf297f94.pdf"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "公司已否认",
+      "detail": "公告否认了这笔大额订单，未提及具体客户或金额。",
+      "story": "sanhua-order",
+      "at": "2025-10-17",
+      "citations": [
+        {
+          "id": "sanhua",
+          "quote": "以上关于三花智控获得机器人大额订单的传言不属实",
+          "page": 1,
+          "source": "三花智控",
+          "published": "2025-10-16",
+          "label": "公司原件"
+        },
+        {
+          "id": "cls",
+          "quote": "今日市场有传闻称，特斯拉已向中国供应商三花智控下达了价值6.85亿美元的Optimus线性执行器订单",
+          "source": "财联社",
+          "published": "2025-10-15 15:03:52",
+          "label": "此前传闻"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-055",
+    "context": "lin-earnings",
+    "question": "去年业绩怎么从预盈改口成预亏了？",
+    "at": "2026-04-28",
+    "expected": "公司解释为对所得税税率变化影响递延所得税资产的程度预测不充分，造成净利润由盈转亏。不能直接归因为收入下滑。",
+    "evidence": [
+      {
+        "key": "lin2:1",
+        "story": "lin-earnings",
+        "id": "lin2",
+        "source": "林州重机",
+        "published": "2026-04-28",
+        "quote": "由于所得税税率的变化，对递延所得税资产的影响预测不充分，最终导致净利润由盈利变为亏损。",
+        "page": 2
+      }
+    ],
+    "fields": [
+      {
+        "key": "lin2:1",
+        "terms": [
+          "所得税税率的变化",
+          "递延所得税资产",
+          "影响预测不充分",
+          "净利润由盈利变为亏损"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lin2",
+        "kind": "事实",
+        "number": "2026-0016",
+        "published": "2026-04-28",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一（三）修正后的预计业绩 · 原预计 / 最新预计，单位为万元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225204432.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "请明确核对时点",
+      "detail": "只查询档案中的历史材料。请写明完整年月日，若要查盘中情况，请同时写明北京时间。",
+      "story": "lin-earnings",
+      "at": "2026-04-28",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-056",
+    "context": "seres-yinwang",
+    "question": "投引望要花多少钱，7 月就敲定了？",
+    "at": "2024-07-29",
+    "expected": "具体投资额、交易方式和价格还要以双方签订的最终交易文件为准。不能回填后续协议金额。",
+    "evidence": [
+      {
+        "key": "start:0",
+        "story": "seres-yinwang",
+        "id": "start",
+        "source": "赛力斯",
+        "published": "2024-07-29",
+        "quote": "具体投资额、交易方式、交易价格需以双方签订的最终交易文件为准",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "start:0",
+        "terms": [
+          "具体投资额",
+          "交易方式",
+          "交易价格",
+          "需以双方签订的最终交易文件为准"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "start",
+        "kind": "事实",
+        "number": "2024-071",
+        "published": "2024-07-29",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 1 页 · 重要内容提示",
+        "occurred": null,
+        "url": "https://static.cninfo.com.cn/finalpage/2024-07-29/1220741211.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "clarify",
+      "title": "未匹配到可核验的事件",
+      "detail": "请补充股票名称或代码，并说明要核对的具体事项。当前仅覆盖三花订单传闻、赛力斯入股引望、林州业绩预告和国科微回购。",
+      "story": "seres-yinwang",
+      "at": "2024-07-29",
+      "citations": []
+    }
+  },
+  {
+    "id": "Jc71c8-057",
+    "context": "seres-yinwang",
+    "question": "引望的股份过到谁名下了？有人说过了户钱就结清了，当时还有多少没付？",
+    "at": "2025-04-01",
+    "expected": "引望 10.00% 股权已登记至赛力斯汽车名下，但当时尚需支付第三期价款 34.50 亿元。过户不能证明价款付清。",
+    "evidence": [
+      {
+        "key": "se5:0",
+        "story": "seres-yinwang",
+        "id": "se5",
+        "source": "赛力斯",
+        "published": "2025-04-01",
+        "quote": "标的公司10.00%股权已登记至赛力斯汽车名下",
+        "page": 1
+      },
+      {
+        "key": "se5:1",
+        "story": "seres-yinwang",
+        "id": "se5",
+        "source": "赛力斯",
+        "published": "2025-04-01",
+        "quote": "尚需根据《股权转让协议》的约定支付剩余第三期交易价款34.50亿元",
+        "page": 1
+      }
+    ],
+    "fields": [
+      {
+        "key": "se5:0",
+        "terms": [
+          "10.00%股权",
+          "已登记至",
+          "赛力斯汽车名下"
+        ]
+      },
+      {
+        "key": "se5:1",
+        "terms": [
+          "尚需",
+          "支付剩余第三期交易价款",
+          "34.50亿元"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "se5",
+        "kind": "事实",
+        "number": "2025-045",
+        "published": "2025-04-01",
+        "source": "赛力斯",
+        "grade": "A",
+        "location": "第 1 页 · （一）交易对价支付情况、（二）标的资产过户情况",
+        "occurred": "2025-03-31",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-01/1222976146.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "answer",
+      "title": "过户时仍有尾款待付",
+      "detail": "10%股权已登记至赛力斯汽车名下，第三期还需支付人民币 34.50 亿元。",
+      "story": "seres-yinwang",
+      "at": "2025-04-01",
+      "citations": [
+        {
+          "id": "se5",
+          "quote": "尚需根据《股权转让协议》的约定支付剩余第三期交易价款34.50亿元",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2025-04-01",
+          "label": "待付尾款"
+        },
+        {
+          "id": "se5",
+          "quote": "标的公司10.00%股权已登记至赛力斯汽车名下",
+          "page": 1,
+          "source": "赛力斯",
+          "published": "2025-04-01",
+          "label": "过户登记"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Jc71c8-058",
+    "context": "lin-earnings",
+    "question": "修正预告我看到了，2025 年报摘要里实际归母净利润出来了吗？",
+    "at": "2026-04-28",
+    "expected": "截至此时档案缺年报实际值，只有预告和修正区间。不得用区间代替实际数，也不能引用次日年报。",
+    "evidence": [],
+    "fields": [],
+    "sources": [
+      {
+        "id": "lin2",
+        "kind": "事实",
+        "number": "2026-0016",
+        "published": "2026-04-28",
+        "source": "林州重机",
+        "grade": "A",
+        "location": "第 1 页 · 一（三）修正后的预计业绩 · 原预计 / 最新预计，单位为万元",
+        "occurred": "2025 年度",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225204432.PDF"
+      }
+    ],
+    "answer": {
+      "kind": "insufficient",
+      "title": "现有材料还不能确认",
+      "detail": "该时点仅能引用业绩预告，不能将预告当作年报实绩。",
+      "story": "lin-earnings",
+      "at": "2026-04-28",
+      "citations": [
+        {
+          "id": "lin2",
+          "quote": "850 ～ 1,200  -4,900 ～ -4,500",
+          "page": 1,
+          "source": "林州重机",
+          "published": "2026-04-28",
+          "label": "修正前后 · 万元"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,442 @@
+[
+  {
+    "id": "Jeb68d-001",
+    "caseId": "B13",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 1
+  },
+  {
+    "id": "Jeb68d-002",
+    "caseId": "B18",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-003",
+    "caseId": "B29",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 0
+  },
+  {
+    "id": "Jeb68d-004",
+    "caseId": "B03",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 1
+  },
+  {
+    "id": "Jeb68d-005",
+    "caseId": "B10",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-006",
+    "caseId": "B31",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 0
+  },
+  {
+    "id": "Jeb68d-007",
+    "caseId": "B09",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 1
+  },
+  {
+    "id": "Jeb68d-008",
+    "caseId": "B04",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 1
+  },
+  {
+    "id": "Jeb68d-009",
+    "caseId": "B35",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 0
+  },
+  {
+    "id": "Jeb68d-010",
+    "caseId": "B24",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 3
+  },
+  {
+    "id": "Jeb68d-011",
+    "caseId": "B34",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 0
+  },
+  {
+    "id": "Jeb68d-012",
+    "caseId": "B40",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 0
+  },
+  {
+    "id": "Jeb68d-013",
+    "caseId": "B20",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 1
+  },
+  {
+    "id": "Jeb68d-014",
+    "caseId": "B21",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-015",
+    "caseId": "B08",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-016",
+    "caseId": "B15",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-017",
+    "caseId": "B17",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-018",
+    "caseId": "B36",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 0
+  },
+  {
+    "id": "Jeb68d-019",
+    "caseId": "B19",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-020",
+    "caseId": "B33",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 0
+  },
+  {
+    "id": "Jeb68d-021",
+    "caseId": "B11",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-022",
+    "caseId": "B01",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-023",
+    "caseId": "B39",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 0
+  },
+  {
+    "id": "Jeb68d-024",
+    "caseId": "B25",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 1
+  },
+  {
+    "id": "Jeb68d-025",
+    "caseId": "B37",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 0
+  },
+  {
+    "id": "Jeb68d-026",
+    "caseId": "B05",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-027",
+    "caseId": "B28",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 1
+  },
+  {
+    "id": "Jeb68d-028",
+    "caseId": "B07",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 1
+  },
+  {
+    "id": "Jeb68d-029",
+    "caseId": "B30",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 0
+  },
+  {
+    "id": "Jeb68d-030",
+    "caseId": "B27",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 1
+  },
+  {
+    "id": "Jeb68d-031",
+    "caseId": "B32",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-032",
+    "caseId": "B16",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-033",
+    "caseId": "B12",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 3
+  },
+  {
+    "id": "Jeb68d-034",
+    "caseId": "B02",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 1
+  },
+  {
+    "id": "Jeb68d-035",
+    "caseId": "B26",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 1
+  },
+  {
+    "id": "Jeb68d-036",
+    "caseId": "B23",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-037",
+    "caseId": "B14",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-038",
+    "caseId": "B38",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 0
+  },
+  {
+    "id": "Jeb68d-039",
+    "caseId": "B22",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 2
+  },
+  {
+    "id": "Jeb68d-040",
+    "caseId": "B06",
+    "methods": [
+      "answer",
+      "answerNoGraph",
+      "answerBge",
+      "answerBgeNoGraph"
+    ],
+    "citations": 3
+  }
+]

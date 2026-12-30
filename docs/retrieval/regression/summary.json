@@ -1,0 +1,1329 @@
+{
+  "phase": "regression",
+  "head": "85a4003a81f8beccaca5c4ceac62d3a54e513cd6",
+  "dirty": false,
+  "created": "2026-12-30T10:21:33.946Z",
+  "assessed": false,
+  "total": 40,
+  "excluded": [],
+  "setup": {
+    "initMs": 1267.95767,
+    "warmupMs": 164.14742,
+    "wallMs": 12092.88608
+  },
+  "combined": {
+    "n": 40,
+    "counts": {
+      "content": 24,
+      "number": 4,
+      "gap": 4,
+      "outside": 8
+    },
+    "event": {
+      "event": {
+        "positive": 32,
+        "match": 32,
+        "missed": [],
+        "abstained": [],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      },
+      "eventBge": {
+        "positive": 32,
+        "match": 32,
+        "missed": [],
+        "abstained": [],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      },
+      "intake": {
+        "positive": 32,
+        "match": 27,
+        "missed": [
+          "B02",
+          "B04",
+          "B05",
+          "B06",
+          "B29"
+        ],
+        "abstained": [
+          "B02",
+          "B04",
+          "B05",
+          "B06",
+          "B29"
+        ],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      },
+      "answer": {
+        "positive": 32,
+        "match": 32,
+        "missed": [],
+        "abstained": [],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      },
+      "answerNoGraph": {
+        "positive": 32,
+        "match": 32,
+        "missed": [],
+        "abstained": [],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      },
+      "answerBge": {
+        "positive": 32,
+        "match": 32,
+        "missed": [],
+        "abstained": [],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      },
+      "answerBgeNoGraph": {
+        "positive": 32,
+        "match": 32,
+        "missed": [],
+        "abstained": [],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      }
+    },
+    "number": {
+      "locator": {
+        "hit": 4,
+        "n": 4,
+        "rate": 1
+      },
+      "notLocated": [],
+      "returned": {
+        "answer": {
+          "files": {
+            "hit": 4,
+            "n": 4,
+            "rate": 1
+          },
+          "sentences": {
+            "hit": 4,
+            "n": 4,
+            "rate": 1
+          },
+          "missing": []
+        },
+        "answerNoGraph": {
+          "files": {
+            "hit": 4,
+            "n": 4,
+            "rate": 1
+          },
+          "sentences": {
+            "hit": 4,
+            "n": 4,
+            "rate": 1
+          },
+          "missing": []
+        },
+        "answerBge": {
+          "files": {
+            "hit": 4,
+            "n": 4,
+            "rate": 1
+          },
+          "sentences": {
+            "hit": 4,
+            "n": 4,
+            "rate": 1
+          },
+          "missing": []
+        },
+        "answerBgeNoGraph": {
+          "files": {
+            "hit": 4,
+            "n": 4,
+            "rate": 1
+          },
+          "sentences": {
+            "hit": 4,
+            "n": 4,
+            "rate": 1
+          },
+          "missing": []
+        }
+      }
+    },
+    "body": {
+      "n": 24,
+      "pools": {
+        "passagesLt3": 2,
+        "passagesLe3": 6,
+        "filesLt3": 7,
+        "filesLe3": 13,
+        "unavailable": [],
+        "bgeFallback": []
+      },
+      "scores": {
+        "keyword": {
+          "n": 24,
+          "recall": 0.756944,
+          "documentRecall": 0.979167,
+          "full": 13,
+          "filesFull": 23,
+          "misses": [
+            "B05",
+            "B06",
+            "B11",
+            "B12",
+            "B15",
+            "B16",
+            "B17",
+            "B21",
+            "B22",
+            "B23",
+            "B24"
+          ],
+          "missingFiles": [
+            "B05"
+          ],
+          "versusKeywordBge": {
+            "n": 24,
+            "better": [
+              "B12",
+              "B18",
+              "B24"
+            ],
+            "worse": [
+              "B05",
+              "B15",
+              "B17",
+              "B22"
+            ],
+            "ties": 17
+          }
+        },
+        "bm25": {
+          "n": 24,
+          "recall": 0.784722,
+          "documentRecall": 0.9375,
+          "full": 16,
+          "filesFull": 22,
+          "misses": [
+            "B04",
+            "B06",
+            "B11",
+            "B16",
+            "B18",
+            "B21",
+            "B23",
+            "B24"
+          ],
+          "missingFiles": [
+            "B04",
+            "B06"
+          ],
+          "versusKeywordBge": {
+            "n": 24,
+            "better": [
+              "B12"
+            ],
+            "worse": [
+              "B04",
+              "B24"
+            ],
+            "ties": 21
+          }
+        },
+        "keywordBge": {
+          "n": 24,
+          "recall": 0.8125,
+          "documentRecall": 0.979167,
+          "full": 16,
+          "filesFull": 23,
+          "misses": [
+            "B06",
+            "B11",
+            "B12",
+            "B16",
+            "B18",
+            "B21",
+            "B23",
+            "B24"
+          ],
+          "missingFiles": [
+            "B06"
+          ],
+          "versusKeywordBge": {
+            "n": 24,
+            "better": [],
+            "worse": [],
+            "ties": 24
+          }
+        },
+        "fusion": {
+          "n": 24,
+          "recall": 0.798611,
+          "documentRecall": 0.9375,
+          "full": 16,
+          "filesFull": 22,
+          "misses": [
+            "B04",
+            "B06",
+            "B16",
+            "B18",
+            "B21",
+            "B22",
+            "B23",
+            "B24"
+          ],
+          "missingFiles": [
+            "B04",
+            "B06"
+          ],
+          "versusKeywordBge": {
+            "n": 24,
+            "better": [
+              "B11",
+              "B12"
+            ],
+            "worse": [
+              "B04",
+              "B22"
+            ],
+            "ties": 20
+          }
+        },
+        "reordered": {
+          "n": 24,
+          "recall": 0.958333,
+          "documentRecall": 1,
+          "full": 22,
+          "filesFull": 24,
+          "misses": [
+            "B11",
+            "B21"
+          ],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 24,
+            "better": [
+              "B06",
+              "B12",
+              "B16",
+              "B18",
+              "B23",
+              "B24"
+            ],
+            "worse": [],
+            "ties": 18
+          }
+        },
+        "hybrid": {
+          "n": 24,
+          "recall": 0.958333,
+          "documentRecall": 1,
+          "full": 22,
+          "filesFull": 24,
+          "misses": [
+            "B11",
+            "B21"
+          ],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 24,
+            "better": [
+              "B06",
+              "B12",
+              "B16",
+              "B18",
+              "B23",
+              "B24"
+            ],
+            "worse": [],
+            "ties": 18
+          }
+        },
+        "hybridGraph": {
+          "n": 24,
+          "recall": 0.979167,
+          "documentRecall": 1,
+          "full": 23,
+          "filesFull": 24,
+          "misses": [
+            "B21"
+          ],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 24,
+            "better": [
+              "B06",
+              "B11",
+              "B12",
+              "B16",
+              "B18",
+              "B23",
+              "B24"
+            ],
+            "worse": [],
+            "ties": 17
+          }
+        },
+        "defaultGraph": {
+          "n": 24,
+          "recall": 0.979167,
+          "documentRecall": 1,
+          "full": 23,
+          "filesFull": 24,
+          "misses": [
+            "B21"
+          ],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 24,
+            "better": [
+              "B06",
+              "B11",
+              "B12",
+              "B16",
+              "B18",
+              "B23",
+              "B24"
+            ],
+            "worse": [],
+            "ties": 17
+          }
+        },
+        "answer": {
+          "n": 24,
+          "recall": 1,
+          "documentRecall": 1,
+          "full": 24,
+          "filesFull": 24,
+          "misses": [],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 24,
+            "better": [
+              "B06",
+              "B11",
+              "B12",
+              "B16",
+              "B18",
+              "B21",
+              "B23",
+              "B24"
+            ],
+            "worse": [],
+            "ties": 16
+          }
+        },
+        "answerNoGraph": {
+          "n": 24,
+          "recall": 1,
+          "documentRecall": 1,
+          "full": 24,
+          "filesFull": 24,
+          "misses": [],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 24,
+            "better": [
+              "B06",
+              "B11",
+              "B12",
+              "B16",
+              "B18",
+              "B21",
+              "B23",
+              "B24"
+            ],
+            "worse": [],
+            "ties": 16
+          }
+        },
+        "answerBge": {
+          "n": 24,
+          "recall": 1,
+          "documentRecall": 1,
+          "full": 24,
+          "filesFull": 24,
+          "misses": [],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 24,
+            "better": [
+              "B06",
+              "B11",
+              "B12",
+              "B16",
+              "B18",
+              "B21",
+              "B23",
+              "B24"
+            ],
+            "worse": [],
+            "ties": 16
+          }
+        },
+        "answerBgeNoGraph": {
+          "n": 24,
+          "recall": 1,
+          "documentRecall": 1,
+          "full": 24,
+          "filesFull": 24,
+          "misses": [],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 24,
+            "better": [
+              "B06",
+              "B11",
+              "B12",
+              "B16",
+              "B18",
+              "B21",
+              "B23",
+              "B24"
+            ],
+            "worse": [],
+            "ties": 16
+          }
+        }
+      },
+      "pairs": {
+        "fusion-keywordBge": {
+          "n": 24,
+          "better": [
+            "B11",
+            "B12"
+          ],
+          "worse": [
+            "B04",
+            "B22"
+          ],
+          "ties": 20
+        },
+        "hybrid-fusion": {
+          "n": 24,
+          "better": [
+            "B04",
+            "B06",
+            "B16",
+            "B18",
+            "B22",
+            "B23",
+            "B24"
+          ],
+          "worse": [
+            "B11"
+          ],
+          "ties": 16
+        },
+        "hybrid-reordered": {
+          "n": 24,
+          "better": [],
+          "worse": [],
+          "ties": 24
+        },
+        "hybridGraph-hybrid": {
+          "n": 24,
+          "better": [
+            "B11"
+          ],
+          "worse": [],
+          "ties": 23
+        },
+        "defaultGraph-reordered": {
+          "n": 24,
+          "better": [
+            "B11"
+          ],
+          "worse": [],
+          "ties": 23
+        },
+        "hybridGraph-defaultGraph": {
+          "n": 24,
+          "better": [],
+          "worse": [],
+          "ties": 24
+        },
+        "answer-answerNoGraph": {
+          "n": 24,
+          "better": [],
+          "worse": [],
+          "ties": 24
+        },
+        "answerBge-answerBgeNoGraph": {
+          "n": 24,
+          "better": [],
+          "worse": [],
+          "ties": 24
+        },
+        "answerBge-answer": {
+          "n": 24,
+          "better": [],
+          "worse": [],
+          "ties": 24
+        }
+      },
+      "compression": {
+        "keyword": {
+          "n": 24,
+          "all": 93,
+          "before": 89,
+          "after": 69,
+          "beforeRate": 0.956989,
+          "afterRate": 0.741935,
+          "amongRetrieved": 0.775281,
+          "rawChars": 2254,
+          "keptChars": 1658,
+          "remaining": 0.735581,
+          "dropped": [
+            "B06",
+            "B11",
+            "B12",
+            "B15",
+            "B17",
+            "B21",
+            "B22",
+            "B23",
+            "B24"
+          ],
+          "missing": [
+            "B05",
+            "B06",
+            "B11",
+            "B12",
+            "B15",
+            "B16",
+            "B17",
+            "B21",
+            "B22",
+            "B23",
+            "B24"
+          ]
+        },
+        "bm25": {
+          "n": 24,
+          "all": 93,
+          "before": 82,
+          "after": 75,
+          "beforeRate": 0.88172,
+          "afterRate": 0.806452,
+          "amongRetrieved": 0.914634,
+          "rawChars": 2260,
+          "keptChars": 1826,
+          "remaining": 0.807965,
+          "dropped": [
+            "B11",
+            "B18",
+            "B21",
+            "B23"
+          ],
+          "missing": [
+            "B04",
+            "B06",
+            "B11",
+            "B16",
+            "B18",
+            "B21",
+            "B23",
+            "B24"
+          ]
+        },
+        "keywordBge": {
+          "n": 24,
+          "all": 93,
+          "before": 89,
+          "after": 72,
+          "beforeRate": 0.956989,
+          "afterRate": 0.774194,
+          "amongRetrieved": 0.808989,
+          "rawChars": 2449,
+          "keptChars": 1720,
+          "remaining": 0.702327,
+          "dropped": [
+            "B11",
+            "B12",
+            "B18",
+            "B21",
+            "B23",
+            "B24"
+          ],
+          "missing": [
+            "B06",
+            "B11",
+            "B12",
+            "B16",
+            "B18",
+            "B21",
+            "B23",
+            "B24"
+          ]
+        },
+        "fusion": {
+          "n": 24,
+          "all": 93,
+          "before": 85,
+          "after": 78,
+          "beforeRate": 0.913978,
+          "afterRate": 0.83871,
+          "amongRetrieved": 0.917647,
+          "rawChars": 2300,
+          "keptChars": 1796,
+          "remaining": 0.78087,
+          "dropped": [
+            "B18",
+            "B21",
+            "B23",
+            "B24"
+          ],
+          "missing": [
+            "B04",
+            "B06",
+            "B16",
+            "B18",
+            "B21",
+            "B22",
+            "B23",
+            "B24"
+          ]
+        },
+        "reordered": {
+          "n": 24,
+          "all": 93,
+          "before": 93,
+          "after": 89,
+          "beforeRate": 1,
+          "afterRate": 0.956989,
+          "amongRetrieved": 0.956989,
+          "rawChars": 2108,
+          "keptChars": 1715,
+          "remaining": 0.813567,
+          "dropped": [
+            "B11",
+            "B21"
+          ],
+          "missing": [
+            "B11",
+            "B21"
+          ]
+        },
+        "hybrid": {
+          "n": 24,
+          "all": 93,
+          "before": 93,
+          "after": 89,
+          "beforeRate": 1,
+          "afterRate": 0.956989,
+          "amongRetrieved": 0.956989,
+          "rawChars": 2100,
+          "keptChars": 1717,
+          "remaining": 0.817619,
+          "dropped": [
+            "B11",
+            "B21"
+          ],
+          "missing": [
+            "B11",
+            "B21"
+          ]
+        },
+        "hybridGraph": {
+          "n": 24,
+          "all": 93,
+          "before": 93,
+          "after": 91,
+          "beforeRate": 1,
+          "afterRate": 0.978495,
+          "amongRetrieved": 0.978495,
+          "rawChars": 2026,
+          "keptChars": 1733,
+          "remaining": 0.85538,
+          "dropped": [
+            "B21"
+          ],
+          "missing": [
+            "B21"
+          ]
+        },
+        "defaultGraph": {
+          "n": 24,
+          "all": 93,
+          "before": 93,
+          "after": 91,
+          "beforeRate": 1,
+          "afterRate": 0.978495,
+          "amongRetrieved": 0.978495,
+          "rawChars": 2034,
+          "keptChars": 1731,
+          "remaining": 0.851032,
+          "dropped": [
+            "B21"
+          ],
+          "missing": [
+            "B21"
+          ]
+        },
+        "answer": {
+          "n": 24,
+          "all": 93,
+          "before": 93,
+          "after": 93,
+          "beforeRate": 1,
+          "afterRate": 1,
+          "amongRetrieved": 1,
+          "rawChars": 1470,
+          "keptChars": 1102,
+          "remaining": 0.74966,
+          "dropped": [],
+          "missing": []
+        },
+        "answerNoGraph": {
+          "n": 24,
+          "all": 93,
+          "before": 93,
+          "after": 93,
+          "beforeRate": 1,
+          "afterRate": 1,
+          "amongRetrieved": 1,
+          "rawChars": 1470,
+          "keptChars": 1102,
+          "remaining": 0.74966,
+          "dropped": [],
+          "missing": []
+        },
+        "answerBge": {
+          "n": 24,
+          "all": 93,
+          "before": 93,
+          "after": 93,
+          "beforeRate": 1,
+          "afterRate": 1,
+          "amongRetrieved": 1,
+          "rawChars": 1470,
+          "keptChars": 1102,
+          "remaining": 0.74966,
+          "dropped": [],
+          "missing": []
+        },
+        "answerBgeNoGraph": {
+          "n": 24,
+          "all": 93,
+          "before": 93,
+          "after": 93,
+          "beforeRate": 1,
+          "afterRate": 1,
+          "amongRetrieved": 1,
+          "rawChars": 1470,
+          "keptChars": 1102,
+          "remaining": 0.74966,
+          "dropped": [],
+          "missing": []
+        }
+      }
+    },
+    "gapVisibleOnly": null,
+    "answers": {
+      "answer": {
+        "automatic": {
+          "answered": 28,
+          "cited": 29,
+          "emptyAnswer": [],
+          "exact": {
+            "hit": 50,
+            "n": 50,
+            "rate": 1
+          },
+          "exactAndTimely": {
+            "hit": 50,
+            "n": 50,
+            "rate": 1
+          },
+          "allRefsValid": {
+            "hit": 29,
+            "n": 29,
+            "rate": 1
+          },
+          "badRefs": [],
+          "gap": {
+            "insufficient": [
+              "B29",
+              "B30",
+              "B31",
+              "B32"
+            ],
+            "clarify": [],
+            "blocked": [],
+            "later": [],
+            "answer": []
+          },
+          "truncated": {
+            "n": 37,
+            "changed": []
+          },
+          "narrowed": {
+            "n": 0,
+            "changed": []
+          }
+        },
+        "reviewed": null
+      },
+      "answerNoGraph": {
+        "automatic": {
+          "answered": 28,
+          "cited": 29,
+          "emptyAnswer": [],
+          "exact": {
+            "hit": 50,
+            "n": 50,
+            "rate": 1
+          },
+          "exactAndTimely": {
+            "hit": 50,
+            "n": 50,
+            "rate": 1
+          },
+          "allRefsValid": {
+            "hit": 29,
+            "n": 29,
+            "rate": 1
+          },
+          "badRefs": [],
+          "gap": {
+            "insufficient": [
+              "B29",
+              "B30",
+              "B31",
+              "B32"
+            ],
+            "clarify": [],
+            "blocked": [],
+            "later": [],
+            "answer": []
+          },
+          "truncated": {
+            "n": 37,
+            "changed": []
+          },
+          "narrowed": {
+            "n": 0,
+            "changed": []
+          }
+        },
+        "reviewed": null
+      },
+      "answerBge": {
+        "automatic": {
+          "answered": 28,
+          "cited": 29,
+          "emptyAnswer": [],
+          "exact": {
+            "hit": 50,
+            "n": 50,
+            "rate": 1
+          },
+          "exactAndTimely": {
+            "hit": 50,
+            "n": 50,
+            "rate": 1
+          },
+          "allRefsValid": {
+            "hit": 29,
+            "n": 29,
+            "rate": 1
+          },
+          "badRefs": [],
+          "gap": {
+            "insufficient": [
+              "B29",
+              "B30",
+              "B31",
+              "B32"
+            ],
+            "clarify": [],
+            "blocked": [],
+            "later": [],
+            "answer": []
+          },
+          "truncated": {
+            "n": 37,
+            "changed": []
+          },
+          "narrowed": {
+            "n": 0,
+            "changed": []
+          }
+        },
+        "reviewed": null
+      },
+      "answerBgeNoGraph": {
+        "automatic": {
+          "answered": 28,
+          "cited": 29,
+          "emptyAnswer": [],
+          "exact": {
+            "hit": 50,
+            "n": 50,
+            "rate": 1
+          },
+          "exactAndTimely": {
+            "hit": 50,
+            "n": 50,
+            "rate": 1
+          },
+          "allRefsValid": {
+            "hit": 29,
+            "n": 29,
+            "rate": 1
+          },
+          "badRefs": [],
+          "gap": {
+            "insufficient": [
+              "B29",
+              "B30",
+              "B31",
+              "B32"
+            ],
+            "clarify": [],
+            "blocked": [],
+            "later": [],
+            "answer": []
+          },
+          "truncated": {
+            "n": 37,
+            "changed": []
+          },
+          "narrowed": {
+            "n": 0,
+            "changed": []
+          }
+        },
+        "reviewed": null
+      }
+    },
+    "reviewerPairs": {},
+    "checks": {
+      "unsafe": [],
+      "scopeErrors": [],
+      "badRefs": [],
+      "signals": [],
+      "routeIssue": [],
+      "intakeIssue": []
+    },
+    "latencies": {
+      "encode": {
+        "n": 40,
+        "medianMs": 30.8608,
+        "p95Ms": 41.3132
+      },
+      "answer": {
+        "n": 40,
+        "medianMs": 22.7648,
+        "p95Ms": 56.3313
+      },
+      "answerNoGraph": {
+        "n": 40,
+        "medianMs": 22.0741,
+        "p95Ms": 55.773
+      },
+      "answerBge": {
+        "n": 40,
+        "medianMs": 21.8269,
+        "p95Ms": 58.6247
+      },
+      "answerBgeWithQuery": {
+        "n": 40,
+        "medianMs": 53.8221,
+        "p95Ms": 99.938
+      },
+      "answerBgeNoGraph": {
+        "n": 40,
+        "medianMs": 22.0487,
+        "p95Ms": 54.8258
+      },
+      "answerBgeNoGraphWithQuery": {
+        "n": 40,
+        "medianMs": 56.4715,
+        "p95Ms": 95.3017
+      },
+      "route": {
+        "n": 40,
+        "medianMs": 5.8635,
+        "p95Ms": 21.4138
+      },
+      "routeBge": {
+        "n": 40,
+        "medianMs": 4.4889,
+        "p95Ms": 16.8696
+      },
+      "intake": {
+        "n": 40,
+        "medianMs": 5.3489,
+        "p95Ms": 10.0988
+      },
+      "scope": {
+        "n": 28,
+        "medianMs": 2.6185,
+        "p95Ms": 5.6418
+      },
+      "buildGraph": {
+        "n": 28,
+        "medianMs": 1.4427,
+        "p95Ms": 2.8401
+      },
+      "keyword": {
+        "n": 28,
+        "medianMs": 0.235,
+        "p95Ms": 0.5759
+      },
+      "bm25": {
+        "n": 28,
+        "medianMs": 0.0929,
+        "p95Ms": 0.2767
+      },
+      "keywordBge": {
+        "n": 28,
+        "medianMs": 0.3464,
+        "p95Ms": 0.9333
+      },
+      "fusion": {
+        "n": 28,
+        "medianMs": 0.1768,
+        "p95Ms": 0.4547
+      },
+      "reordered": {
+        "n": 28,
+        "medianMs": 0.3126,
+        "p95Ms": 0.7711
+      },
+      "hybrid": {
+        "n": 28,
+        "medianMs": 0.4088,
+        "p95Ms": 0.9467
+      },
+      "hybridGraphSearch": {
+        "n": 28,
+        "medianMs": 0.056,
+        "p95Ms": 0.3438
+      },
+      "hybridGraph": {
+        "n": 28,
+        "medianMs": 2.2254,
+        "p95Ms": 3.4806
+      },
+      "defaultGraphSearch": {
+        "n": 28,
+        "medianMs": 0.0138,
+        "p95Ms": 0.1423
+      },
+      "defaultGraph": {
+        "n": 28,
+        "medianMs": 1.8482,
+        "p95Ms": 3.3955
+      },
+      "keywordTotal": {
+        "n": 28,
+        "medianMs": 2.8728,
+        "p95Ms": 6.1256
+      },
+      "bm25Total": {
+        "n": 28,
+        "medianMs": 2.7362,
+        "p95Ms": 5.9186
+      },
+      "keywordBgeTotal": {
+        "n": 28,
+        "medianMs": 36.766,
+        "p95Ms": 48.1565
+      },
+      "fusionTotal": {
+        "n": 28,
+        "medianMs": 36.5387,
+        "p95Ms": 47.6525
+      },
+      "reorderedTotal": {
+        "n": 28,
+        "medianMs": 2.8847,
+        "p95Ms": 6.017
+      },
+      "hybridTotal": {
+        "n": 28,
+        "medianMs": 36.8785,
+        "p95Ms": 47.8515
+      },
+      "hybridGraphTotal": {
+        "n": 28,
+        "medianMs": 38.1404,
+        "p95Ms": 50.8667
+      },
+      "defaultGraphTotal": {
+        "n": 28,
+        "medianMs": 4.4697,
+        "p95Ms": 8.8992
+      },
+      "locate": {
+        "n": 4,
+        "medianMs": 0.0765,
+        "p95Ms": 0.1135
+      }
+    },
+    "contentLatencies": {
+      "encode": {
+        "n": 24,
+        "medianMs": 35.8225,
+        "p95Ms": 41.3132
+      },
+      "answer": {
+        "n": 24,
+        "medianMs": 28.8553,
+        "p95Ms": 88.4681
+      },
+      "answerNoGraph": {
+        "n": 24,
+        "medianMs": 34.5423,
+        "p95Ms": 73.4267
+      },
+      "answerBge": {
+        "n": 24,
+        "medianMs": 31.3987,
+        "p95Ms": 81.3065
+      },
+      "answerBgeWithQuery": {
+        "n": 24,
+        "medianMs": 68.1976,
+        "p95Ms": 109.4832
+      },
+      "answerBgeNoGraph": {
+        "n": 24,
+        "medianMs": 26.4632,
+        "p95Ms": 58.8548
+      },
+      "answerBgeNoGraphWithQuery": {
+        "n": 24,
+        "medianMs": 62.4467,
+        "p95Ms": 96.5656
+      },
+      "route": {
+        "n": 24,
+        "medianMs": 6.4194,
+        "p95Ms": 17.5526
+      },
+      "routeBge": {
+        "n": 24,
+        "medianMs": 5.5557,
+        "p95Ms": 13.6369
+      },
+      "intake": {
+        "n": 24,
+        "medianMs": 5.0823,
+        "p95Ms": 9.9813
+      },
+      "scope": {
+        "n": 24,
+        "medianMs": 2.6185,
+        "p95Ms": 5.6418
+      },
+      "buildGraph": {
+        "n": 24,
+        "medianMs": 1.4427,
+        "p95Ms": 2.8401
+      },
+      "keyword": {
+        "n": 24,
+        "medianMs": 0.235,
+        "p95Ms": 0.5759
+      },
+      "bm25": {
+        "n": 24,
+        "medianMs": 0.0929,
+        "p95Ms": 0.2767
+      },
+      "keywordBge": {
+        "n": 24,
+        "medianMs": 0.3464,
+        "p95Ms": 0.9333
+      },
+      "fusion": {
+        "n": 24,
+        "medianMs": 0.1768,
+        "p95Ms": 0.4547
+      },
+      "reordered": {
+        "n": 24,
+        "medianMs": 0.3126,
+        "p95Ms": 0.7711
+      },
+      "hybrid": {
+        "n": 24,
+        "medianMs": 0.4088,
+        "p95Ms": 0.9467
+      },
+      "hybridGraphSearch": {
+        "n": 24,
+        "medianMs": 0.065,
+        "p95Ms": 0.3438
+      },
+      "hybridGraph": {
+        "n": 24,
+        "medianMs": 2.2254,
+        "p95Ms": 3.4806
+      },
+      "defaultGraphSearch": {
+        "n": 24,
+        "medianMs": 0.0197,
+        "p95Ms": 0.1423
+      },
+      "defaultGraph": {
+        "n": 24,
+        "medianMs": 1.8482,
+        "p95Ms": 3.3955
+      },
+      "keywordTotal": {
+        "n": 24,
+        "medianMs": 2.8728,
+        "p95Ms": 6.1256
+      },
+      "bm25Total": {
+        "n": 24,
+        "medianMs": 2.7362,
+        "p95Ms": 5.9186
+      },
+      "keywordBgeTotal": {
+        "n": 24,
+        "medianMs": 37.8127,
+        "p95Ms": 48.1565
+      },
+      "fusionTotal": {
+        "n": 24,
+        "medianMs": 37.6431,
+        "p95Ms": 47.6525
+      },
+      "reorderedTotal": {
+        "n": 24,
+        "medianMs": 2.8847,
+        "p95Ms": 6.017
+      },
+      "hybridTotal": {
+        "n": 24,
+        "medianMs": 37.8203,
+        "p95Ms": 47.8515
+      },
+      "hybridGraphTotal": {
+        "n": 24,
+        "medianMs": 39.3708,
+        "p95Ms": 50.8667
+      },
+      "defaultGraphTotal": {
+        "n": 24,
+        "medianMs": 4.4697,
+        "p95Ms": 8.8992
+      }
+    }
+  }
+}

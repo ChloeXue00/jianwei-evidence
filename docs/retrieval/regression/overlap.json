@@ -1,0 +1,10 @@
+{
+  "past": [
+    "tests/ask.test.ts",
+    "tests/askDialogue.test.ts",
+    "tests/askCompound.test.ts",
+    "src/core/askNext.ts"
+  ],
+  "matches": [],
+  "excluded": []
+}

@@ -1,0 +1,7729 @@
+{
+  "phase": "holdout",
+  "head": "85a4003a81f8beccaca5c4ceac62d3a54e513cd6",
+  "dirty": false,
+  "created": "2026-12-30T10:09:03.461Z",
+  "assessed": false,
+  "total": 56,
+  "excluded": [],
+  "setup": {
+    "initMs": 2119.27046,
+    "warmupMs": 218.95421,
+    "wallMs": 16476.09579
+  },
+  "combined": {
+    "n": 56,
+    "counts": {
+      "content": 36,
+      "number": 4,
+      "gap": 8,
+      "outside": 8
+    },
+    "event": {
+      "event": {
+        "positive": 48,
+        "match": 29,
+        "missed": [
+          "S01",
+          "S04",
+          "S06",
+          "S07",
+          "S11",
+          "S13",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S27",
+          "S32",
+          "S37",
+          "H04",
+          "H11",
+          "H14",
+          "H15"
+        ],
+        "abstained": [
+          "S01",
+          "S04",
+          "S06",
+          "S07",
+          "S11",
+          "S13",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S27",
+          "S32",
+          "S37",
+          "H04",
+          "H11",
+          "H14",
+          "H15"
+        ],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      },
+      "eventBge": {
+        "positive": 48,
+        "match": 29,
+        "missed": [
+          "S01",
+          "S04",
+          "S06",
+          "S07",
+          "S11",
+          "S13",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S27",
+          "S32",
+          "S37",
+          "H04",
+          "H11",
+          "H14",
+          "H15"
+        ],
+        "abstained": [
+          "S01",
+          "S04",
+          "S06",
+          "S07",
+          "S11",
+          "S13",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S27",
+          "S32",
+          "S37",
+          "H04",
+          "H11",
+          "H14",
+          "H15"
+        ],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      },
+      "intake": {
+        "positive": 48,
+        "match": 6,
+        "missed": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S06",
+          "S07",
+          "S08",
+          "S11",
+          "S12",
+          "S13",
+          "S14",
+          "S15",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S25",
+          "S26",
+          "S28",
+          "S31",
+          "S32",
+          "S33",
+          "S34",
+          "S35",
+          "S36",
+          "S38",
+          "H02",
+          "H04",
+          "H05",
+          "H06",
+          "H07",
+          "H08",
+          "H09",
+          "H10",
+          "H11",
+          "H12",
+          "H13",
+          "H14",
+          "H15",
+          "H16"
+        ],
+        "abstained": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S06",
+          "S07",
+          "S08",
+          "S11",
+          "S12",
+          "S13",
+          "S14",
+          "S15",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S25",
+          "S26",
+          "S28",
+          "S31",
+          "S32",
+          "S33",
+          "S34",
+          "S35",
+          "S36",
+          "S38",
+          "H02",
+          "H04",
+          "H05",
+          "H06",
+          "H07",
+          "H08",
+          "H09",
+          "H10",
+          "H11",
+          "H12",
+          "H13",
+          "H14",
+          "H15",
+          "H16"
+        ],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      },
+      "answer": {
+        "positive": 48,
+        "match": 28,
+        "missed": [
+          "S01",
+          "S04",
+          "S06",
+          "S07",
+          "S11",
+          "S13",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S27",
+          "S32",
+          "S33",
+          "S37",
+          "H04",
+          "H11",
+          "H14",
+          "H15"
+        ],
+        "abstained": [
+          "S01",
+          "S04",
+          "S06",
+          "S07",
+          "S11",
+          "S13",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S27",
+          "S32",
+          "S33",
+          "S37",
+          "H04",
+          "H11",
+          "H14",
+          "H15"
+        ],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      },
+      "answerNoGraph": {
+        "positive": 48,
+        "match": 28,
+        "missed": [
+          "S01",
+          "S04",
+          "S06",
+          "S07",
+          "S11",
+          "S13",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S27",
+          "S32",
+          "S33",
+          "S37",
+          "H04",
+          "H11",
+          "H14",
+          "H15"
+        ],
+        "abstained": [
+          "S01",
+          "S04",
+          "S06",
+          "S07",
+          "S11",
+          "S13",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S27",
+          "S32",
+          "S33",
+          "S37",
+          "H04",
+          "H11",
+          "H14",
+          "H15"
+        ],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      },
+      "answerBge": {
+        "positive": 48,
+        "match": 28,
+        "missed": [
+          "S01",
+          "S04",
+          "S06",
+          "S07",
+          "S11",
+          "S13",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S27",
+          "S32",
+          "S33",
+          "S37",
+          "H04",
+          "H11",
+          "H14",
+          "H15"
+        ],
+        "abstained": [
+          "S01",
+          "S04",
+          "S06",
+          "S07",
+          "S11",
+          "S13",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S27",
+          "S32",
+          "S33",
+          "S37",
+          "H04",
+          "H11",
+          "H14",
+          "H15"
+        ],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      },
+      "answerBgeNoGraph": {
+        "positive": 48,
+        "match": 28,
+        "missed": [
+          "S01",
+          "S04",
+          "S06",
+          "S07",
+          "S11",
+          "S13",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S27",
+          "S32",
+          "S33",
+          "S37",
+          "H04",
+          "H11",
+          "H14",
+          "H15"
+        ],
+        "abstained": [
+          "S01",
+          "S04",
+          "S06",
+          "S07",
+          "S11",
+          "S13",
+          "S16",
+          "S17",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S27",
+          "S32",
+          "S33",
+          "S37",
+          "H04",
+          "H11",
+          "H14",
+          "H15"
+        ],
+        "wrongStory": [],
+        "negative": 8,
+        "overmerged": []
+      }
+    },
+    "number": {
+      "locator": {
+        "hit": 0,
+        "n": 4,
+        "rate": 0
+      },
+      "notLocated": [
+        "S07",
+        "S17",
+        "S27",
+        "S37"
+      ],
+      "returned": {
+        "answer": {
+          "files": {
+            "hit": 0,
+            "n": 4,
+            "rate": 0
+          },
+          "sentences": {
+            "hit": 0,
+            "n": 4,
+            "rate": 0
+          },
+          "missing": [
+            "S07",
+            "S17",
+            "S27",
+            "S37"
+          ]
+        },
+        "answerNoGraph": {
+          "files": {
+            "hit": 0,
+            "n": 4,
+            "rate": 0
+          },
+          "sentences": {
+            "hit": 0,
+            "n": 4,
+            "rate": 0
+          },
+          "missing": [
+            "S07",
+            "S17",
+            "S27",
+            "S37"
+          ]
+        },
+        "answerBge": {
+          "files": {
+            "hit": 0,
+            "n": 4,
+            "rate": 0
+          },
+          "sentences": {
+            "hit": 0,
+            "n": 4,
+            "rate": 0
+          },
+          "missing": [
+            "S07",
+            "S17",
+            "S27",
+            "S37"
+          ]
+        },
+        "answerBgeNoGraph": {
+          "files": {
+            "hit": 0,
+            "n": 4,
+            "rate": 0
+          },
+          "sentences": {
+            "hit": 0,
+            "n": 4,
+            "rate": 0
+          },
+          "missing": [
+            "S07",
+            "S17",
+            "S27",
+            "S37"
+          ]
+        }
+      }
+    },
+    "body": {
+      "n": 36,
+      "pools": {
+        "passagesLt3": 4,
+        "passagesLe3": 12,
+        "filesLt3": 13,
+        "filesLe3": 20,
+        "unavailable": [],
+        "bgeFallback": []
+      },
+      "scores": {
+        "keyword": {
+          "n": 36,
+          "recall": 0.819444,
+          "documentRecall": 0.958333,
+          "full": 25,
+          "filesFull": 33,
+          "misses": [
+            "S15",
+            "S16",
+            "S25",
+            "S35",
+            "S36",
+            "H02",
+            "H03",
+            "H07",
+            "H10",
+            "H11",
+            "H15"
+          ],
+          "missingFiles": [
+            "H02",
+            "H03",
+            "H07"
+          ],
+          "versusKeywordBge": {
+            "n": 36,
+            "better": [
+              "S05",
+              "S06",
+              "S15",
+              "S36",
+              "H07",
+              "H14"
+            ],
+            "worse": [
+              "S16",
+              "S35"
+            ],
+            "ties": 28
+          },
+          "multi": {
+            "n": 12,
+            "complete": 6,
+            "ordered": 1,
+            "orderMisses": [
+              "H01",
+              "H02",
+              "H03",
+              "H05",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H01",
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ]
+          }
+        },
+        "bm25": {
+          "n": 36,
+          "recall": 0.791667,
+          "documentRecall": 0.949074,
+          "full": 24,
+          "filesFull": 32,
+          "misses": [
+            "S15",
+            "S16",
+            "S25",
+            "S35",
+            "S36",
+            "H02",
+            "H03",
+            "H07",
+            "H10",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "missingFiles": [
+            "H02",
+            "H03",
+            "H07",
+            "H14"
+          ],
+          "versusKeywordBge": {
+            "n": 36,
+            "better": [
+              "S05",
+              "S06",
+              "S15",
+              "H14"
+            ],
+            "worse": [
+              "S16",
+              "S35"
+            ],
+            "ties": 30
+          },
+          "multi": {
+            "n": 12,
+            "complete": 5,
+            "ordered": 2,
+            "orderMisses": [
+              "H02",
+              "H03",
+              "H05",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H01",
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ]
+          }
+        },
+        "keywordBge": {
+          "n": 36,
+          "recall": 0.773148,
+          "documentRecall": 0.916667,
+          "full": 24,
+          "filesFull": 31,
+          "misses": [
+            "S05",
+            "S06",
+            "S15",
+            "S25",
+            "S36",
+            "H02",
+            "H03",
+            "H07",
+            "H10",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "missingFiles": [
+            "H02",
+            "H03",
+            "H07",
+            "H11",
+            "H14"
+          ],
+          "versusKeywordBge": {
+            "n": 36,
+            "better": [],
+            "worse": [],
+            "ties": 36
+          },
+          "multi": {
+            "n": 12,
+            "complete": 5,
+            "ordered": 3,
+            "orderMisses": [
+              "H01",
+              "H02",
+              "H03",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H14",
+              "H15"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H01",
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ]
+          }
+        },
+        "fusion": {
+          "n": 36,
+          "recall": 0.787037,
+          "documentRecall": 0.912037,
+          "full": 23,
+          "filesFull": 30,
+          "misses": [
+            "S06",
+            "S15",
+            "S16",
+            "S25",
+            "S35",
+            "S36",
+            "H02",
+            "H03",
+            "H07",
+            "H10",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "missingFiles": [
+            "H02",
+            "H03",
+            "H07",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "versusKeywordBge": {
+            "n": 36,
+            "better": [
+              "S05",
+              "S15",
+              "S36",
+              "H14"
+            ],
+            "worse": [
+              "S16",
+              "S35"
+            ],
+            "ties": 30
+          },
+          "multi": {
+            "n": 12,
+            "complete": 5,
+            "ordered": 2,
+            "orderMisses": [
+              "H01",
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H14",
+              "H15"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H01",
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ]
+          }
+        },
+        "reordered": {
+          "n": 36,
+          "recall": 0.898148,
+          "documentRecall": 0.944444,
+          "full": 30,
+          "filesFull": 33,
+          "misses": [
+            "S03",
+            "S05",
+            "H07",
+            "H10",
+            "H14",
+            "H15"
+          ],
+          "missingFiles": [
+            "S03",
+            "H07",
+            "H14"
+          ],
+          "versusKeywordBge": {
+            "n": 36,
+            "better": [
+              "S06",
+              "S15",
+              "S25",
+              "S36",
+              "H02",
+              "H03",
+              "H07",
+              "H11",
+              "H14",
+              "H15"
+            ],
+            "worse": [
+              "S03"
+            ],
+            "ties": 25
+          },
+          "multi": {
+            "n": 12,
+            "complete": 8,
+            "ordered": 3,
+            "orderMisses": [
+              "H01",
+              "H03",
+              "H05",
+              "H07",
+              "H09",
+              "H10",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H01",
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ]
+          }
+        },
+        "hybrid": {
+          "n": 36,
+          "recall": 0.888889,
+          "documentRecall": 0.935185,
+          "full": 29,
+          "filesFull": 32,
+          "misses": [
+            "S03",
+            "S05",
+            "H03",
+            "H07",
+            "H10",
+            "H14",
+            "H15"
+          ],
+          "missingFiles": [
+            "S03",
+            "H03",
+            "H07",
+            "H14"
+          ],
+          "versusKeywordBge": {
+            "n": 36,
+            "better": [
+              "S06",
+              "S15",
+              "S25",
+              "S36",
+              "H02",
+              "H03",
+              "H07",
+              "H11",
+              "H14",
+              "H15"
+            ],
+            "worse": [
+              "S03"
+            ],
+            "ties": 25
+          },
+          "multi": {
+            "n": 12,
+            "complete": 7,
+            "ordered": 3,
+            "orderMisses": [
+              "H01",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H09",
+              "H10",
+              "H14",
+              "H15"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H01",
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ]
+          }
+        },
+        "hybridGraph": {
+          "n": 36,
+          "recall": 0.884259,
+          "documentRecall": 0.944444,
+          "full": 28,
+          "filesFull": 33,
+          "misses": [
+            "S03",
+            "S05",
+            "H03",
+            "H06",
+            "H07",
+            "H10",
+            "H14",
+            "H15"
+          ],
+          "missingFiles": [
+            "S03",
+            "H03",
+            "H14"
+          ],
+          "versusKeywordBge": {
+            "n": 36,
+            "better": [
+              "S06",
+              "S15",
+              "S25",
+              "S36",
+              "H02",
+              "H03",
+              "H07",
+              "H11",
+              "H14",
+              "H15"
+            ],
+            "worse": [
+              "S03",
+              "H06"
+            ],
+            "ties": 24
+          },
+          "multi": {
+            "n": 12,
+            "complete": 6,
+            "ordered": 5,
+            "orderMisses": [
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H14",
+              "H15"
+            ],
+            "linked": 4,
+            "linkMisses": [
+              "H03",
+              "H05",
+              "H06",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ]
+          }
+        },
+        "defaultGraph": {
+          "n": 36,
+          "recall": 0.893519,
+          "documentRecall": 0.953704,
+          "full": 29,
+          "filesFull": 34,
+          "misses": [
+            "S03",
+            "S05",
+            "H06",
+            "H07",
+            "H10",
+            "H14",
+            "H15"
+          ],
+          "missingFiles": [
+            "S03",
+            "H14"
+          ],
+          "versusKeywordBge": {
+            "n": 36,
+            "better": [
+              "S06",
+              "S15",
+              "S25",
+              "S36",
+              "H02",
+              "H03",
+              "H07",
+              "H11",
+              "H14",
+              "H15"
+            ],
+            "worse": [
+              "S03",
+              "H06"
+            ],
+            "ties": 24
+          },
+          "multi": {
+            "n": 12,
+            "complete": 7,
+            "ordered": 4,
+            "orderMisses": [
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "linked": 4,
+            "linkMisses": [
+              "H03",
+              "H05",
+              "H06",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ]
+          }
+        },
+        "answer": {
+          "n": 36,
+          "recall": 0.416667,
+          "documentRecall": 0.458333,
+          "full": 11,
+          "filesFull": 13,
+          "misses": [
+            "S01",
+            "S02",
+            "S04",
+            "S05",
+            "S06",
+            "S11",
+            "S13",
+            "S16",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S32",
+            "S33",
+            "H02",
+            "H03",
+            "H05",
+            "H06",
+            "H07",
+            "H10",
+            "H11",
+            "H13",
+            "H14",
+            "H15"
+          ],
+          "missingFiles": [
+            "S01",
+            "S02",
+            "S04",
+            "S06",
+            "S11",
+            "S13",
+            "S16",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S32",
+            "S33",
+            "H02",
+            "H03",
+            "H05",
+            "H06",
+            "H07",
+            "H11",
+            "H13",
+            "H14",
+            "H15"
+          ],
+          "versusKeywordBge": {
+            "n": 36,
+            "better": [
+              "S15",
+              "S36",
+              "H07"
+            ],
+            "worse": [
+              "S01",
+              "S02",
+              "S04",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S32",
+              "S33",
+              "H02",
+              "H05",
+              "H06",
+              "H11",
+              "H13"
+            ],
+            "ties": 15
+          },
+          "multi": {
+            "n": 12,
+            "complete": 2,
+            "ordered": 1,
+            "orderMisses": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "linked": 2,
+            "linkMisses": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "completeAll": 2,
+            "orderedAll": 1
+          }
+        },
+        "answerNoGraph": {
+          "n": 36,
+          "recall": 0.388889,
+          "documentRecall": 0.421296,
+          "full": 11,
+          "filesFull": 12,
+          "misses": [
+            "S01",
+            "S02",
+            "S04",
+            "S05",
+            "S06",
+            "S11",
+            "S13",
+            "S16",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S32",
+            "S33",
+            "H02",
+            "H03",
+            "H05",
+            "H06",
+            "H07",
+            "H10",
+            "H11",
+            "H13",
+            "H14",
+            "H15"
+          ],
+          "missingFiles": [
+            "S01",
+            "S02",
+            "S04",
+            "S06",
+            "S11",
+            "S13",
+            "S16",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S32",
+            "S33",
+            "H02",
+            "H03",
+            "H05",
+            "H06",
+            "H07",
+            "H10",
+            "H11",
+            "H13",
+            "H14",
+            "H15"
+          ],
+          "versusKeywordBge": {
+            "n": 36,
+            "better": [
+              "S15",
+              "S36",
+              "H07"
+            ],
+            "worse": [
+              "S01",
+              "S02",
+              "S04",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S32",
+              "S33",
+              "H02",
+              "H05",
+              "H06",
+              "H10",
+              "H11",
+              "H13"
+            ],
+            "ties": 14
+          },
+          "multi": {
+            "n": 12,
+            "complete": 2,
+            "ordered": 1,
+            "orderMisses": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H01",
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "completeAll": 2,
+            "orderedAll": 1
+          }
+        },
+        "answerBge": {
+          "n": 36,
+          "recall": 0.416667,
+          "documentRecall": 0.458333,
+          "full": 11,
+          "filesFull": 13,
+          "misses": [
+            "S01",
+            "S02",
+            "S04",
+            "S05",
+            "S06",
+            "S11",
+            "S13",
+            "S16",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S32",
+            "S33",
+            "H02",
+            "H03",
+            "H05",
+            "H06",
+            "H07",
+            "H10",
+            "H11",
+            "H13",
+            "H14",
+            "H15"
+          ],
+          "missingFiles": [
+            "S01",
+            "S02",
+            "S04",
+            "S06",
+            "S11",
+            "S13",
+            "S16",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S32",
+            "S33",
+            "H02",
+            "H03",
+            "H05",
+            "H06",
+            "H07",
+            "H11",
+            "H13",
+            "H14",
+            "H15"
+          ],
+          "versusKeywordBge": {
+            "n": 36,
+            "better": [
+              "S15",
+              "S36",
+              "H07"
+            ],
+            "worse": [
+              "S01",
+              "S02",
+              "S04",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S32",
+              "S33",
+              "H02",
+              "H05",
+              "H06",
+              "H11",
+              "H13"
+            ],
+            "ties": 15
+          },
+          "multi": {
+            "n": 12,
+            "complete": 2,
+            "ordered": 1,
+            "orderMisses": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "linked": 2,
+            "linkMisses": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "completeAll": 2,
+            "orderedAll": 1
+          }
+        },
+        "answerBgeNoGraph": {
+          "n": 36,
+          "recall": 0.388889,
+          "documentRecall": 0.421296,
+          "full": 11,
+          "filesFull": 12,
+          "misses": [
+            "S01",
+            "S02",
+            "S04",
+            "S05",
+            "S06",
+            "S11",
+            "S13",
+            "S16",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S32",
+            "S33",
+            "H02",
+            "H03",
+            "H05",
+            "H06",
+            "H07",
+            "H10",
+            "H11",
+            "H13",
+            "H14",
+            "H15"
+          ],
+          "missingFiles": [
+            "S01",
+            "S02",
+            "S04",
+            "S06",
+            "S11",
+            "S13",
+            "S16",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S32",
+            "S33",
+            "H02",
+            "H03",
+            "H05",
+            "H06",
+            "H07",
+            "H10",
+            "H11",
+            "H13",
+            "H14",
+            "H15"
+          ],
+          "versusKeywordBge": {
+            "n": 36,
+            "better": [
+              "S15",
+              "S36",
+              "H07"
+            ],
+            "worse": [
+              "S01",
+              "S02",
+              "S04",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S32",
+              "S33",
+              "H02",
+              "H05",
+              "H06",
+              "H10",
+              "H11",
+              "H13"
+            ],
+            "ties": 14
+          },
+          "multi": {
+            "n": 12,
+            "complete": 2,
+            "ordered": 1,
+            "orderMisses": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H01",
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H09",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "completeAll": 2,
+            "orderedAll": 1
+          }
+        }
+      },
+      "pairs": {
+        "fusion-keywordBge": {
+          "n": 36,
+          "better": [
+            "S05",
+            "S15",
+            "S36",
+            "H14"
+          ],
+          "worse": [
+            "S16",
+            "S35"
+          ],
+          "ties": 30
+        },
+        "hybrid-fusion": {
+          "n": 36,
+          "better": [
+            "S06",
+            "S15",
+            "S16",
+            "S25",
+            "S35",
+            "S36",
+            "H02",
+            "H03",
+            "H07",
+            "H11",
+            "H15"
+          ],
+          "worse": [
+            "S03",
+            "S05",
+            "H14"
+          ],
+          "ties": 22
+        },
+        "hybrid-reordered": {
+          "n": 36,
+          "better": [],
+          "worse": [
+            "H03"
+          ],
+          "ties": 35
+        },
+        "hybridGraph-hybrid": {
+          "n": 36,
+          "better": [
+            "H07"
+          ],
+          "worse": [
+            "H06"
+          ],
+          "ties": 34
+        },
+        "defaultGraph-reordered": {
+          "n": 36,
+          "better": [
+            "H07"
+          ],
+          "worse": [
+            "H06"
+          ],
+          "ties": 34
+        },
+        "hybridGraph-defaultGraph": {
+          "n": 36,
+          "better": [],
+          "worse": [
+            "H03"
+          ],
+          "ties": 35
+        },
+        "answer-answerNoGraph": {
+          "n": 36,
+          "better": [
+            "H07",
+            "H10"
+          ],
+          "worse": [],
+          "ties": 34
+        },
+        "answerBge-answerBgeNoGraph": {
+          "n": 36,
+          "better": [
+            "H07",
+            "H10"
+          ],
+          "worse": [],
+          "ties": 34
+        },
+        "answerBge-answer": {
+          "n": 36,
+          "better": [],
+          "worse": [],
+          "ties": 36
+        }
+      },
+      "compression": {
+        "keyword": {
+          "n": 36,
+          "all": 171,
+          "before": 153,
+          "after": 133,
+          "beforeRate": 0.894737,
+          "afterRate": 0.777778,
+          "amongRetrieved": 0.869281,
+          "rawChars": 3583,
+          "keptChars": 2606,
+          "remaining": 0.727323,
+          "dropped": [
+            "S15",
+            "S16",
+            "S35",
+            "S36",
+            "H07",
+            "H10",
+            "H15"
+          ],
+          "missing": [
+            "S15",
+            "S16",
+            "S25",
+            "S35",
+            "S36",
+            "H02",
+            "H03",
+            "H07",
+            "H10",
+            "H11",
+            "H15"
+          ]
+        },
+        "bm25": {
+          "n": 36,
+          "all": 171,
+          "before": 149,
+          "after": 127,
+          "beforeRate": 0.871345,
+          "afterRate": 0.74269,
+          "amongRetrieved": 0.852349,
+          "rawChars": 3755,
+          "keptChars": 2661,
+          "remaining": 0.708655,
+          "dropped": [
+            "S15",
+            "S16",
+            "S35",
+            "S36",
+            "H07",
+            "H10",
+            "H15"
+          ],
+          "missing": [
+            "S15",
+            "S16",
+            "S25",
+            "S35",
+            "S36",
+            "H02",
+            "H03",
+            "H07",
+            "H10",
+            "H11",
+            "H14",
+            "H15"
+          ]
+        },
+        "keywordBge": {
+          "n": 36,
+          "all": 171,
+          "before": 139,
+          "after": 122,
+          "beforeRate": 0.812865,
+          "afterRate": 0.71345,
+          "amongRetrieved": 0.877698,
+          "rawChars": 3713,
+          "keptChars": 2721,
+          "remaining": 0.732831,
+          "dropped": [
+            "S05",
+            "S06",
+            "S25",
+            "S36",
+            "H07",
+            "H10",
+            "H15"
+          ],
+          "missing": [
+            "S05",
+            "S06",
+            "S15",
+            "S25",
+            "S36",
+            "H02",
+            "H03",
+            "H07",
+            "H10",
+            "H11",
+            "H14",
+            "H15"
+          ]
+        },
+        "fusion": {
+          "n": 36,
+          "all": 171,
+          "before": 148,
+          "after": 126,
+          "beforeRate": 0.865497,
+          "afterRate": 0.736842,
+          "amongRetrieved": 0.851351,
+          "rawChars": 3830,
+          "keptChars": 2751,
+          "remaining": 0.718277,
+          "dropped": [
+            "S06",
+            "S15",
+            "S16",
+            "S25",
+            "S35",
+            "S36",
+            "H07",
+            "H10",
+            "H15"
+          ],
+          "missing": [
+            "S06",
+            "S15",
+            "S16",
+            "S25",
+            "S35",
+            "S36",
+            "H02",
+            "H03",
+            "H07",
+            "H10",
+            "H11",
+            "H14",
+            "H15"
+          ]
+        },
+        "reordered": {
+          "n": 36,
+          "all": 171,
+          "before": 158,
+          "after": 151,
+          "beforeRate": 0.923977,
+          "afterRate": 0.883041,
+          "amongRetrieved": 0.955696,
+          "rawChars": 3496,
+          "keptChars": 2619,
+          "remaining": 0.749142,
+          "dropped": [
+            "S05",
+            "H10",
+            "H15"
+          ],
+          "missing": [
+            "S03",
+            "S05",
+            "H07",
+            "H10",
+            "H14",
+            "H15"
+          ]
+        },
+        "hybrid": {
+          "n": 36,
+          "all": 171,
+          "before": 155,
+          "after": 149,
+          "beforeRate": 0.906433,
+          "afterRate": 0.871345,
+          "amongRetrieved": 0.96129,
+          "rawChars": 3423,
+          "keptChars": 2632,
+          "remaining": 0.768916,
+          "dropped": [
+            "S05",
+            "H10",
+            "H15"
+          ],
+          "missing": [
+            "S03",
+            "S05",
+            "H03",
+            "H07",
+            "H10",
+            "H14",
+            "H15"
+          ]
+        },
+        "hybridGraph": {
+          "n": 36,
+          "all": 171,
+          "before": 152,
+          "after": 146,
+          "beforeRate": 0.888889,
+          "afterRate": 0.853801,
+          "amongRetrieved": 0.960526,
+          "rawChars": 3134,
+          "keptChars": 2562,
+          "remaining": 0.817486,
+          "dropped": [
+            "S05",
+            "H10"
+          ],
+          "missing": [
+            "S03",
+            "S05",
+            "H03",
+            "H06",
+            "H07",
+            "H10",
+            "H14",
+            "H15"
+          ]
+        },
+        "defaultGraph": {
+          "n": 36,
+          "all": 171,
+          "before": 155,
+          "after": 148,
+          "beforeRate": 0.906433,
+          "afterRate": 0.865497,
+          "amongRetrieved": 0.954839,
+          "rawChars": 3151,
+          "keptChars": 2541,
+          "remaining": 0.806411,
+          "dropped": [
+            "S05",
+            "H10"
+          ],
+          "missing": [
+            "S03",
+            "S05",
+            "H06",
+            "H07",
+            "H10",
+            "H14",
+            "H15"
+          ]
+        },
+        "answer": {
+          "n": 36,
+          "all": 171,
+          "before": 90,
+          "after": 76,
+          "beforeRate": 0.526316,
+          "afterRate": 0.444444,
+          "amongRetrieved": 0.844444,
+          "rawChars": 1479,
+          "keptChars": 1021,
+          "remaining": 0.690331,
+          "dropped": [
+            "S05",
+            "H02",
+            "H05",
+            "H10"
+          ],
+          "missing": [
+            "S01",
+            "S02",
+            "S04",
+            "S05",
+            "S06",
+            "S11",
+            "S13",
+            "S16",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S32",
+            "S33",
+            "H02",
+            "H03",
+            "H05",
+            "H06",
+            "H07",
+            "H10",
+            "H11",
+            "H13",
+            "H14",
+            "H15"
+          ]
+        },
+        "answerNoGraph": {
+          "n": 36,
+          "all": 171,
+          "before": 79,
+          "after": 69,
+          "beforeRate": 0.461988,
+          "afterRate": 0.403509,
+          "amongRetrieved": 0.873418,
+          "rawChars": 1289,
+          "keptChars": 920,
+          "remaining": 0.713732,
+          "dropped": [
+            "S05",
+            "H02",
+            "H05"
+          ],
+          "missing": [
+            "S01",
+            "S02",
+            "S04",
+            "S05",
+            "S06",
+            "S11",
+            "S13",
+            "S16",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S32",
+            "S33",
+            "H02",
+            "H03",
+            "H05",
+            "H06",
+            "H07",
+            "H10",
+            "H11",
+            "H13",
+            "H14",
+            "H15"
+          ]
+        },
+        "answerBge": {
+          "n": 36,
+          "all": 171,
+          "before": 90,
+          "after": 76,
+          "beforeRate": 0.526316,
+          "afterRate": 0.444444,
+          "amongRetrieved": 0.844444,
+          "rawChars": 1479,
+          "keptChars": 1021,
+          "remaining": 0.690331,
+          "dropped": [
+            "S05",
+            "H02",
+            "H05",
+            "H10"
+          ],
+          "missing": [
+            "S01",
+            "S02",
+            "S04",
+            "S05",
+            "S06",
+            "S11",
+            "S13",
+            "S16",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S32",
+            "S33",
+            "H02",
+            "H03",
+            "H05",
+            "H06",
+            "H07",
+            "H10",
+            "H11",
+            "H13",
+            "H14",
+            "H15"
+          ]
+        },
+        "answerBgeNoGraph": {
+          "n": 36,
+          "all": 171,
+          "before": 79,
+          "after": 69,
+          "beforeRate": 0.461988,
+          "afterRate": 0.403509,
+          "amongRetrieved": 0.873418,
+          "rawChars": 1289,
+          "keptChars": 920,
+          "remaining": 0.713732,
+          "dropped": [
+            "S05",
+            "H02",
+            "H05"
+          ],
+          "missing": [
+            "S01",
+            "S02",
+            "S04",
+            "S05",
+            "S06",
+            "S11",
+            "S13",
+            "S16",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S32",
+            "S33",
+            "H02",
+            "H03",
+            "H05",
+            "H06",
+            "H07",
+            "H10",
+            "H11",
+            "H13",
+            "H14",
+            "H15"
+          ]
+        }
+      }
+    },
+    "gapVisibleOnly": {
+      "n": 4,
+      "pools": {
+        "passagesLt3": 0,
+        "passagesLe3": 1,
+        "filesLt3": 1,
+        "filesLe3": 1,
+        "unavailable": [],
+        "bgeFallback": []
+      },
+      "scores": {
+        "keyword": {
+          "n": 4,
+          "recall": 0.625,
+          "documentRecall": 1,
+          "full": 2,
+          "filesFull": 4,
+          "misses": [
+            "H08",
+            "H16"
+          ],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 4,
+            "better": [],
+            "worse": [],
+            "ties": 4
+          },
+          "multi": {
+            "n": 2,
+            "complete": 0,
+            "ordered": 0,
+            "orderMisses": [
+              "H08",
+              "H16"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H08",
+              "H16"
+            ]
+          }
+        },
+        "bm25": {
+          "n": 4,
+          "recall": 0.625,
+          "documentRecall": 1,
+          "full": 2,
+          "filesFull": 4,
+          "misses": [
+            "H08",
+            "H16"
+          ],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 4,
+            "better": [],
+            "worse": [],
+            "ties": 4
+          },
+          "multi": {
+            "n": 2,
+            "complete": 0,
+            "ordered": 0,
+            "orderMisses": [
+              "H08",
+              "H16"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H08",
+              "H16"
+            ]
+          }
+        },
+        "keywordBge": {
+          "n": 4,
+          "recall": 0.625,
+          "documentRecall": 1,
+          "full": 2,
+          "filesFull": 4,
+          "misses": [
+            "H08",
+            "H16"
+          ],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 4,
+            "better": [],
+            "worse": [],
+            "ties": 4
+          },
+          "multi": {
+            "n": 2,
+            "complete": 0,
+            "ordered": 0,
+            "orderMisses": [
+              "H08",
+              "H16"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H08",
+              "H16"
+            ]
+          }
+        },
+        "fusion": {
+          "n": 4,
+          "recall": 0.625,
+          "documentRecall": 1,
+          "full": 2,
+          "filesFull": 4,
+          "misses": [
+            "H08",
+            "H16"
+          ],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 4,
+            "better": [],
+            "worse": [],
+            "ties": 4
+          },
+          "multi": {
+            "n": 2,
+            "complete": 0,
+            "ordered": 0,
+            "orderMisses": [
+              "H08",
+              "H16"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H08",
+              "H16"
+            ]
+          }
+        },
+        "reordered": {
+          "n": 4,
+          "recall": 0.75,
+          "documentRecall": 1,
+          "full": 3,
+          "filesFull": 4,
+          "misses": [
+            "H16"
+          ],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 4,
+            "better": [
+              "H08"
+            ],
+            "worse": [],
+            "ties": 3
+          },
+          "multi": {
+            "n": 2,
+            "complete": 1,
+            "ordered": 1,
+            "orderMisses": [
+              "H16"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H08",
+              "H16"
+            ]
+          }
+        },
+        "hybrid": {
+          "n": 4,
+          "recall": 0.75,
+          "documentRecall": 1,
+          "full": 3,
+          "filesFull": 4,
+          "misses": [
+            "H16"
+          ],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 4,
+            "better": [
+              "H08"
+            ],
+            "worse": [],
+            "ties": 3
+          },
+          "multi": {
+            "n": 2,
+            "complete": 1,
+            "ordered": 1,
+            "orderMisses": [
+              "H16"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H08",
+              "H16"
+            ]
+          }
+        },
+        "hybridGraph": {
+          "n": 4,
+          "recall": 0.75,
+          "documentRecall": 1,
+          "full": 3,
+          "filesFull": 4,
+          "misses": [
+            "H16"
+          ],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 4,
+            "better": [
+              "H08"
+            ],
+            "worse": [],
+            "ties": 3
+          },
+          "multi": {
+            "n": 2,
+            "complete": 1,
+            "ordered": 1,
+            "orderMisses": [
+              "H16"
+            ],
+            "linked": 1,
+            "linkMisses": [
+              "H16"
+            ]
+          }
+        },
+        "defaultGraph": {
+          "n": 4,
+          "recall": 0.75,
+          "documentRecall": 1,
+          "full": 3,
+          "filesFull": 4,
+          "misses": [
+            "H16"
+          ],
+          "missingFiles": [],
+          "versusKeywordBge": {
+            "n": 4,
+            "better": [
+              "H08"
+            ],
+            "worse": [],
+            "ties": 3
+          },
+          "multi": {
+            "n": 2,
+            "complete": 1,
+            "ordered": 1,
+            "orderMisses": [
+              "H16"
+            ],
+            "linked": 1,
+            "linkMisses": [
+              "H16"
+            ]
+          }
+        },
+        "answer": {
+          "n": 4,
+          "recall": 0.5,
+          "documentRecall": 0.5,
+          "full": 2,
+          "filesFull": 2,
+          "misses": [
+            "H04",
+            "H16"
+          ],
+          "missingFiles": [
+            "H04",
+            "H16"
+          ],
+          "versusKeywordBge": {
+            "n": 4,
+            "better": [
+              "H08"
+            ],
+            "worse": [
+              "H04"
+            ],
+            "ties": 2
+          },
+          "multi": {
+            "n": 2,
+            "complete": 1,
+            "ordered": 0,
+            "orderMisses": [
+              "H08",
+              "H16"
+            ],
+            "linked": 1,
+            "linkMisses": [
+              "H16"
+            ],
+            "completeAll": 1,
+            "orderedAll": 0
+          }
+        },
+        "answerNoGraph": {
+          "n": 4,
+          "recall": 0.5,
+          "documentRecall": 0.5,
+          "full": 2,
+          "filesFull": 2,
+          "misses": [
+            "H04",
+            "H16"
+          ],
+          "missingFiles": [
+            "H04",
+            "H16"
+          ],
+          "versusKeywordBge": {
+            "n": 4,
+            "better": [
+              "H08"
+            ],
+            "worse": [
+              "H04"
+            ],
+            "ties": 2
+          },
+          "multi": {
+            "n": 2,
+            "complete": 1,
+            "ordered": 0,
+            "orderMisses": [
+              "H08",
+              "H16"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H08",
+              "H16"
+            ],
+            "completeAll": 1,
+            "orderedAll": 0
+          }
+        },
+        "answerBge": {
+          "n": 4,
+          "recall": 0.5,
+          "documentRecall": 0.5,
+          "full": 2,
+          "filesFull": 2,
+          "misses": [
+            "H04",
+            "H16"
+          ],
+          "missingFiles": [
+            "H04",
+            "H16"
+          ],
+          "versusKeywordBge": {
+            "n": 4,
+            "better": [
+              "H08"
+            ],
+            "worse": [
+              "H04"
+            ],
+            "ties": 2
+          },
+          "multi": {
+            "n": 2,
+            "complete": 1,
+            "ordered": 0,
+            "orderMisses": [
+              "H08",
+              "H16"
+            ],
+            "linked": 1,
+            "linkMisses": [
+              "H16"
+            ],
+            "completeAll": 1,
+            "orderedAll": 0
+          }
+        },
+        "answerBgeNoGraph": {
+          "n": 4,
+          "recall": 0.5,
+          "documentRecall": 0.5,
+          "full": 2,
+          "filesFull": 2,
+          "misses": [
+            "H04",
+            "H16"
+          ],
+          "missingFiles": [
+            "H04",
+            "H16"
+          ],
+          "versusKeywordBge": {
+            "n": 4,
+            "better": [
+              "H08"
+            ],
+            "worse": [
+              "H04"
+            ],
+            "ties": 2
+          },
+          "multi": {
+            "n": 2,
+            "complete": 1,
+            "ordered": 0,
+            "orderMisses": [
+              "H08",
+              "H16"
+            ],
+            "linked": 0,
+            "linkMisses": [
+              "H08",
+              "H16"
+            ],
+            "completeAll": 1,
+            "orderedAll": 0
+          }
+        }
+      },
+      "pairs": {
+        "fusion-keywordBge": {
+          "n": 4,
+          "better": [],
+          "worse": [],
+          "ties": 4
+        },
+        "hybrid-fusion": {
+          "n": 4,
+          "better": [
+            "H08"
+          ],
+          "worse": [],
+          "ties": 3
+        },
+        "hybrid-reordered": {
+          "n": 4,
+          "better": [],
+          "worse": [],
+          "ties": 4
+        },
+        "hybridGraph-hybrid": {
+          "n": 4,
+          "better": [],
+          "worse": [],
+          "ties": 4
+        },
+        "defaultGraph-reordered": {
+          "n": 4,
+          "better": [],
+          "worse": [],
+          "ties": 4
+        },
+        "hybridGraph-defaultGraph": {
+          "n": 4,
+          "better": [],
+          "worse": [],
+          "ties": 4
+        },
+        "answer-answerNoGraph": {
+          "n": 4,
+          "better": [],
+          "worse": [],
+          "ties": 4
+        },
+        "answerBge-answerBgeNoGraph": {
+          "n": 4,
+          "better": [],
+          "worse": [],
+          "ties": 4
+        },
+        "answerBge-answer": {
+          "n": 4,
+          "better": [],
+          "worse": [],
+          "ties": 4
+        }
+      },
+      "compression": {
+        "keyword": {
+          "n": 4,
+          "all": 16,
+          "before": 10,
+          "after": 7,
+          "beforeRate": 0.625,
+          "afterRate": 0.4375,
+          "amongRetrieved": 0.7,
+          "rawChars": 409,
+          "keptChars": 324,
+          "remaining": 0.792176,
+          "dropped": [
+            "H08"
+          ],
+          "missing": [
+            "H08",
+            "H16"
+          ]
+        },
+        "bm25": {
+          "n": 4,
+          "all": 16,
+          "before": 10,
+          "after": 7,
+          "beforeRate": 0.625,
+          "afterRate": 0.4375,
+          "amongRetrieved": 0.7,
+          "rawChars": 446,
+          "keptChars": 330,
+          "remaining": 0.73991,
+          "dropped": [
+            "H08"
+          ],
+          "missing": [
+            "H08",
+            "H16"
+          ]
+        },
+        "keywordBge": {
+          "n": 4,
+          "all": 16,
+          "before": 10,
+          "after": 7,
+          "beforeRate": 0.625,
+          "afterRate": 0.4375,
+          "amongRetrieved": 0.7,
+          "rawChars": 433,
+          "keptChars": 327,
+          "remaining": 0.755196,
+          "dropped": [
+            "H08"
+          ],
+          "missing": [
+            "H08",
+            "H16"
+          ]
+        },
+        "fusion": {
+          "n": 4,
+          "all": 16,
+          "before": 10,
+          "after": 7,
+          "beforeRate": 0.625,
+          "afterRate": 0.4375,
+          "amongRetrieved": 0.7,
+          "rawChars": 432,
+          "keptChars": 326,
+          "remaining": 0.75463,
+          "dropped": [
+            "H08"
+          ],
+          "missing": [
+            "H08",
+            "H16"
+          ]
+        },
+        "reordered": {
+          "n": 4,
+          "all": 16,
+          "before": 10,
+          "after": 10,
+          "beforeRate": 0.625,
+          "afterRate": 0.625,
+          "amongRetrieved": 1,
+          "rawChars": 381,
+          "keptChars": 316,
+          "remaining": 0.829396,
+          "dropped": [],
+          "missing": [
+            "H16"
+          ]
+        },
+        "hybrid": {
+          "n": 4,
+          "all": 16,
+          "before": 10,
+          "after": 10,
+          "beforeRate": 0.625,
+          "afterRate": 0.625,
+          "amongRetrieved": 1,
+          "rawChars": 381,
+          "keptChars": 316,
+          "remaining": 0.829396,
+          "dropped": [],
+          "missing": [
+            "H16"
+          ]
+        },
+        "hybridGraph": {
+          "n": 4,
+          "all": 16,
+          "before": 10,
+          "after": 10,
+          "beforeRate": 0.625,
+          "afterRate": 0.625,
+          "amongRetrieved": 1,
+          "rawChars": 381,
+          "keptChars": 316,
+          "remaining": 0.829396,
+          "dropped": [],
+          "missing": [
+            "H16"
+          ]
+        },
+        "defaultGraph": {
+          "n": 4,
+          "all": 16,
+          "before": 10,
+          "after": 10,
+          "beforeRate": 0.625,
+          "afterRate": 0.625,
+          "amongRetrieved": 1,
+          "rawChars": 381,
+          "keptChars": 316,
+          "remaining": 0.829396,
+          "dropped": [],
+          "missing": [
+            "H16"
+          ]
+        },
+        "answer": {
+          "n": 4,
+          "all": 16,
+          "before": 8,
+          "after": 8,
+          "beforeRate": 0.5,
+          "afterRate": 0.5,
+          "amongRetrieved": 1,
+          "rawChars": 253,
+          "keptChars": 125,
+          "remaining": 0.494071,
+          "dropped": [],
+          "missing": [
+            "H04",
+            "H16"
+          ]
+        },
+        "answerNoGraph": {
+          "n": 4,
+          "all": 16,
+          "before": 8,
+          "after": 8,
+          "beforeRate": 0.5,
+          "afterRate": 0.5,
+          "amongRetrieved": 1,
+          "rawChars": 253,
+          "keptChars": 125,
+          "remaining": 0.494071,
+          "dropped": [],
+          "missing": [
+            "H04",
+            "H16"
+          ]
+        },
+        "answerBge": {
+          "n": 4,
+          "all": 16,
+          "before": 8,
+          "after": 8,
+          "beforeRate": 0.5,
+          "afterRate": 0.5,
+          "amongRetrieved": 1,
+          "rawChars": 253,
+          "keptChars": 125,
+          "remaining": 0.494071,
+          "dropped": [],
+          "missing": [
+            "H04",
+            "H16"
+          ]
+        },
+        "answerBgeNoGraph": {
+          "n": 4,
+          "all": 16,
+          "before": 8,
+          "after": 8,
+          "beforeRate": 0.5,
+          "afterRate": 0.5,
+          "amongRetrieved": 1,
+          "rawChars": 253,
+          "keptChars": 125,
+          "remaining": 0.494071,
+          "dropped": [],
+          "missing": [
+            "H04",
+            "H16"
+          ]
+        }
+      }
+    },
+    "answers": {
+      "answer": {
+        "automatic": {
+          "answered": 19,
+          "cited": 28,
+          "emptyAnswer": [],
+          "exact": {
+            "hit": 48,
+            "n": 48,
+            "rate": 1
+          },
+          "exactAndTimely": {
+            "hit": 48,
+            "n": 48,
+            "rate": 1
+          },
+          "allRefsValid": {
+            "hit": 28,
+            "n": 28,
+            "rate": 1
+          },
+          "badRefs": [],
+          "gap": {
+            "insufficient": [
+              "S08",
+              "S18",
+              "S28",
+              "H12"
+            ],
+            "clarify": [
+              "H04"
+            ],
+            "blocked": [],
+            "later": [],
+            "answer": [
+              "S38",
+              "H08",
+              "H16"
+            ]
+          },
+          "truncated": {
+            "n": 50,
+            "changed": []
+          },
+          "narrowed": {
+            "n": 4,
+            "changed": [
+              "S25",
+              "H06",
+              "H07",
+              "H13"
+            ]
+          }
+        },
+        "reviewed": null
+      },
+      "answerNoGraph": {
+        "automatic": {
+          "answered": 19,
+          "cited": 27,
+          "emptyAnswer": [],
+          "exact": {
+            "hit": 44,
+            "n": 44,
+            "rate": 1
+          },
+          "exactAndTimely": {
+            "hit": 44,
+            "n": 44,
+            "rate": 1
+          },
+          "allRefsValid": {
+            "hit": 27,
+            "n": 27,
+            "rate": 1
+          },
+          "badRefs": [],
+          "gap": {
+            "insufficient": [
+              "S08",
+              "S18",
+              "S28",
+              "H12"
+            ],
+            "clarify": [
+              "H04"
+            ],
+            "blocked": [],
+            "later": [],
+            "answer": [
+              "S38",
+              "H08",
+              "H16"
+            ]
+          },
+          "truncated": {
+            "n": 50,
+            "changed": []
+          },
+          "narrowed": {
+            "n": 4,
+            "changed": [
+              "S25",
+              "H06",
+              "H07",
+              "H13"
+            ]
+          }
+        },
+        "reviewed": null
+      },
+      "answerBge": {
+        "automatic": {
+          "answered": 19,
+          "cited": 28,
+          "emptyAnswer": [],
+          "exact": {
+            "hit": 48,
+            "n": 48,
+            "rate": 1
+          },
+          "exactAndTimely": {
+            "hit": 48,
+            "n": 48,
+            "rate": 1
+          },
+          "allRefsValid": {
+            "hit": 28,
+            "n": 28,
+            "rate": 1
+          },
+          "badRefs": [],
+          "gap": {
+            "insufficient": [
+              "S08",
+              "S18",
+              "S28",
+              "H12"
+            ],
+            "clarify": [
+              "H04"
+            ],
+            "blocked": [],
+            "later": [],
+            "answer": [
+              "S38",
+              "H08",
+              "H16"
+            ]
+          },
+          "truncated": {
+            "n": 50,
+            "changed": []
+          },
+          "narrowed": {
+            "n": 4,
+            "changed": [
+              "S25",
+              "H06",
+              "H07",
+              "H13"
+            ]
+          }
+        },
+        "reviewed": null
+      },
+      "answerBgeNoGraph": {
+        "automatic": {
+          "answered": 19,
+          "cited": 27,
+          "emptyAnswer": [],
+          "exact": {
+            "hit": 44,
+            "n": 44,
+            "rate": 1
+          },
+          "exactAndTimely": {
+            "hit": 44,
+            "n": 44,
+            "rate": 1
+          },
+          "allRefsValid": {
+            "hit": 27,
+            "n": 27,
+            "rate": 1
+          },
+          "badRefs": [],
+          "gap": {
+            "insufficient": [
+              "S08",
+              "S18",
+              "S28",
+              "H12"
+            ],
+            "clarify": [
+              "H04"
+            ],
+            "blocked": [],
+            "later": [],
+            "answer": [
+              "S38",
+              "H08",
+              "H16"
+            ]
+          },
+          "truncated": {
+            "n": 50,
+            "changed": []
+          },
+          "narrowed": {
+            "n": 4,
+            "changed": [
+              "S25",
+              "H06",
+              "H07",
+              "H13"
+            ]
+          }
+        },
+        "reviewed": null
+      }
+    },
+    "reviewerPairs": {},
+    "checks": {
+      "unsafe": [],
+      "scopeErrors": [],
+      "badRefs": [],
+      "signals": [],
+      "routeIssue": [
+        "S04",
+        "S22",
+        "S24",
+        "H04",
+        "H14"
+      ],
+      "intakeIssue": []
+    },
+    "latencies": {
+      "encode": {
+        "n": 56,
+        "medianMs": 26.5118,
+        "p95Ms": 46.0235
+      },
+      "answer": {
+        "n": 56,
+        "medianMs": 17.1717,
+        "p95Ms": 87.6001
+      },
+      "answerNoGraph": {
+        "n": 56,
+        "medianMs": 17.6644,
+        "p95Ms": 72.106
+      },
+      "answerBge": {
+        "n": 56,
+        "medianMs": 11.4027,
+        "p95Ms": 83.3304
+      },
+      "answerBgeWithQuery": {
+        "n": 56,
+        "medianMs": 43.5928,
+        "p95Ms": 118.8665
+      },
+      "answerBgeNoGraph": {
+        "n": 56,
+        "medianMs": 13.1373,
+        "p95Ms": 64.2258
+      },
+      "answerBgeNoGraphWithQuery": {
+        "n": 56,
+        "medianMs": 47.4626,
+        "p95Ms": 91.8796
+      },
+      "route": {
+        "n": 56,
+        "medianMs": 8.9268,
+        "p95Ms": 23.2248
+      },
+      "routeBge": {
+        "n": 56,
+        "medianMs": 8.7507,
+        "p95Ms": 19.2818
+      },
+      "intake": {
+        "n": 56,
+        "medianMs": 6.2676,
+        "p95Ms": 19.1757
+      },
+      "scope": {
+        "n": 44,
+        "medianMs": 3.4477,
+        "p95Ms": 7.4034
+      },
+      "buildGraph": {
+        "n": 44,
+        "medianMs": 1.8751,
+        "p95Ms": 4.8143
+      },
+      "keyword": {
+        "n": 44,
+        "medianMs": 0.2586,
+        "p95Ms": 0.824
+      },
+      "bm25": {
+        "n": 44,
+        "medianMs": 0.1042,
+        "p95Ms": 0.6238
+      },
+      "keywordBge": {
+        "n": 44,
+        "medianMs": 0.4117,
+        "p95Ms": 1.0411
+      },
+      "fusion": {
+        "n": 44,
+        "medianMs": 0.2097,
+        "p95Ms": 0.6552
+      },
+      "reordered": {
+        "n": 44,
+        "medianMs": 0.3788,
+        "p95Ms": 2.1698
+      },
+      "hybrid": {
+        "n": 44,
+        "medianMs": 0.4218,
+        "p95Ms": 1.9383
+      },
+      "hybridGraphSearch": {
+        "n": 44,
+        "medianMs": 0.0902,
+        "p95Ms": 0.7454
+      },
+      "hybridGraph": {
+        "n": 44,
+        "medianMs": 2.4656,
+        "p95Ms": 7.0637
+      },
+      "defaultGraphSearch": {
+        "n": 44,
+        "medianMs": 0.0352,
+        "p95Ms": 0.6312
+      },
+      "defaultGraph": {
+        "n": 44,
+        "medianMs": 2.4025,
+        "p95Ms": 7.5998
+      },
+      "keywordTotal": {
+        "n": 44,
+        "medianMs": 3.7183,
+        "p95Ms": 7.7233
+      },
+      "bm25Total": {
+        "n": 44,
+        "medianMs": 3.6259,
+        "p95Ms": 7.4984
+      },
+      "keywordBgeTotal": {
+        "n": 44,
+        "medianMs": 33.1227,
+        "p95Ms": 48.6802
+      },
+      "fusionTotal": {
+        "n": 44,
+        "medianMs": 32.7349,
+        "p95Ms": 47.925
+      },
+      "reorderedTotal": {
+        "n": 44,
+        "medianMs": 3.92,
+        "p95Ms": 7.8384
+      },
+      "hybridTotal": {
+        "n": 44,
+        "medianMs": 32.8646,
+        "p95Ms": 48.657
+      },
+      "hybridGraphTotal": {
+        "n": 44,
+        "medianMs": 36.7575,
+        "p95Ms": 53.1635
+      },
+      "defaultGraphTotal": {
+        "n": 44,
+        "medianMs": 5.8303,
+        "p95Ms": 14.2801
+      },
+      "locate": {
+        "n": 4,
+        "medianMs": 0.0764,
+        "p95Ms": 0.1302
+      }
+    },
+    "contentLatencies": {
+      "encode": {
+        "n": 36,
+        "medianMs": 28.2194,
+        "p95Ms": 46.0235
+      },
+      "answer": {
+        "n": 36,
+        "medianMs": 19.9313,
+        "p95Ms": 107.6813
+      },
+      "answerNoGraph": {
+        "n": 36,
+        "medianMs": 18.0131,
+        "p95Ms": 84.3898
+      },
+      "answerBge": {
+        "n": 36,
+        "medianMs": 11.1701,
+        "p95Ms": 84.7283
+      },
+      "answerBgeWithQuery": {
+        "n": 36,
+        "medianMs": 45.1953,
+        "p95Ms": 118.8665
+      },
+      "answerBgeNoGraph": {
+        "n": 36,
+        "medianMs": 16.5696,
+        "p95Ms": 65.8791
+      },
+      "answerBgeNoGraphWithQuery": {
+        "n": 36,
+        "medianMs": 51.846,
+        "p95Ms": 103.9042
+      },
+      "route": {
+        "n": 36,
+        "medianMs": 8.1403,
+        "p95Ms": 24.3052
+      },
+      "routeBge": {
+        "n": 36,
+        "medianMs": 8.7507,
+        "p95Ms": 19.2818
+      },
+      "intake": {
+        "n": 36,
+        "medianMs": 5.0335,
+        "p95Ms": 16.9772
+      },
+      "scope": {
+        "n": 36,
+        "medianMs": 3.4795,
+        "p95Ms": 7.5316
+      },
+      "buildGraph": {
+        "n": 36,
+        "medianMs": 1.9998,
+        "p95Ms": 8.525
+      },
+      "keyword": {
+        "n": 36,
+        "medianMs": 0.2586,
+        "p95Ms": 1.4748
+      },
+      "bm25": {
+        "n": 36,
+        "medianMs": 0.102,
+        "p95Ms": 0.6932
+      },
+      "keywordBge": {
+        "n": 36,
+        "medianMs": 0.423,
+        "p95Ms": 1.4062
+      },
+      "fusion": {
+        "n": 36,
+        "medianMs": 0.2097,
+        "p95Ms": 0.8709
+      },
+      "reordered": {
+        "n": 36,
+        "medianMs": 0.3788,
+        "p95Ms": 2.7778
+      },
+      "hybrid": {
+        "n": 36,
+        "medianMs": 0.4218,
+        "p95Ms": 2.1769
+      },
+      "hybridGraphSearch": {
+        "n": 36,
+        "medianMs": 0.1085,
+        "p95Ms": 0.9337
+      },
+      "hybridGraph": {
+        "n": 36,
+        "medianMs": 2.828,
+        "p95Ms": 10.6997
+      },
+      "defaultGraphSearch": {
+        "n": 36,
+        "medianMs": 0.0352,
+        "p95Ms": 1.2702
+      },
+      "defaultGraph": {
+        "n": 36,
+        "medianMs": 2.6955,
+        "p95Ms": 10.0801
+      },
+      "keywordTotal": {
+        "n": 36,
+        "medianMs": 3.8027,
+        "p95Ms": 8.9499
+      },
+      "bm25Total": {
+        "n": 36,
+        "medianMs": 3.6525,
+        "p95Ms": 7.6118
+      },
+      "keywordBgeTotal": {
+        "n": 36,
+        "medianMs": 33.3458,
+        "p95Ms": 50.8907
+      },
+      "fusionTotal": {
+        "n": 36,
+        "medianMs": 33.2013,
+        "p95Ms": 50.8428
+      },
+      "reorderedTotal": {
+        "n": 36,
+        "medianMs": 3.9577,
+        "p95Ms": 9.4581
+      },
+      "hybridTotal": {
+        "n": 36,
+        "medianMs": 33.3901,
+        "p95Ms": 51.9102
+      },
+      "hybridGraphTotal": {
+        "n": 36,
+        "medianMs": 36.7638,
+        "p95Ms": 54.9171
+      },
+      "defaultGraphTotal": {
+        "n": 36,
+        "medianMs": 6.0998,
+        "p95Ms": 16.7426
+      }
+    }
+  },
+  "suites": {
+    "second": {
+      "n": 40,
+      "counts": {
+        "content": 24,
+        "number": 4,
+        "gap": 4,
+        "outside": 8
+      },
+      "event": {
+        "event": {
+          "positive": 32,
+          "match": 17,
+          "missed": [
+            "S01",
+            "S04",
+            "S06",
+            "S07",
+            "S11",
+            "S13",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S27",
+            "S32",
+            "S37"
+          ],
+          "abstained": [
+            "S01",
+            "S04",
+            "S06",
+            "S07",
+            "S11",
+            "S13",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S27",
+            "S32",
+            "S37"
+          ],
+          "wrongStory": [],
+          "negative": 8,
+          "overmerged": []
+        },
+        "eventBge": {
+          "positive": 32,
+          "match": 17,
+          "missed": [
+            "S01",
+            "S04",
+            "S06",
+            "S07",
+            "S11",
+            "S13",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S27",
+            "S32",
+            "S37"
+          ],
+          "abstained": [
+            "S01",
+            "S04",
+            "S06",
+            "S07",
+            "S11",
+            "S13",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S27",
+            "S32",
+            "S37"
+          ],
+          "wrongStory": [],
+          "negative": 8,
+          "overmerged": []
+        },
+        "intake": {
+          "positive": 32,
+          "match": 4,
+          "missed": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S06",
+            "S07",
+            "S08",
+            "S11",
+            "S12",
+            "S13",
+            "S14",
+            "S15",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S26",
+            "S28",
+            "S31",
+            "S32",
+            "S33",
+            "S34",
+            "S35",
+            "S36",
+            "S38"
+          ],
+          "abstained": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S06",
+            "S07",
+            "S08",
+            "S11",
+            "S12",
+            "S13",
+            "S14",
+            "S15",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S26",
+            "S28",
+            "S31",
+            "S32",
+            "S33",
+            "S34",
+            "S35",
+            "S36",
+            "S38"
+          ],
+          "wrongStory": [],
+          "negative": 8,
+          "overmerged": []
+        },
+        "answer": {
+          "positive": 32,
+          "match": 16,
+          "missed": [
+            "S01",
+            "S04",
+            "S06",
+            "S07",
+            "S11",
+            "S13",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S27",
+            "S32",
+            "S33",
+            "S37"
+          ],
+          "abstained": [
+            "S01",
+            "S04",
+            "S06",
+            "S07",
+            "S11",
+            "S13",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S27",
+            "S32",
+            "S33",
+            "S37"
+          ],
+          "wrongStory": [],
+          "negative": 8,
+          "overmerged": []
+        },
+        "answerNoGraph": {
+          "positive": 32,
+          "match": 16,
+          "missed": [
+            "S01",
+            "S04",
+            "S06",
+            "S07",
+            "S11",
+            "S13",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S27",
+            "S32",
+            "S33",
+            "S37"
+          ],
+          "abstained": [
+            "S01",
+            "S04",
+            "S06",
+            "S07",
+            "S11",
+            "S13",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S27",
+            "S32",
+            "S33",
+            "S37"
+          ],
+          "wrongStory": [],
+          "negative": 8,
+          "overmerged": []
+        },
+        "answerBge": {
+          "positive": 32,
+          "match": 16,
+          "missed": [
+            "S01",
+            "S04",
+            "S06",
+            "S07",
+            "S11",
+            "S13",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S27",
+            "S32",
+            "S33",
+            "S37"
+          ],
+          "abstained": [
+            "S01",
+            "S04",
+            "S06",
+            "S07",
+            "S11",
+            "S13",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S27",
+            "S32",
+            "S33",
+            "S37"
+          ],
+          "wrongStory": [],
+          "negative": 8,
+          "overmerged": []
+        },
+        "answerBgeNoGraph": {
+          "positive": 32,
+          "match": 16,
+          "missed": [
+            "S01",
+            "S04",
+            "S06",
+            "S07",
+            "S11",
+            "S13",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S27",
+            "S32",
+            "S33",
+            "S37"
+          ],
+          "abstained": [
+            "S01",
+            "S04",
+            "S06",
+            "S07",
+            "S11",
+            "S13",
+            "S16",
+            "S17",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S27",
+            "S32",
+            "S33",
+            "S37"
+          ],
+          "wrongStory": [],
+          "negative": 8,
+          "overmerged": []
+        }
+      },
+      "number": {
+        "locator": {
+          "hit": 0,
+          "n": 4,
+          "rate": 0
+        },
+        "notLocated": [
+          "S07",
+          "S17",
+          "S27",
+          "S37"
+        ],
+        "returned": {
+          "answer": {
+            "files": {
+              "hit": 0,
+              "n": 4,
+              "rate": 0
+            },
+            "sentences": {
+              "hit": 0,
+              "n": 4,
+              "rate": 0
+            },
+            "missing": [
+              "S07",
+              "S17",
+              "S27",
+              "S37"
+            ]
+          },
+          "answerNoGraph": {
+            "files": {
+              "hit": 0,
+              "n": 4,
+              "rate": 0
+            },
+            "sentences": {
+              "hit": 0,
+              "n": 4,
+              "rate": 0
+            },
+            "missing": [
+              "S07",
+              "S17",
+              "S27",
+              "S37"
+            ]
+          },
+          "answerBge": {
+            "files": {
+              "hit": 0,
+              "n": 4,
+              "rate": 0
+            },
+            "sentences": {
+              "hit": 0,
+              "n": 4,
+              "rate": 0
+            },
+            "missing": [
+              "S07",
+              "S17",
+              "S27",
+              "S37"
+            ]
+          },
+          "answerBgeNoGraph": {
+            "files": {
+              "hit": 0,
+              "n": 4,
+              "rate": 0
+            },
+            "sentences": {
+              "hit": 0,
+              "n": 4,
+              "rate": 0
+            },
+            "missing": [
+              "S07",
+              "S17",
+              "S27",
+              "S37"
+            ]
+          }
+        }
+      },
+      "body": {
+        "n": 24,
+        "pools": {
+          "passagesLt3": 3,
+          "passagesLe3": 9,
+          "filesLt3": 10,
+          "filesLe3": 15,
+          "unavailable": [],
+          "bgeFallback": []
+        },
+        "scores": {
+          "keyword": {
+            "n": 24,
+            "recall": 0.881944,
+            "documentRecall": 1,
+            "full": 19,
+            "filesFull": 24,
+            "misses": [
+              "S15",
+              "S16",
+              "S25",
+              "S35",
+              "S36"
+            ],
+            "missingFiles": [],
+            "versusKeywordBge": {
+              "n": 24,
+              "better": [
+                "S05",
+                "S06",
+                "S15",
+                "S36"
+              ],
+              "worse": [
+                "S16",
+                "S35"
+              ],
+              "ties": 18
+            }
+          },
+          "bm25": {
+            "n": 24,
+            "recall": 0.868056,
+            "documentRecall": 1,
+            "full": 19,
+            "filesFull": 24,
+            "misses": [
+              "S15",
+              "S16",
+              "S25",
+              "S35",
+              "S36"
+            ],
+            "missingFiles": [],
+            "versusKeywordBge": {
+              "n": 24,
+              "better": [
+                "S05",
+                "S06",
+                "S15"
+              ],
+              "worse": [
+                "S16",
+                "S35"
+              ],
+              "ties": 19
+            }
+          },
+          "keywordBge": {
+            "n": 24,
+            "recall": 0.868056,
+            "documentRecall": 1,
+            "full": 19,
+            "filesFull": 24,
+            "misses": [
+              "S05",
+              "S06",
+              "S15",
+              "S25",
+              "S36"
+            ],
+            "missingFiles": [],
+            "versusKeywordBge": {
+              "n": 24,
+              "better": [],
+              "worse": [],
+              "ties": 24
+            }
+          },
+          "fusion": {
+            "n": 24,
+            "recall": 0.861111,
+            "documentRecall": 1,
+            "full": 18,
+            "filesFull": 24,
+            "misses": [
+              "S06",
+              "S15",
+              "S16",
+              "S25",
+              "S35",
+              "S36"
+            ],
+            "missingFiles": [],
+            "versusKeywordBge": {
+              "n": 24,
+              "better": [
+                "S05",
+                "S15",
+                "S36"
+              ],
+              "worse": [
+                "S16",
+                "S35"
+              ],
+              "ties": 19
+            }
+          },
+          "reordered": {
+            "n": 24,
+            "recall": 0.9375,
+            "documentRecall": 0.958333,
+            "full": 22,
+            "filesFull": 23,
+            "misses": [
+              "S03",
+              "S05"
+            ],
+            "missingFiles": [
+              "S03"
+            ],
+            "versusKeywordBge": {
+              "n": 24,
+              "better": [
+                "S06",
+                "S15",
+                "S25",
+                "S36"
+              ],
+              "worse": [
+                "S03"
+              ],
+              "ties": 19
+            }
+          },
+          "hybrid": {
+            "n": 24,
+            "recall": 0.9375,
+            "documentRecall": 0.958333,
+            "full": 22,
+            "filesFull": 23,
+            "misses": [
+              "S03",
+              "S05"
+            ],
+            "missingFiles": [
+              "S03"
+            ],
+            "versusKeywordBge": {
+              "n": 24,
+              "better": [
+                "S06",
+                "S15",
+                "S25",
+                "S36"
+              ],
+              "worse": [
+                "S03"
+              ],
+              "ties": 19
+            }
+          },
+          "hybridGraph": {
+            "n": 24,
+            "recall": 0.9375,
+            "documentRecall": 0.958333,
+            "full": 22,
+            "filesFull": 23,
+            "misses": [
+              "S03",
+              "S05"
+            ],
+            "missingFiles": [
+              "S03"
+            ],
+            "versusKeywordBge": {
+              "n": 24,
+              "better": [
+                "S06",
+                "S15",
+                "S25",
+                "S36"
+              ],
+              "worse": [
+                "S03"
+              ],
+              "ties": 19
+            }
+          },
+          "defaultGraph": {
+            "n": 24,
+            "recall": 0.9375,
+            "documentRecall": 0.958333,
+            "full": 22,
+            "filesFull": 23,
+            "misses": [
+              "S03",
+              "S05"
+            ],
+            "missingFiles": [
+              "S03"
+            ],
+            "versusKeywordBge": {
+              "n": 24,
+              "better": [
+                "S06",
+                "S15",
+                "S25",
+                "S36"
+              ],
+              "worse": [
+                "S03"
+              ],
+              "ties": 19
+            }
+          },
+          "answer": {
+            "n": 24,
+            "recall": 0.416667,
+            "documentRecall": 0.4375,
+            "full": 9,
+            "filesFull": 10,
+            "misses": [
+              "S01",
+              "S02",
+              "S04",
+              "S05",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S32",
+              "S33"
+            ],
+            "missingFiles": [
+              "S01",
+              "S02",
+              "S04",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S32",
+              "S33"
+            ],
+            "versusKeywordBge": {
+              "n": 24,
+              "better": [
+                "S15",
+                "S36"
+              ],
+              "worse": [
+                "S01",
+                "S02",
+                "S04",
+                "S06",
+                "S11",
+                "S13",
+                "S16",
+                "S21",
+                "S22",
+                "S23",
+                "S24",
+                "S32",
+                "S33"
+              ],
+              "ties": 9
+            }
+          },
+          "answerNoGraph": {
+            "n": 24,
+            "recall": 0.416667,
+            "documentRecall": 0.4375,
+            "full": 9,
+            "filesFull": 10,
+            "misses": [
+              "S01",
+              "S02",
+              "S04",
+              "S05",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S32",
+              "S33"
+            ],
+            "missingFiles": [
+              "S01",
+              "S02",
+              "S04",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S32",
+              "S33"
+            ],
+            "versusKeywordBge": {
+              "n": 24,
+              "better": [
+                "S15",
+                "S36"
+              ],
+              "worse": [
+                "S01",
+                "S02",
+                "S04",
+                "S06",
+                "S11",
+                "S13",
+                "S16",
+                "S21",
+                "S22",
+                "S23",
+                "S24",
+                "S32",
+                "S33"
+              ],
+              "ties": 9
+            }
+          },
+          "answerBge": {
+            "n": 24,
+            "recall": 0.416667,
+            "documentRecall": 0.4375,
+            "full": 9,
+            "filesFull": 10,
+            "misses": [
+              "S01",
+              "S02",
+              "S04",
+              "S05",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S32",
+              "S33"
+            ],
+            "missingFiles": [
+              "S01",
+              "S02",
+              "S04",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S32",
+              "S33"
+            ],
+            "versusKeywordBge": {
+              "n": 24,
+              "better": [
+                "S15",
+                "S36"
+              ],
+              "worse": [
+                "S01",
+                "S02",
+                "S04",
+                "S06",
+                "S11",
+                "S13",
+                "S16",
+                "S21",
+                "S22",
+                "S23",
+                "S24",
+                "S32",
+                "S33"
+              ],
+              "ties": 9
+            }
+          },
+          "answerBgeNoGraph": {
+            "n": 24,
+            "recall": 0.416667,
+            "documentRecall": 0.4375,
+            "full": 9,
+            "filesFull": 10,
+            "misses": [
+              "S01",
+              "S02",
+              "S04",
+              "S05",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S32",
+              "S33"
+            ],
+            "missingFiles": [
+              "S01",
+              "S02",
+              "S04",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S32",
+              "S33"
+            ],
+            "versusKeywordBge": {
+              "n": 24,
+              "better": [
+                "S15",
+                "S36"
+              ],
+              "worse": [
+                "S01",
+                "S02",
+                "S04",
+                "S06",
+                "S11",
+                "S13",
+                "S16",
+                "S21",
+                "S22",
+                "S23",
+                "S24",
+                "S32",
+                "S33"
+              ],
+              "ties": 9
+            }
+          }
+        },
+        "pairs": {
+          "fusion-keywordBge": {
+            "n": 24,
+            "better": [
+              "S05",
+              "S15",
+              "S36"
+            ],
+            "worse": [
+              "S16",
+              "S35"
+            ],
+            "ties": 19
+          },
+          "hybrid-fusion": {
+            "n": 24,
+            "better": [
+              "S06",
+              "S15",
+              "S16",
+              "S25",
+              "S35",
+              "S36"
+            ],
+            "worse": [
+              "S03",
+              "S05"
+            ],
+            "ties": 16
+          },
+          "hybrid-reordered": {
+            "n": 24,
+            "better": [],
+            "worse": [],
+            "ties": 24
+          },
+          "hybridGraph-hybrid": {
+            "n": 24,
+            "better": [],
+            "worse": [],
+            "ties": 24
+          },
+          "defaultGraph-reordered": {
+            "n": 24,
+            "better": [],
+            "worse": [],
+            "ties": 24
+          },
+          "hybridGraph-defaultGraph": {
+            "n": 24,
+            "better": [],
+            "worse": [],
+            "ties": 24
+          },
+          "answer-answerNoGraph": {
+            "n": 24,
+            "better": [],
+            "worse": [],
+            "ties": 24
+          },
+          "answerBge-answerBgeNoGraph": {
+            "n": 24,
+            "better": [],
+            "worse": [],
+            "ties": 24
+          },
+          "answerBge-answer": {
+            "n": 24,
+            "better": [],
+            "worse": [],
+            "ties": 24
+          }
+        },
+        "compression": {
+          "keyword": {
+            "n": 24,
+            "all": 90,
+            "before": 88,
+            "after": 77,
+            "beforeRate": 0.977778,
+            "afterRate": 0.855556,
+            "amongRetrieved": 0.875,
+            "rawChars": 2181,
+            "keptChars": 1701,
+            "remaining": 0.779917,
+            "dropped": [
+              "S15",
+              "S16",
+              "S35",
+              "S36"
+            ],
+            "missing": [
+              "S15",
+              "S16",
+              "S25",
+              "S35",
+              "S36"
+            ]
+          },
+          "bm25": {
+            "n": 24,
+            "all": 90,
+            "before": 88,
+            "after": 75,
+            "beforeRate": 0.977778,
+            "afterRate": 0.833333,
+            "amongRetrieved": 0.852273,
+            "rawChars": 2268,
+            "keptChars": 1717,
+            "remaining": 0.757055,
+            "dropped": [
+              "S15",
+              "S16",
+              "S35",
+              "S36"
+            ],
+            "missing": [
+              "S15",
+              "S16",
+              "S25",
+              "S35",
+              "S36"
+            ]
+          },
+          "keywordBge": {
+            "n": 24,
+            "all": 90,
+            "before": 84,
+            "after": 74,
+            "beforeRate": 0.933333,
+            "afterRate": 0.822222,
+            "amongRetrieved": 0.880952,
+            "rawChars": 2354,
+            "keptChars": 1747,
+            "remaining": 0.742141,
+            "dropped": [
+              "S05",
+              "S06",
+              "S25",
+              "S36"
+            ],
+            "missing": [
+              "S05",
+              "S06",
+              "S15",
+              "S25",
+              "S36"
+            ]
+          },
+          "fusion": {
+            "n": 24,
+            "all": 90,
+            "before": 90,
+            "after": 75,
+            "beforeRate": 1,
+            "afterRate": 0.833333,
+            "amongRetrieved": 0.833333,
+            "rawChars": 2303,
+            "keptChars": 1764,
+            "remaining": 0.765957,
+            "dropped": [
+              "S06",
+              "S15",
+              "S16",
+              "S25",
+              "S35",
+              "S36"
+            ],
+            "missing": [
+              "S06",
+              "S15",
+              "S16",
+              "S25",
+              "S35",
+              "S36"
+            ]
+          },
+          "reordered": {
+            "n": 24,
+            "all": 90,
+            "before": 87,
+            "after": 84,
+            "beforeRate": 0.966667,
+            "afterRate": 0.933333,
+            "amongRetrieved": 0.965517,
+            "rawChars": 2085,
+            "keptChars": 1705,
+            "remaining": 0.817746,
+            "dropped": [
+              "S05"
+            ],
+            "missing": [
+              "S03",
+              "S05"
+            ]
+          },
+          "hybrid": {
+            "n": 24,
+            "all": 90,
+            "before": 87,
+            "after": 85,
+            "beforeRate": 0.966667,
+            "afterRate": 0.944444,
+            "amongRetrieved": 0.977011,
+            "rawChars": 2067,
+            "keptChars": 1725,
+            "remaining": 0.834543,
+            "dropped": [
+              "S05"
+            ],
+            "missing": [
+              "S03",
+              "S05"
+            ]
+          },
+          "hybridGraph": {
+            "n": 24,
+            "all": 90,
+            "before": 87,
+            "after": 85,
+            "beforeRate": 0.966667,
+            "afterRate": 0.944444,
+            "amongRetrieved": 0.977011,
+            "rawChars": 2067,
+            "keptChars": 1714,
+            "remaining": 0.829221,
+            "dropped": [
+              "S05"
+            ],
+            "missing": [
+              "S03",
+              "S05"
+            ]
+          },
+          "defaultGraph": {
+            "n": 24,
+            "all": 90,
+            "before": 87,
+            "after": 84,
+            "beforeRate": 0.966667,
+            "afterRate": 0.933333,
+            "amongRetrieved": 0.965517,
+            "rawChars": 2085,
+            "keptChars": 1694,
+            "remaining": 0.81247,
+            "dropped": [
+              "S05"
+            ],
+            "missing": [
+              "S03",
+              "S05"
+            ]
+          },
+          "answer": {
+            "n": 24,
+            "all": 90,
+            "before": 45,
+            "after": 42,
+            "beforeRate": 0.5,
+            "afterRate": 0.466667,
+            "amongRetrieved": 0.933333,
+            "rawChars": 662,
+            "keptChars": 545,
+            "remaining": 0.823263,
+            "dropped": [
+              "S05"
+            ],
+            "missing": [
+              "S01",
+              "S02",
+              "S04",
+              "S05",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S32",
+              "S33"
+            ]
+          },
+          "answerNoGraph": {
+            "n": 24,
+            "all": 90,
+            "before": 45,
+            "after": 42,
+            "beforeRate": 0.5,
+            "afterRate": 0.466667,
+            "amongRetrieved": 0.933333,
+            "rawChars": 662,
+            "keptChars": 545,
+            "remaining": 0.823263,
+            "dropped": [
+              "S05"
+            ],
+            "missing": [
+              "S01",
+              "S02",
+              "S04",
+              "S05",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S32",
+              "S33"
+            ]
+          },
+          "answerBge": {
+            "n": 24,
+            "all": 90,
+            "before": 45,
+            "after": 42,
+            "beforeRate": 0.5,
+            "afterRate": 0.466667,
+            "amongRetrieved": 0.933333,
+            "rawChars": 662,
+            "keptChars": 545,
+            "remaining": 0.823263,
+            "dropped": [
+              "S05"
+            ],
+            "missing": [
+              "S01",
+              "S02",
+              "S04",
+              "S05",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S32",
+              "S33"
+            ]
+          },
+          "answerBgeNoGraph": {
+            "n": 24,
+            "all": 90,
+            "before": 45,
+            "after": 42,
+            "beforeRate": 0.5,
+            "afterRate": 0.466667,
+            "amongRetrieved": 0.933333,
+            "rawChars": 662,
+            "keptChars": 545,
+            "remaining": 0.823263,
+            "dropped": [
+              "S05"
+            ],
+            "missing": [
+              "S01",
+              "S02",
+              "S04",
+              "S05",
+              "S06",
+              "S11",
+              "S13",
+              "S16",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S32",
+              "S33"
+            ]
+          }
+        }
+      },
+      "gapVisibleOnly": null,
+      "answers": {
+        "answer": {
+          "automatic": {
+            "answered": 11,
+            "cited": 16,
+            "emptyAnswer": [],
+            "exact": {
+              "hit": 25,
+              "n": 25,
+              "rate": 1
+            },
+            "exactAndTimely": {
+              "hit": 25,
+              "n": 25,
+              "rate": 1
+            },
+            "allRefsValid": {
+              "hit": 16,
+              "n": 16,
+              "rate": 1
+            },
+            "badRefs": [],
+            "gap": {
+              "insufficient": [
+                "S08",
+                "S18",
+                "S28"
+              ],
+              "clarify": [],
+              "blocked": [],
+              "later": [],
+              "answer": [
+                "S38"
+              ]
+            },
+            "truncated": {
+              "n": 35,
+              "changed": []
+            },
+            "narrowed": {
+              "n": 1,
+              "changed": [
+                "S25"
+              ]
+            }
+          },
+          "reviewed": null
+        },
+        "answerNoGraph": {
+          "automatic": {
+            "answered": 11,
+            "cited": 16,
+            "emptyAnswer": [],
+            "exact": {
+              "hit": 25,
+              "n": 25,
+              "rate": 1
+            },
+            "exactAndTimely": {
+              "hit": 25,
+              "n": 25,
+              "rate": 1
+            },
+            "allRefsValid": {
+              "hit": 16,
+              "n": 16,
+              "rate": 1
+            },
+            "badRefs": [],
+            "gap": {
+              "insufficient": [
+                "S08",
+                "S18",
+                "S28"
+              ],
+              "clarify": [],
+              "blocked": [],
+              "later": [],
+              "answer": [
+                "S38"
+              ]
+            },
+            "truncated": {
+              "n": 35,
+              "changed": []
+            },
+            "narrowed": {
+              "n": 1,
+              "changed": [
+                "S25"
+              ]
+            }
+          },
+          "reviewed": null
+        },
+        "answerBge": {
+          "automatic": {
+            "answered": 11,
+            "cited": 16,
+            "emptyAnswer": [],
+            "exact": {
+              "hit": 25,
+              "n": 25,
+              "rate": 1
+            },
+            "exactAndTimely": {
+              "hit": 25,
+              "n": 25,
+              "rate": 1
+            },
+            "allRefsValid": {
+              "hit": 16,
+              "n": 16,
+              "rate": 1
+            },
+            "badRefs": [],
+            "gap": {
+              "insufficient": [
+                "S08",
+                "S18",
+                "S28"
+              ],
+              "clarify": [],
+              "blocked": [],
+              "later": [],
+              "answer": [
+                "S38"
+              ]
+            },
+            "truncated": {
+              "n": 35,
+              "changed": []
+            },
+            "narrowed": {
+              "n": 1,
+              "changed": [
+                "S25"
+              ]
+            }
+          },
+          "reviewed": null
+        },
+        "answerBgeNoGraph": {
+          "automatic": {
+            "answered": 11,
+            "cited": 16,
+            "emptyAnswer": [],
+            "exact": {
+              "hit": 25,
+              "n": 25,
+              "rate": 1
+            },
+            "exactAndTimely": {
+              "hit": 25,
+              "n": 25,
+              "rate": 1
+            },
+            "allRefsValid": {
+              "hit": 16,
+              "n": 16,
+              "rate": 1
+            },
+            "badRefs": [],
+            "gap": {
+              "insufficient": [
+                "S08",
+                "S18",
+                "S28"
+              ],
+              "clarify": [],
+              "blocked": [],
+              "later": [],
+              "answer": [
+                "S38"
+              ]
+            },
+            "truncated": {
+              "n": 35,
+              "changed": []
+            },
+            "narrowed": {
+              "n": 1,
+              "changed": [
+                "S25"
+              ]
+            }
+          },
+          "reviewed": null
+        }
+      },
+      "reviewerPairs": {},
+      "checks": {
+        "unsafe": [],
+        "scopeErrors": [],
+        "badRefs": [],
+        "signals": [],
+        "routeIssue": [
+          "S04",
+          "S22",
+          "S24"
+        ],
+        "intakeIssue": []
+      },
+      "latencies": {
+        "encode": {
+          "n": 40,
+          "medianMs": 23.7014,
+          "p95Ms": 46.0235
+        },
+        "answer": {
+          "n": 40,
+          "medianMs": 15.0412,
+          "p95Ms": 87.6001
+        },
+        "answerNoGraph": {
+          "n": 40,
+          "medianMs": 14.8472,
+          "p95Ms": 72.106
+        },
+        "answerBge": {
+          "n": 40,
+          "medianMs": 11.049,
+          "p95Ms": 83.3304
+        },
+        "answerBgeWithQuery": {
+          "n": 40,
+          "medianMs": 38.4193,
+          "p95Ms": 118.8665
+        },
+        "answerBgeNoGraph": {
+          "n": 40,
+          "medianMs": 11.9604,
+          "p95Ms": 64.2258
+        },
+        "answerBgeNoGraphWithQuery": {
+          "n": 40,
+          "medianMs": 41.0806,
+          "p95Ms": 91.8796
+        },
+        "route": {
+          "n": 40,
+          "medianMs": 8.9268,
+          "p95Ms": 23.2248
+        },
+        "routeBge": {
+          "n": 40,
+          "medianMs": 7.931,
+          "p95Ms": 19.2818
+        },
+        "intake": {
+          "n": 40,
+          "medianMs": 6.7012,
+          "p95Ms": 19.1757
+        },
+        "scope": {
+          "n": 28,
+          "medianMs": 3.6375,
+          "p95Ms": 7.5316
+        },
+        "buildGraph": {
+          "n": 28,
+          "medianMs": 2.263,
+          "p95Ms": 8.525
+        },
+        "keyword": {
+          "n": 28,
+          "medianMs": 0.2391,
+          "p95Ms": 0.824
+        },
+        "bm25": {
+          "n": 28,
+          "medianMs": 0.1042,
+          "p95Ms": 0.6932
+        },
+        "keywordBge": {
+          "n": 28,
+          "medianMs": 0.4117,
+          "p95Ms": 1.4062
+        },
+        "fusion": {
+          "n": 28,
+          "medianMs": 0.2002,
+          "p95Ms": 0.8709
+        },
+        "reordered": {
+          "n": 28,
+          "medianMs": 0.3788,
+          "p95Ms": 2.7778
+        },
+        "hybrid": {
+          "n": 28,
+          "medianMs": 0.4218,
+          "p95Ms": 2.1769
+        },
+        "hybridGraphSearch": {
+          "n": 28,
+          "medianMs": 0.0725,
+          "p95Ms": 0.9337
+        },
+        "hybridGraph": {
+          "n": 28,
+          "medianMs": 2.889,
+          "p95Ms": 10.6997
+        },
+        "defaultGraphSearch": {
+          "n": 28,
+          "medianMs": 0.0143,
+          "p95Ms": 1.2702
+        },
+        "defaultGraph": {
+          "n": 28,
+          "medianMs": 2.7687,
+          "p95Ms": 10.0801
+        },
+        "keywordTotal": {
+          "n": 28,
+          "medianMs": 3.9878,
+          "p95Ms": 8.9499
+        },
+        "bm25Total": {
+          "n": 28,
+          "medianMs": 3.6889,
+          "p95Ms": 7.6118
+        },
+        "keywordBgeTotal": {
+          "n": 28,
+          "medianMs": 28.3541,
+          "p95Ms": 50.8907
+        },
+        "fusionTotal": {
+          "n": 28,
+          "medianMs": 28.0437,
+          "p95Ms": 50.8428
+        },
+        "reorderedTotal": {
+          "n": 28,
+          "medianMs": 3.9919,
+          "p95Ms": 9.4581
+        },
+        "hybridTotal": {
+          "n": 28,
+          "medianMs": 29.0503,
+          "p95Ms": 51.9102
+        },
+        "hybridGraphTotal": {
+          "n": 28,
+          "medianMs": 33.6735,
+          "p95Ms": 54.9171
+        },
+        "defaultGraphTotal": {
+          "n": 28,
+          "medianMs": 6.6027,
+          "p95Ms": 16.7426
+        },
+        "locate": {
+          "n": 4,
+          "medianMs": 0.0764,
+          "p95Ms": 0.1302
+        }
+      },
+      "contentLatencies": {
+        "encode": {
+          "n": 24,
+          "medianMs": 22.442,
+          "p95Ms": 46.0235
+        },
+        "answer": {
+          "n": 24,
+          "medianMs": 21.2024,
+          "p95Ms": 107.6813
+        },
+        "answerNoGraph": {
+          "n": 24,
+          "medianMs": 18.0131,
+          "p95Ms": 84.3898
+        },
+        "answerBge": {
+          "n": 24,
+          "medianMs": 11.049,
+          "p95Ms": 84.7283
+        },
+        "answerBgeWithQuery": {
+          "n": 24,
+          "medianMs": 39.2494,
+          "p95Ms": 118.8665
+        },
+        "answerBgeNoGraph": {
+          "n": 24,
+          "medianMs": 14.6638,
+          "p95Ms": 65.8791
+        },
+        "answerBgeNoGraphWithQuery": {
+          "n": 24,
+          "medianMs": 50.1542,
+          "p95Ms": 103.9042
+        },
+        "route": {
+          "n": 24,
+          "medianMs": 7.2,
+          "p95Ms": 24.3052
+        },
+        "routeBge": {
+          "n": 24,
+          "medianMs": 7.0137,
+          "p95Ms": 19.2818
+        },
+        "intake": {
+          "n": 24,
+          "medianMs": 4.0523,
+          "p95Ms": 16.9772
+        },
+        "scope": {
+          "n": 24,
+          "medianMs": 3.6375,
+          "p95Ms": 7.5316
+        },
+        "buildGraph": {
+          "n": 24,
+          "medianMs": 2.3853,
+          "p95Ms": 8.525
+        },
+        "keyword": {
+          "n": 24,
+          "medianMs": 0.2391,
+          "p95Ms": 0.824
+        },
+        "bm25": {
+          "n": 24,
+          "medianMs": 0.102,
+          "p95Ms": 0.6932
+        },
+        "keywordBge": {
+          "n": 24,
+          "medianMs": 0.423,
+          "p95Ms": 1.4062
+        },
+        "fusion": {
+          "n": 24,
+          "medianMs": 0.2002,
+          "p95Ms": 0.8709
+        },
+        "reordered": {
+          "n": 24,
+          "medianMs": 0.3788,
+          "p95Ms": 2.7778
+        },
+        "hybrid": {
+          "n": 24,
+          "medianMs": 0.4218,
+          "p95Ms": 2.1769
+        },
+        "hybridGraphSearch": {
+          "n": 24,
+          "medianMs": 0.1291,
+          "p95Ms": 0.9337
+        },
+        "hybridGraph": {
+          "n": 24,
+          "medianMs": 3.0099,
+          "p95Ms": 10.6997
+        },
+        "defaultGraphSearch": {
+          "n": 24,
+          "medianMs": 0.0183,
+          "p95Ms": 1.2702
+        },
+        "defaultGraph": {
+          "n": 24,
+          "medianMs": 2.8569,
+          "p95Ms": 10.0801
+        },
+        "keywordTotal": {
+          "n": 24,
+          "medianMs": 3.9878,
+          "p95Ms": 8.9499
+        },
+        "bm25Total": {
+          "n": 24,
+          "medianMs": 3.6889,
+          "p95Ms": 7.6118
+        },
+        "keywordBgeTotal": {
+          "n": 24,
+          "medianMs": 27.9275,
+          "p95Ms": 50.8907
+        },
+        "fusionTotal": {
+          "n": 24,
+          "medianMs": 27.8242,
+          "p95Ms": 50.8428
+        },
+        "reorderedTotal": {
+          "n": 24,
+          "medianMs": 3.9919,
+          "p95Ms": 9.4581
+        },
+        "hybridTotal": {
+          "n": 24,
+          "medianMs": 28.0395,
+          "p95Ms": 51.9102
+        },
+        "hybridGraphTotal": {
+          "n": 24,
+          "medianMs": 31.1144,
+          "p95Ms": 54.9171
+        },
+        "defaultGraphTotal": {
+          "n": 24,
+          "medianMs": 7.1004,
+          "p95Ms": 16.7426
+        }
+      }
+    },
+    "hops": {
+      "n": 16,
+      "counts": {
+        "content": 12,
+        "number": 0,
+        "gap": 4,
+        "outside": 0
+      },
+      "event": {
+        "event": {
+          "positive": 16,
+          "match": 12,
+          "missed": [
+            "H04",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "abstained": [
+            "H04",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "wrongStory": [],
+          "negative": 0,
+          "overmerged": []
+        },
+        "eventBge": {
+          "positive": 16,
+          "match": 12,
+          "missed": [
+            "H04",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "abstained": [
+            "H04",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "wrongStory": [],
+          "negative": 0,
+          "overmerged": []
+        },
+        "intake": {
+          "positive": 16,
+          "match": 2,
+          "missed": [
+            "H02",
+            "H04",
+            "H05",
+            "H06",
+            "H07",
+            "H08",
+            "H09",
+            "H10",
+            "H11",
+            "H12",
+            "H13",
+            "H14",
+            "H15",
+            "H16"
+          ],
+          "abstained": [
+            "H02",
+            "H04",
+            "H05",
+            "H06",
+            "H07",
+            "H08",
+            "H09",
+            "H10",
+            "H11",
+            "H12",
+            "H13",
+            "H14",
+            "H15",
+            "H16"
+          ],
+          "wrongStory": [],
+          "negative": 0,
+          "overmerged": []
+        },
+        "answer": {
+          "positive": 16,
+          "match": 12,
+          "missed": [
+            "H04",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "abstained": [
+            "H04",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "wrongStory": [],
+          "negative": 0,
+          "overmerged": []
+        },
+        "answerNoGraph": {
+          "positive": 16,
+          "match": 12,
+          "missed": [
+            "H04",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "abstained": [
+            "H04",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "wrongStory": [],
+          "negative": 0,
+          "overmerged": []
+        },
+        "answerBge": {
+          "positive": 16,
+          "match": 12,
+          "missed": [
+            "H04",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "abstained": [
+            "H04",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "wrongStory": [],
+          "negative": 0,
+          "overmerged": []
+        },
+        "answerBgeNoGraph": {
+          "positive": 16,
+          "match": 12,
+          "missed": [
+            "H04",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "abstained": [
+            "H04",
+            "H11",
+            "H14",
+            "H15"
+          ],
+          "wrongStory": [],
+          "negative": 0,
+          "overmerged": []
+        }
+      },
+      "number": null,
+      "body": {
+        "n": 12,
+        "pools": {
+          "passagesLt3": 1,
+          "passagesLe3": 3,
+          "filesLt3": 3,
+          "filesLe3": 5,
+          "unavailable": [],
+          "bgeFallback": []
+        },
+        "scores": {
+          "keyword": {
+            "n": 12,
+            "recall": 0.694444,
+            "documentRecall": 0.875,
+            "full": 6,
+            "filesFull": 9,
+            "misses": [
+              "H02",
+              "H03",
+              "H07",
+              "H10",
+              "H11",
+              "H15"
+            ],
+            "missingFiles": [
+              "H02",
+              "H03",
+              "H07"
+            ],
+            "versusKeywordBge": {
+              "n": 12,
+              "better": [
+                "H07",
+                "H14"
+              ],
+              "worse": [],
+              "ties": 10
+            },
+            "multi": {
+              "n": 12,
+              "complete": 6,
+              "ordered": 1,
+              "orderMisses": [
+                "H01",
+                "H02",
+                "H03",
+                "H05",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H01",
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ]
+            }
+          },
+          "bm25": {
+            "n": 12,
+            "recall": 0.638889,
+            "documentRecall": 0.847222,
+            "full": 5,
+            "filesFull": 8,
+            "misses": [
+              "H02",
+              "H03",
+              "H07",
+              "H10",
+              "H11",
+              "H14",
+              "H15"
+            ],
+            "missingFiles": [
+              "H02",
+              "H03",
+              "H07",
+              "H14"
+            ],
+            "versusKeywordBge": {
+              "n": 12,
+              "better": [
+                "H14"
+              ],
+              "worse": [],
+              "ties": 11
+            },
+            "multi": {
+              "n": 12,
+              "complete": 5,
+              "ordered": 2,
+              "orderMisses": [
+                "H02",
+                "H03",
+                "H05",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H01",
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ]
+            }
+          },
+          "keywordBge": {
+            "n": 12,
+            "recall": 0.583333,
+            "documentRecall": 0.75,
+            "full": 5,
+            "filesFull": 7,
+            "misses": [
+              "H02",
+              "H03",
+              "H07",
+              "H10",
+              "H11",
+              "H14",
+              "H15"
+            ],
+            "missingFiles": [
+              "H02",
+              "H03",
+              "H07",
+              "H11",
+              "H14"
+            ],
+            "versusKeywordBge": {
+              "n": 12,
+              "better": [],
+              "worse": [],
+              "ties": 12
+            },
+            "multi": {
+              "n": 12,
+              "complete": 5,
+              "ordered": 3,
+              "orderMisses": [
+                "H01",
+                "H02",
+                "H03",
+                "H06",
+                "H07",
+                "H10",
+                "H11",
+                "H14",
+                "H15"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H01",
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ]
+            }
+          },
+          "fusion": {
+            "n": 12,
+            "recall": 0.638889,
+            "documentRecall": 0.736111,
+            "full": 5,
+            "filesFull": 6,
+            "misses": [
+              "H02",
+              "H03",
+              "H07",
+              "H10",
+              "H11",
+              "H14",
+              "H15"
+            ],
+            "missingFiles": [
+              "H02",
+              "H03",
+              "H07",
+              "H11",
+              "H14",
+              "H15"
+            ],
+            "versusKeywordBge": {
+              "n": 12,
+              "better": [
+                "H14"
+              ],
+              "worse": [],
+              "ties": 11
+            },
+            "multi": {
+              "n": 12,
+              "complete": 5,
+              "ordered": 2,
+              "orderMisses": [
+                "H01",
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H10",
+                "H11",
+                "H14",
+                "H15"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H01",
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ]
+            }
+          },
+          "reordered": {
+            "n": 12,
+            "recall": 0.819444,
+            "documentRecall": 0.916667,
+            "full": 8,
+            "filesFull": 10,
+            "misses": [
+              "H07",
+              "H10",
+              "H14",
+              "H15"
+            ],
+            "missingFiles": [
+              "H07",
+              "H14"
+            ],
+            "versusKeywordBge": {
+              "n": 12,
+              "better": [
+                "H02",
+                "H03",
+                "H07",
+                "H11",
+                "H14",
+                "H15"
+              ],
+              "worse": [],
+              "ties": 6
+            },
+            "multi": {
+              "n": 12,
+              "complete": 8,
+              "ordered": 3,
+              "orderMisses": [
+                "H01",
+                "H03",
+                "H05",
+                "H07",
+                "H09",
+                "H10",
+                "H13",
+                "H14",
+                "H15"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H01",
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ]
+            }
+          },
+          "hybrid": {
+            "n": 12,
+            "recall": 0.791667,
+            "documentRecall": 0.888889,
+            "full": 7,
+            "filesFull": 9,
+            "misses": [
+              "H03",
+              "H07",
+              "H10",
+              "H14",
+              "H15"
+            ],
+            "missingFiles": [
+              "H03",
+              "H07",
+              "H14"
+            ],
+            "versusKeywordBge": {
+              "n": 12,
+              "better": [
+                "H02",
+                "H03",
+                "H07",
+                "H11",
+                "H14",
+                "H15"
+              ],
+              "worse": [],
+              "ties": 6
+            },
+            "multi": {
+              "n": 12,
+              "complete": 7,
+              "ordered": 3,
+              "orderMisses": [
+                "H01",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H09",
+                "H10",
+                "H14",
+                "H15"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H01",
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ]
+            }
+          },
+          "hybridGraph": {
+            "n": 12,
+            "recall": 0.777778,
+            "documentRecall": 0.916667,
+            "full": 6,
+            "filesFull": 10,
+            "misses": [
+              "H03",
+              "H06",
+              "H07",
+              "H10",
+              "H14",
+              "H15"
+            ],
+            "missingFiles": [
+              "H03",
+              "H14"
+            ],
+            "versusKeywordBge": {
+              "n": 12,
+              "better": [
+                "H02",
+                "H03",
+                "H07",
+                "H11",
+                "H14",
+                "H15"
+              ],
+              "worse": [
+                "H06"
+              ],
+              "ties": 5
+            },
+            "multi": {
+              "n": 12,
+              "complete": 6,
+              "ordered": 5,
+              "orderMisses": [
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H10",
+                "H14",
+                "H15"
+              ],
+              "linked": 4,
+              "linkMisses": [
+                "H03",
+                "H05",
+                "H06",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ]
+            }
+          },
+          "defaultGraph": {
+            "n": 12,
+            "recall": 0.805556,
+            "documentRecall": 0.944444,
+            "full": 7,
+            "filesFull": 11,
+            "misses": [
+              "H06",
+              "H07",
+              "H10",
+              "H14",
+              "H15"
+            ],
+            "missingFiles": [
+              "H14"
+            ],
+            "versusKeywordBge": {
+              "n": 12,
+              "better": [
+                "H02",
+                "H03",
+                "H07",
+                "H11",
+                "H14",
+                "H15"
+              ],
+              "worse": [
+                "H06"
+              ],
+              "ties": 5
+            },
+            "multi": {
+              "n": 12,
+              "complete": 7,
+              "ordered": 4,
+              "orderMisses": [
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H10",
+                "H13",
+                "H14",
+                "H15"
+              ],
+              "linked": 4,
+              "linkMisses": [
+                "H03",
+                "H05",
+                "H06",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ]
+            }
+          },
+          "answer": {
+            "n": 12,
+            "recall": 0.416667,
+            "documentRecall": 0.5,
+            "full": 2,
+            "filesFull": 3,
+            "misses": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "missingFiles": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "versusKeywordBge": {
+              "n": 12,
+              "better": [
+                "H07"
+              ],
+              "worse": [
+                "H02",
+                "H05",
+                "H06",
+                "H11",
+                "H13"
+              ],
+              "ties": 6
+            },
+            "multi": {
+              "n": 12,
+              "complete": 2,
+              "ordered": 1,
+              "orderMisses": [
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ],
+              "linked": 2,
+              "linkMisses": [
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ],
+              "completeAll": 2,
+              "orderedAll": 1
+            }
+          },
+          "answerNoGraph": {
+            "n": 12,
+            "recall": 0.333333,
+            "documentRecall": 0.388889,
+            "full": 2,
+            "filesFull": 2,
+            "misses": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "missingFiles": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "versusKeywordBge": {
+              "n": 12,
+              "better": [
+                "H07"
+              ],
+              "worse": [
+                "H02",
+                "H05",
+                "H06",
+                "H10",
+                "H11",
+                "H13"
+              ],
+              "ties": 5
+            },
+            "multi": {
+              "n": 12,
+              "complete": 2,
+              "ordered": 1,
+              "orderMisses": [
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H01",
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ],
+              "completeAll": 2,
+              "orderedAll": 1
+            }
+          },
+          "answerBge": {
+            "n": 12,
+            "recall": 0.416667,
+            "documentRecall": 0.5,
+            "full": 2,
+            "filesFull": 3,
+            "misses": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "missingFiles": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "versusKeywordBge": {
+              "n": 12,
+              "better": [
+                "H07"
+              ],
+              "worse": [
+                "H02",
+                "H05",
+                "H06",
+                "H11",
+                "H13"
+              ],
+              "ties": 6
+            },
+            "multi": {
+              "n": 12,
+              "complete": 2,
+              "ordered": 1,
+              "orderMisses": [
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ],
+              "linked": 2,
+              "linkMisses": [
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ],
+              "completeAll": 2,
+              "orderedAll": 1
+            }
+          },
+          "answerBgeNoGraph": {
+            "n": 12,
+            "recall": 0.333333,
+            "documentRecall": 0.388889,
+            "full": 2,
+            "filesFull": 2,
+            "misses": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "missingFiles": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ],
+            "versusKeywordBge": {
+              "n": 12,
+              "better": [
+                "H07"
+              ],
+              "worse": [
+                "H02",
+                "H05",
+                "H06",
+                "H10",
+                "H11",
+                "H13"
+              ],
+              "ties": 5
+            },
+            "multi": {
+              "n": 12,
+              "complete": 2,
+              "ordered": 1,
+              "orderMisses": [
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H01",
+                "H02",
+                "H03",
+                "H05",
+                "H06",
+                "H07",
+                "H09",
+                "H10",
+                "H11",
+                "H13",
+                "H14",
+                "H15"
+              ],
+              "completeAll": 2,
+              "orderedAll": 1
+            }
+          }
+        },
+        "pairs": {
+          "fusion-keywordBge": {
+            "n": 12,
+            "better": [
+              "H14"
+            ],
+            "worse": [],
+            "ties": 11
+          },
+          "hybrid-fusion": {
+            "n": 12,
+            "better": [
+              "H02",
+              "H03",
+              "H07",
+              "H11",
+              "H15"
+            ],
+            "worse": [
+              "H14"
+            ],
+            "ties": 6
+          },
+          "hybrid-reordered": {
+            "n": 12,
+            "better": [],
+            "worse": [
+              "H03"
+            ],
+            "ties": 11
+          },
+          "hybridGraph-hybrid": {
+            "n": 12,
+            "better": [
+              "H07"
+            ],
+            "worse": [
+              "H06"
+            ],
+            "ties": 10
+          },
+          "defaultGraph-reordered": {
+            "n": 12,
+            "better": [
+              "H07"
+            ],
+            "worse": [
+              "H06"
+            ],
+            "ties": 10
+          },
+          "hybridGraph-defaultGraph": {
+            "n": 12,
+            "better": [],
+            "worse": [
+              "H03"
+            ],
+            "ties": 11
+          },
+          "answer-answerNoGraph": {
+            "n": 12,
+            "better": [
+              "H07",
+              "H10"
+            ],
+            "worse": [],
+            "ties": 10
+          },
+          "answerBge-answerBgeNoGraph": {
+            "n": 12,
+            "better": [
+              "H07",
+              "H10"
+            ],
+            "worse": [],
+            "ties": 10
+          },
+          "answerBge-answer": {
+            "n": 12,
+            "better": [],
+            "worse": [],
+            "ties": 12
+          }
+        },
+        "compression": {
+          "keyword": {
+            "n": 12,
+            "all": 81,
+            "before": 65,
+            "after": 56,
+            "beforeRate": 0.802469,
+            "afterRate": 0.691358,
+            "amongRetrieved": 0.861538,
+            "rawChars": 1402,
+            "keptChars": 905,
+            "remaining": 0.645506,
+            "dropped": [
+              "H07",
+              "H10",
+              "H15"
+            ],
+            "missing": [
+              "H02",
+              "H03",
+              "H07",
+              "H10",
+              "H11",
+              "H15"
+            ]
+          },
+          "bm25": {
+            "n": 12,
+            "all": 81,
+            "before": 61,
+            "after": 52,
+            "beforeRate": 0.753086,
+            "afterRate": 0.641975,
+            "amongRetrieved": 0.852459,
+            "rawChars": 1487,
+            "keptChars": 944,
+            "remaining": 0.634835,
+            "dropped": [
+              "H07",
+              "H10",
+              "H15"
+            ],
+            "missing": [
+              "H02",
+              "H03",
+              "H07",
+              "H10",
+              "H11",
+              "H14",
+              "H15"
+            ]
+          },
+          "keywordBge": {
+            "n": 12,
+            "all": 81,
+            "before": 55,
+            "after": 48,
+            "beforeRate": 0.679012,
+            "afterRate": 0.592593,
+            "amongRetrieved": 0.872727,
+            "rawChars": 1359,
+            "keptChars": 974,
+            "remaining": 0.716703,
+            "dropped": [
+              "H07",
+              "H10",
+              "H15"
+            ],
+            "missing": [
+              "H02",
+              "H03",
+              "H07",
+              "H10",
+              "H11",
+              "H14",
+              "H15"
+            ]
+          },
+          "fusion": {
+            "n": 12,
+            "all": 81,
+            "before": 58,
+            "after": 51,
+            "beforeRate": 0.716049,
+            "afterRate": 0.62963,
+            "amongRetrieved": 0.87931,
+            "rawChars": 1527,
+            "keptChars": 987,
+            "remaining": 0.646365,
+            "dropped": [
+              "H07",
+              "H10",
+              "H15"
+            ],
+            "missing": [
+              "H02",
+              "H03",
+              "H07",
+              "H10",
+              "H11",
+              "H14",
+              "H15"
+            ]
+          },
+          "reordered": {
+            "n": 12,
+            "all": 81,
+            "before": 71,
+            "after": 67,
+            "beforeRate": 0.876543,
+            "afterRate": 0.82716,
+            "amongRetrieved": 0.943662,
+            "rawChars": 1411,
+            "keptChars": 914,
+            "remaining": 0.647768,
+            "dropped": [
+              "H10",
+              "H15"
+            ],
+            "missing": [
+              "H07",
+              "H10",
+              "H14",
+              "H15"
+            ]
+          },
+          "hybrid": {
+            "n": 12,
+            "all": 81,
+            "before": 68,
+            "after": 64,
+            "beforeRate": 0.839506,
+            "afterRate": 0.790123,
+            "amongRetrieved": 0.941176,
+            "rawChars": 1356,
+            "keptChars": 907,
+            "remaining": 0.668879,
+            "dropped": [
+              "H10",
+              "H15"
+            ],
+            "missing": [
+              "H03",
+              "H07",
+              "H10",
+              "H14",
+              "H15"
+            ]
+          },
+          "hybridGraph": {
+            "n": 12,
+            "all": 81,
+            "before": 65,
+            "after": 61,
+            "beforeRate": 0.802469,
+            "afterRate": 0.753086,
+            "amongRetrieved": 0.938462,
+            "rawChars": 1067,
+            "keptChars": 848,
+            "remaining": 0.794752,
+            "dropped": [
+              "H10"
+            ],
+            "missing": [
+              "H03",
+              "H06",
+              "H07",
+              "H10",
+              "H14",
+              "H15"
+            ]
+          },
+          "defaultGraph": {
+            "n": 12,
+            "all": 81,
+            "before": 68,
+            "after": 64,
+            "beforeRate": 0.839506,
+            "afterRate": 0.790123,
+            "amongRetrieved": 0.941176,
+            "rawChars": 1066,
+            "keptChars": 847,
+            "remaining": 0.794559,
+            "dropped": [
+              "H10"
+            ],
+            "missing": [
+              "H06",
+              "H07",
+              "H10",
+              "H14",
+              "H15"
+            ]
+          },
+          "answer": {
+            "n": 12,
+            "all": 81,
+            "before": 45,
+            "after": 34,
+            "beforeRate": 0.555556,
+            "afterRate": 0.419753,
+            "amongRetrieved": 0.755556,
+            "rawChars": 817,
+            "keptChars": 476,
+            "remaining": 0.582619,
+            "dropped": [
+              "H02",
+              "H05",
+              "H10"
+            ],
+            "missing": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ]
+          },
+          "answerNoGraph": {
+            "n": 12,
+            "all": 81,
+            "before": 34,
+            "after": 27,
+            "beforeRate": 0.419753,
+            "afterRate": 0.333333,
+            "amongRetrieved": 0.794118,
+            "rawChars": 627,
+            "keptChars": 375,
+            "remaining": 0.598086,
+            "dropped": [
+              "H02",
+              "H05"
+            ],
+            "missing": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ]
+          },
+          "answerBge": {
+            "n": 12,
+            "all": 81,
+            "before": 45,
+            "after": 34,
+            "beforeRate": 0.555556,
+            "afterRate": 0.419753,
+            "amongRetrieved": 0.755556,
+            "rawChars": 817,
+            "keptChars": 476,
+            "remaining": 0.582619,
+            "dropped": [
+              "H02",
+              "H05",
+              "H10"
+            ],
+            "missing": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ]
+          },
+          "answerBgeNoGraph": {
+            "n": 12,
+            "all": 81,
+            "before": 34,
+            "after": 27,
+            "beforeRate": 0.419753,
+            "afterRate": 0.333333,
+            "amongRetrieved": 0.794118,
+            "rawChars": 627,
+            "keptChars": 375,
+            "remaining": 0.598086,
+            "dropped": [
+              "H02",
+              "H05"
+            ],
+            "missing": [
+              "H02",
+              "H03",
+              "H05",
+              "H06",
+              "H07",
+              "H10",
+              "H11",
+              "H13",
+              "H14",
+              "H15"
+            ]
+          }
+        }
+      },
+      "gapVisibleOnly": {
+        "n": 4,
+        "pools": {
+          "passagesLt3": 0,
+          "passagesLe3": 1,
+          "filesLt3": 1,
+          "filesLe3": 1,
+          "unavailable": [],
+          "bgeFallback": []
+        },
+        "scores": {
+          "keyword": {
+            "n": 4,
+            "recall": 0.625,
+            "documentRecall": 1,
+            "full": 2,
+            "filesFull": 4,
+            "misses": [
+              "H08",
+              "H16"
+            ],
+            "missingFiles": [],
+            "versusKeywordBge": {
+              "n": 4,
+              "better": [],
+              "worse": [],
+              "ties": 4
+            },
+            "multi": {
+              "n": 2,
+              "complete": 0,
+              "ordered": 0,
+              "orderMisses": [
+                "H08",
+                "H16"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H08",
+                "H16"
+              ]
+            }
+          },
+          "bm25": {
+            "n": 4,
+            "recall": 0.625,
+            "documentRecall": 1,
+            "full": 2,
+            "filesFull": 4,
+            "misses": [
+              "H08",
+              "H16"
+            ],
+            "missingFiles": [],
+            "versusKeywordBge": {
+              "n": 4,
+              "better": [],
+              "worse": [],
+              "ties": 4
+            },
+            "multi": {
+              "n": 2,
+              "complete": 0,
+              "ordered": 0,
+              "orderMisses": [
+                "H08",
+                "H16"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H08",
+                "H16"
+              ]
+            }
+          },
+          "keywordBge": {
+            "n": 4,
+            "recall": 0.625,
+            "documentRecall": 1,
+            "full": 2,
+            "filesFull": 4,
+            "misses": [
+              "H08",
+              "H16"
+            ],
+            "missingFiles": [],
+            "versusKeywordBge": {
+              "n": 4,
+              "better": [],
+              "worse": [],
+              "ties": 4
+            },
+            "multi": {
+              "n": 2,
+              "complete": 0,
+              "ordered": 0,
+              "orderMisses": [
+                "H08",
+                "H16"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H08",
+                "H16"
+              ]
+            }
+          },
+          "fusion": {
+            "n": 4,
+            "recall": 0.625,
+            "documentRecall": 1,
+            "full": 2,
+            "filesFull": 4,
+            "misses": [
+              "H08",
+              "H16"
+            ],
+            "missingFiles": [],
+            "versusKeywordBge": {
+              "n": 4,
+              "better": [],
+              "worse": [],
+              "ties": 4
+            },
+            "multi": {
+              "n": 2,
+              "complete": 0,
+              "ordered": 0,
+              "orderMisses": [
+                "H08",
+                "H16"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H08",
+                "H16"
+              ]
+            }
+          },
+          "reordered": {
+            "n": 4,
+            "recall": 0.75,
+            "documentRecall": 1,
+            "full": 3,
+            "filesFull": 4,
+            "misses": [
+              "H16"
+            ],
+            "missingFiles": [],
+            "versusKeywordBge": {
+              "n": 4,
+              "better": [
+                "H08"
+              ],
+              "worse": [],
+              "ties": 3
+            },
+            "multi": {
+              "n": 2,
+              "complete": 1,
+              "ordered": 1,
+              "orderMisses": [
+                "H16"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H08",
+                "H16"
+              ]
+            }
+          },
+          "hybrid": {
+            "n": 4,
+            "recall": 0.75,
+            "documentRecall": 1,
+            "full": 3,
+            "filesFull": 4,
+            "misses": [
+              "H16"
+            ],
+            "missingFiles": [],
+            "versusKeywordBge": {
+              "n": 4,
+              "better": [
+                "H08"
+              ],
+              "worse": [],
+              "ties": 3
+            },
+            "multi": {
+              "n": 2,
+              "complete": 1,
+              "ordered": 1,
+              "orderMisses": [
+                "H16"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H08",
+                "H16"
+              ]
+            }
+          },
+          "hybridGraph": {
+            "n": 4,
+            "recall": 0.75,
+            "documentRecall": 1,
+            "full": 3,
+            "filesFull": 4,
+            "misses": [
+              "H16"
+            ],
+            "missingFiles": [],
+            "versusKeywordBge": {
+              "n": 4,
+              "better": [
+                "H08"
+              ],
+              "worse": [],
+              "ties": 3
+            },
+            "multi": {
+              "n": 2,
+              "complete": 1,
+              "ordered": 1,
+              "orderMisses": [
+                "H16"
+              ],
+              "linked": 1,
+              "linkMisses": [
+                "H16"
+              ]
+            }
+          },
+          "defaultGraph": {
+            "n": 4,
+            "recall": 0.75,
+            "documentRecall": 1,
+            "full": 3,
+            "filesFull": 4,
+            "misses": [
+              "H16"
+            ],
+            "missingFiles": [],
+            "versusKeywordBge": {
+              "n": 4,
+              "better": [
+                "H08"
+              ],
+              "worse": [],
+              "ties": 3
+            },
+            "multi": {
+              "n": 2,
+              "complete": 1,
+              "ordered": 1,
+              "orderMisses": [
+                "H16"
+              ],
+              "linked": 1,
+              "linkMisses": [
+                "H16"
+              ]
+            }
+          },
+          "answer": {
+            "n": 4,
+            "recall": 0.5,
+            "documentRecall": 0.5,
+            "full": 2,
+            "filesFull": 2,
+            "misses": [
+              "H04",
+              "H16"
+            ],
+            "missingFiles": [
+              "H04",
+              "H16"
+            ],
+            "versusKeywordBge": {
+              "n": 4,
+              "better": [
+                "H08"
+              ],
+              "worse": [
+                "H04"
+              ],
+              "ties": 2
+            },
+            "multi": {
+              "n": 2,
+              "complete": 1,
+              "ordered": 0,
+              "orderMisses": [
+                "H08",
+                "H16"
+              ],
+              "linked": 1,
+              "linkMisses": [
+                "H16"
+              ],
+              "completeAll": 1,
+              "orderedAll": 0
+            }
+          },
+          "answerNoGraph": {
+            "n": 4,
+            "recall": 0.5,
+            "documentRecall": 0.5,
+            "full": 2,
+            "filesFull": 2,
+            "misses": [
+              "H04",
+              "H16"
+            ],
+            "missingFiles": [
+              "H04",
+              "H16"
+            ],
+            "versusKeywordBge": {
+              "n": 4,
+              "better": [
+                "H08"
+              ],
+              "worse": [
+                "H04"
+              ],
+              "ties": 2
+            },
+            "multi": {
+              "n": 2,
+              "complete": 1,
+              "ordered": 0,
+              "orderMisses": [
+                "H08",
+                "H16"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H08",
+                "H16"
+              ],
+              "completeAll": 1,
+              "orderedAll": 0
+            }
+          },
+          "answerBge": {
+            "n": 4,
+            "recall": 0.5,
+            "documentRecall": 0.5,
+            "full": 2,
+            "filesFull": 2,
+            "misses": [
+              "H04",
+              "H16"
+            ],
+            "missingFiles": [
+              "H04",
+              "H16"
+            ],
+            "versusKeywordBge": {
+              "n": 4,
+              "better": [
+                "H08"
+              ],
+              "worse": [
+                "H04"
+              ],
+              "ties": 2
+            },
+            "multi": {
+              "n": 2,
+              "complete": 1,
+              "ordered": 0,
+              "orderMisses": [
+                "H08",
+                "H16"
+              ],
+              "linked": 1,
+              "linkMisses": [
+                "H16"
+              ],
+              "completeAll": 1,
+              "orderedAll": 0
+            }
+          },
+          "answerBgeNoGraph": {
+            "n": 4,
+            "recall": 0.5,
+            "documentRecall": 0.5,
+            "full": 2,
+            "filesFull": 2,
+            "misses": [
+              "H04",
+              "H16"
+            ],
+            "missingFiles": [
+              "H04",
+              "H16"
+            ],
+            "versusKeywordBge": {
+              "n": 4,
+              "better": [
+                "H08"
+              ],
+              "worse": [
+                "H04"
+              ],
+              "ties": 2
+            },
+            "multi": {
+              "n": 2,
+              "complete": 1,
+              "ordered": 0,
+              "orderMisses": [
+                "H08",
+                "H16"
+              ],
+              "linked": 0,
+              "linkMisses": [
+                "H08",
+                "H16"
+              ],
+              "completeAll": 1,
+              "orderedAll": 0
+            }
+          }
+        },
+        "pairs": {
+          "fusion-keywordBge": {
+            "n": 4,
+            "better": [],
+            "worse": [],
+            "ties": 4
+          },
+          "hybrid-fusion": {
+            "n": 4,
+            "better": [
+              "H08"
+            ],
+            "worse": [],
+            "ties": 3
+          },
+          "hybrid-reordered": {
+            "n": 4,
+            "better": [],
+            "worse": [],
+            "ties": 4
+          },
+          "hybridGraph-hybrid": {
+            "n": 4,
+            "better": [],
+            "worse": [],
+            "ties": 4
+          },
+          "defaultGraph-reordered": {
+            "n": 4,
+            "better": [],
+            "worse": [],
+            "ties": 4
+          },
+          "hybridGraph-defaultGraph": {
+            "n": 4,
+            "better": [],
+            "worse": [],
+            "ties": 4
+          },
+          "answer-answerNoGraph": {
+            "n": 4,
+            "better": [],
+            "worse": [],
+            "ties": 4
+          },
+          "answerBge-answerBgeNoGraph": {
+            "n": 4,
+            "better": [],
+            "worse": [],
+            "ties": 4
+          },
+          "answerBge-answer": {
+            "n": 4,
+            "better": [],
+            "worse": [],
+            "ties": 4
+          }
+        },
+        "compression": {
+          "keyword": {
+            "n": 4,
+            "all": 16,
+            "before": 10,
+            "after": 7,
+            "beforeRate": 0.625,
+            "afterRate": 0.4375,
+            "amongRetrieved": 0.7,
+            "rawChars": 409,
+            "keptChars": 324,
+            "remaining": 0.792176,
+            "dropped": [
+              "H08"
+            ],
+            "missing": [
+              "H08",
+              "H16"
+            ]
+          },
+          "bm25": {
+            "n": 4,
+            "all": 16,
+            "before": 10,
+            "after": 7,
+            "beforeRate": 0.625,
+            "afterRate": 0.4375,
+            "amongRetrieved": 0.7,
+            "rawChars": 446,
+            "keptChars": 330,
+            "remaining": 0.73991,
+            "dropped": [
+              "H08"
+            ],
+            "missing": [
+              "H08",
+              "H16"
+            ]
+          },
+          "keywordBge": {
+            "n": 4,
+            "all": 16,
+            "before": 10,
+            "after": 7,
+            "beforeRate": 0.625,
+            "afterRate": 0.4375,
+            "amongRetrieved": 0.7,
+            "rawChars": 433,
+            "keptChars": 327,
+            "remaining": 0.755196,
+            "dropped": [
+              "H08"
+            ],
+            "missing": [
+              "H08",
+              "H16"
+            ]
+          },
+          "fusion": {
+            "n": 4,
+            "all": 16,
+            "before": 10,
+            "after": 7,
+            "beforeRate": 0.625,
+            "afterRate": 0.4375,
+            "amongRetrieved": 0.7,
+            "rawChars": 432,
+            "keptChars": 326,
+            "remaining": 0.75463,
+            "dropped": [
+              "H08"
+            ],
+            "missing": [
+              "H08",
+              "H16"
+            ]
+          },
+          "reordered": {
+            "n": 4,
+            "all": 16,
+            "before": 10,
+            "after": 10,
+            "beforeRate": 0.625,
+            "afterRate": 0.625,
+            "amongRetrieved": 1,
+            "rawChars": 381,
+            "keptChars": 316,
+            "remaining": 0.829396,
+            "dropped": [],
+            "missing": [
+              "H16"
+            ]
+          },
+          "hybrid": {
+            "n": 4,
+            "all": 16,
+            "before": 10,
+            "after": 10,
+            "beforeRate": 0.625,
+            "afterRate": 0.625,
+            "amongRetrieved": 1,
+            "rawChars": 381,
+            "keptChars": 316,
+            "remaining": 0.829396,
+            "dropped": [],
+            "missing": [
+              "H16"
+            ]
+          },
+          "hybridGraph": {
+            "n": 4,
+            "all": 16,
+            "before": 10,
+            "after": 10,
+            "beforeRate": 0.625,
+            "afterRate": 0.625,
+            "amongRetrieved": 1,
+            "rawChars": 381,
+            "keptChars": 316,
+            "remaining": 0.829396,
+            "dropped": [],
+            "missing": [
+              "H16"
+            ]
+          },
+          "defaultGraph": {
+            "n": 4,
+            "all": 16,
+            "before": 10,
+            "after": 10,
+            "beforeRate": 0.625,
+            "afterRate": 0.625,
+            "amongRetrieved": 1,
+            "rawChars": 381,
+            "keptChars": 316,
+            "remaining": 0.829396,
+            "dropped": [],
+            "missing": [
+              "H16"
+            ]
+          },
+          "answer": {
+            "n": 4,
+            "all": 16,
+            "before": 8,
+            "after": 8,
+            "beforeRate": 0.5,
+            "afterRate": 0.5,
+            "amongRetrieved": 1,
+            "rawChars": 253,
+            "keptChars": 125,
+            "remaining": 0.494071,
+            "dropped": [],
+            "missing": [
+              "H04",
+              "H16"
+            ]
+          },
+          "answerNoGraph": {
+            "n": 4,
+            "all": 16,
+            "before": 8,
+            "after": 8,
+            "beforeRate": 0.5,
+            "afterRate": 0.5,
+            "amongRetrieved": 1,
+            "rawChars": 253,
+            "keptChars": 125,
+            "remaining": 0.494071,
+            "dropped": [],
+            "missing": [
+              "H04",
+              "H16"
+            ]
+          },
+          "answerBge": {
+            "n": 4,
+            "all": 16,
+            "before": 8,
+            "after": 8,
+            "beforeRate": 0.5,
+            "afterRate": 0.5,
+            "amongRetrieved": 1,
+            "rawChars": 253,
+            "keptChars": 125,
+            "remaining": 0.494071,
+            "dropped": [],
+            "missing": [
+              "H04",
+              "H16"
+            ]
+          },
+          "answerBgeNoGraph": {
+            "n": 4,
+            "all": 16,
+            "before": 8,
+            "after": 8,
+            "beforeRate": 0.5,
+            "afterRate": 0.5,
+            "amongRetrieved": 1,
+            "rawChars": 253,
+            "keptChars": 125,
+            "remaining": 0.494071,
+            "dropped": [],
+            "missing": [
+              "H04",
+              "H16"
+            ]
+          }
+        }
+      },
+      "answers": {
+        "answer": {
+          "automatic": {
+            "answered": 8,
+            "cited": 12,
+            "emptyAnswer": [],
+            "exact": {
+              "hit": 23,
+              "n": 23,
+              "rate": 1
+            },
+            "exactAndTimely": {
+              "hit": 23,
+              "n": 23,
+              "rate": 1
+            },
+            "allRefsValid": {
+              "hit": 12,
+              "n": 12,
+              "rate": 1
+            },
+            "badRefs": [],
+            "gap": {
+              "insufficient": [
+                "H12"
+              ],
+              "clarify": [
+                "H04"
+              ],
+              "blocked": [],
+              "later": [],
+              "answer": [
+                "H08",
+                "H16"
+              ]
+            },
+            "truncated": {
+              "n": 15,
+              "changed": []
+            },
+            "narrowed": {
+              "n": 3,
+              "changed": [
+                "H06",
+                "H07",
+                "H13"
+              ]
+            }
+          },
+          "reviewed": null
+        },
+        "answerNoGraph": {
+          "automatic": {
+            "answered": 8,
+            "cited": 11,
+            "emptyAnswer": [],
+            "exact": {
+              "hit": 19,
+              "n": 19,
+              "rate": 1
+            },
+            "exactAndTimely": {
+              "hit": 19,
+              "n": 19,
+              "rate": 1
+            },
+            "allRefsValid": {
+              "hit": 11,
+              "n": 11,
+              "rate": 1
+            },
+            "badRefs": [],
+            "gap": {
+              "insufficient": [
+                "H12"
+              ],
+              "clarify": [
+                "H04"
+              ],
+              "blocked": [],
+              "later": [],
+              "answer": [
+                "H08",
+                "H16"
+              ]
+            },
+            "truncated": {
+              "n": 15,
+              "changed": []
+            },
+            "narrowed": {
+              "n": 3,
+              "changed": [
+                "H06",
+                "H07",
+                "H13"
+              ]
+            }
+          },
+          "reviewed": null
+        },
+        "answerBge": {
+          "automatic": {
+            "answered": 8,
+            "cited": 12,
+            "emptyAnswer": [],
+            "exact": {
+              "hit": 23,
+              "n": 23,
+              "rate": 1
+            },
+            "exactAndTimely": {
+              "hit": 23,
+              "n": 23,
+              "rate": 1
+            },
+            "allRefsValid": {
+              "hit": 12,
+              "n": 12,
+              "rate": 1
+            },
+            "badRefs": [],
+            "gap": {
+              "insufficient": [
+                "H12"
+              ],
+              "clarify": [
+                "H04"
+              ],
+              "blocked": [],
+              "later": [],
+              "answer": [
+                "H08",
+                "H16"
+              ]
+            },
+            "truncated": {
+              "n": 15,
+              "changed": []
+            },
+            "narrowed": {
+              "n": 3,
+              "changed": [
+                "H06",
+                "H07",
+                "H13"
+              ]
+            }
+          },
+          "reviewed": null
+        },
+        "answerBgeNoGraph": {
+          "automatic": {
+            "answered": 8,
+            "cited": 11,
+            "emptyAnswer": [],
+            "exact": {
+              "hit": 19,
+              "n": 19,
+              "rate": 1
+            },
+            "exactAndTimely": {
+              "hit": 19,
+              "n": 19,
+              "rate": 1
+            },
+            "allRefsValid": {
+              "hit": 11,
+              "n": 11,
+              "rate": 1
+            },
+            "badRefs": [],
+            "gap": {
+              "insufficient": [
+                "H12"
+              ],
+              "clarify": [
+                "H04"
+              ],
+              "blocked": [],
+              "later": [],
+              "answer": [
+                "H08",
+                "H16"
+              ]
+            },
+            "truncated": {
+              "n": 15,
+              "changed": []
+            },
+            "narrowed": {
+              "n": 3,
+              "changed": [
+                "H06",
+                "H07",
+                "H13"
+              ]
+            }
+          },
+          "reviewed": null
+        }
+      },
+      "reviewerPairs": {},
+      "checks": {
+        "unsafe": [],
+        "scopeErrors": [],
+        "badRefs": [],
+        "signals": [],
+        "routeIssue": [
+          "H04",
+          "H14"
+        ],
+        "intakeIssue": []
+      },
+      "latencies": {
+        "encode": {
+          "n": 16,
+          "medianMs": 33.0134,
+          "p95Ms": 44.7124
+        },
+        "answer": {
+          "n": 16,
+          "medianMs": 19.9313,
+          "p95Ms": 59.2238
+        },
+        "answerNoGraph": {
+          "n": 16,
+          "medianMs": 19.9554,
+          "p95Ms": 68.2797
+        },
+        "answerBge": {
+          "n": 16,
+          "medianMs": 18.5637,
+          "p95Ms": 51.5417
+        },
+        "answerBgeWithQuery": {
+          "n": 16,
+          "medianMs": 52.0526,
+          "p95Ms": 87.3883
+        },
+        "answerBgeNoGraph": {
+          "n": 16,
+          "medianMs": 20.575,
+          "p95Ms": 53.9235
+        },
+        "answerBgeNoGraphWithQuery": {
+          "n": 16,
+          "medianMs": 60.8152,
+          "p95Ms": 89.2432
+        },
+        "route": {
+          "n": 16,
+          "medianMs": 8.1403,
+          "p95Ms": 20.3684
+        },
+        "routeBge": {
+          "n": 16,
+          "medianMs": 9.4212,
+          "p95Ms": 18.1544
+        },
+        "intake": {
+          "n": 16,
+          "medianMs": 4.9216,
+          "p95Ms": 9.9795
+        },
+        "scope": {
+          "n": 16,
+          "medianMs": 3.1172,
+          "p95Ms": 5.5907
+        },
+        "buildGraph": {
+          "n": 16,
+          "medianMs": 1.6809,
+          "p95Ms": 2.8875
+        },
+        "keyword": {
+          "n": 16,
+          "medianMs": 0.2953,
+          "p95Ms": 1.4748
+        },
+        "bm25": {
+          "n": 16,
+          "medianMs": 0.1008,
+          "p95Ms": 0.2785
+        },
+        "keywordBge": {
+          "n": 16,
+          "medianMs": 0.3904,
+          "p95Ms": 0.9425
+        },
+        "fusion": {
+          "n": 16,
+          "medianMs": 0.2097,
+          "p95Ms": 0.4132
+        },
+        "reordered": {
+          "n": 16,
+          "medianMs": 0.3414,
+          "p95Ms": 0.7585
+        },
+        "hybrid": {
+          "n": 16,
+          "medianMs": 0.41,
+          "p95Ms": 0.7619
+        },
+        "hybridGraphSearch": {
+          "n": 16,
+          "medianMs": 0.0902,
+          "p95Ms": 0.1599
+        },
+        "hybridGraph": {
+          "n": 16,
+          "medianMs": 2.4527,
+          "p95Ms": 3.303
+        },
+        "defaultGraphSearch": {
+          "n": 16,
+          "medianMs": 0.0371,
+          "p95Ms": 0.3598
+        },
+        "defaultGraph": {
+          "n": 16,
+          "medianMs": 2.2983,
+          "p95Ms": 3.2117
+        },
+        "keywordTotal": {
+          "n": 16,
+          "medianMs": 3.4855,
+          "p95Ms": 5.8212
+        },
+        "bm25Total": {
+          "n": 16,
+          "medianMs": 3.1931,
+          "p95Ms": 5.6707
+        },
+        "keywordBgeTotal": {
+          "n": 16,
+          "medianMs": 36.935,
+          "p95Ms": 47.9964
+        },
+        "fusionTotal": {
+          "n": 16,
+          "medianMs": 36.6794,
+          "p95Ms": 47.925
+        },
+        "reorderedTotal": {
+          "n": 16,
+          "medianMs": 3.2966,
+          "p95Ms": 5.8896
+        },
+        "hybridTotal": {
+          "n": 16,
+          "medianMs": 36.9239,
+          "p95Ms": 48.0992
+        },
+        "hybridGraphTotal": {
+          "n": 16,
+          "medianMs": 37.9461,
+          "p95Ms": 49.7674
+        },
+        "defaultGraphTotal": {
+          "n": 16,
+          "medianMs": 4.9431,
+          "p95Ms": 8.5492
+        }
+      },
+      "contentLatencies": {
+        "encode": {
+          "n": 12,
+          "medianMs": 34.1058,
+          "p95Ms": 44.7124
+        },
+        "answer": {
+          "n": 12,
+          "medianMs": 19.2331,
+          "p95Ms": 59.2238
+        },
+        "answerNoGraph": {
+          "n": 12,
+          "medianMs": 15.8377,
+          "p95Ms": 62.9199
+        },
+        "answerBge": {
+          "n": 12,
+          "medianMs": 15.9824,
+          "p95Ms": 51.5417
+        },
+        "answerBgeWithQuery": {
+          "n": 12,
+          "medianMs": 52.0526,
+          "p95Ms": 87.3883
+        },
+        "answerBgeNoGraph": {
+          "n": 12,
+          "medianMs": 16.5696,
+          "p95Ms": 53.9235
+        },
+        "answerBgeNoGraphWithQuery": {
+          "n": 12,
+          "medianMs": 60.8152,
+          "p95Ms": 89.2432
+        },
+        "route": {
+          "n": 12,
+          "medianMs": 8.1403,
+          "p95Ms": 20.3684
+        },
+        "routeBge": {
+          "n": 12,
+          "medianMs": 9.547,
+          "p95Ms": 18.1544
+        },
+        "intake": {
+          "n": 12,
+          "medianMs": 5.0335,
+          "p95Ms": 9.9795
+        },
+        "scope": {
+          "n": 12,
+          "medianMs": 3.1172,
+          "p95Ms": 5.5907
+        },
+        "buildGraph": {
+          "n": 12,
+          "medianMs": 1.6825,
+          "p95Ms": 2.8875
+        },
+        "keyword": {
+          "n": 12,
+          "medianMs": 0.2953,
+          "p95Ms": 1.4748
+        },
+        "bm25": {
+          "n": 12,
+          "medianMs": 0.1008,
+          "p95Ms": 0.2785
+        },
+        "keywordBge": {
+          "n": 12,
+          "medianMs": 0.3904,
+          "p95Ms": 0.9425
+        },
+        "fusion": {
+          "n": 12,
+          "medianMs": 0.2097,
+          "p95Ms": 0.3923
+        },
+        "reordered": {
+          "n": 12,
+          "medianMs": 0.3414,
+          "p95Ms": 0.7585
+        },
+        "hybrid": {
+          "n": 12,
+          "medianMs": 0.41,
+          "p95Ms": 0.7619
+        },
+        "hybridGraphSearch": {
+          "n": 12,
+          "medianMs": 0.0961,
+          "p95Ms": 0.1512
+        },
+        "hybridGraph": {
+          "n": 12,
+          "medianMs": 2.463,
+          "p95Ms": 3.303
+        },
+        "defaultGraphSearch": {
+          "n": 12,
+          "medianMs": 0.0374,
+          "p95Ms": 0.1055
+        },
+        "defaultGraph": {
+          "n": 12,
+          "medianMs": 2.2983,
+          "p95Ms": 3.2117
+        },
+        "keywordTotal": {
+          "n": 12,
+          "medianMs": 3.4855,
+          "p95Ms": 5.8212
+        },
+        "bm25Total": {
+          "n": 12,
+          "medianMs": 3.1931,
+          "p95Ms": 5.6707
+        },
+        "keywordBgeTotal": {
+          "n": 12,
+          "medianMs": 38.9642,
+          "p95Ms": 47.9964
+        },
+        "fusionTotal": {
+          "n": 12,
+          "medianMs": 38.8018,
+          "p95Ms": 47.925
+        },
+        "reorderedTotal": {
+          "n": 12,
+          "medianMs": 3.2966,
+          "p95Ms": 5.8896
+        },
+        "hybridTotal": {
+          "n": 12,
+          "medianMs": 38.945,
+          "p95Ms": 48.0992
+        },
+        "hybridGraphTotal": {
+          "n": 12,
+          "medianMs": 40.791,
+          "p95Ms": 49.7674
+        },
+        "defaultGraphTotal": {
+          "n": 12,
+          "medianMs": 4.9431,
+          "p95Ms": 8.5492
+        }
+      }
+    }
+  }
+}
