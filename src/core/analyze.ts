@@ -65,6 +65,24 @@ export type Analysis = {
   semantic?: number
   uncertain: boolean
 }
+// Keep a question's replay point when someone adds a short annotation
+// after the question mark. A quoted claim followed by a question is still
+// a reported claim and can be reclassified by the reader before saving.
+const retelling =
+  /群(?:里|内|中|友|聊|消息|说|称|传来|转来|有人|发来)|网传|转发|转述|据说|听说|消息称|爆料|有人说|据传|朋友圈/
+const questionEnd =
+  /[?？]\s*(?:[【（(][^?？\n]{1,80}[）)】]|(?:备注|附注|代号|编号|标签|标记|备忘|附言|我记作|请|仅用|只看|只用|麻烦|希望|帮我|#)[^?？\n]{0,64})?[。！!」”’\s]*$/u
+export function isQuestion(text: string) {
+  const bare = text.replace(/https?:\/\/[^\s]+/giu, '').trim()
+  const question =
+    questionEnd.test(bare) || /是否|有没有|是不是|请核实|请问|我想核实|我想查|能否|怎样|有无/.test(bare)
+  if (!question) return false
+  const core = bare.split(/[？?]/, 1)[0]
+  return (
+    !retelling.test(core) &&
+    (!/传闻|传言/.test(core) || /请问|请核实|是否|真假|属实吗|有依据吗|有出处吗/.test(core))
+  )
+}
 export function classify(text: string, v?: number[]): { kind: Kind; role: Role; uncertain: boolean } {
   const t = normalize(text)
   const say = (kind: Kind, role: Role, uncertain = false) => ({ kind, role, uncertain })
@@ -74,9 +92,10 @@ export function classify(text: string, v?: number[]): { kind: Kind; role: Role; 
     )
   )
     return say('传闻', 'pending', true)
-  if (/[?？]\s*$/.test(text) && /否认|不属实|未收到|未签|不实/.test(t))
+  if (questionEnd.test(text) && /否认|不属实|未收到|未签|不实/.test(t))
     return say('传闻', 'pending', true)
   const rumor =
+    retelling.test(t) ||
     /有消息说|消息人士称|网传|传言|传闻|听说|据传|小作文|据说|群里|朋友圈|爆料|坊间|有人说|传出消息|被曝|据称|坊传|网帖|据闻|风传|未经证实|下单了[吗么]|群聊|截图显示|消息称/.test(
       t,
     )
@@ -87,10 +106,10 @@ export function classify(text: string, v?: number[]): { kind: Kind; role: Role; 
       t,
     ) &&
     (!rumor || /公司|公告|澄清|董事会/.test(t)) &&
-    !/(?:据传|听说|网传|群里|传言称).*(?:公告|称|否认)/.test(t)
+    !/(?:据传|听说|网传|群里|群内|群聊|群友|群中|转述|传言称).*(?:公告|称|否认)/.test(t)
   )
     return say('事实', 'deny')
-  if (rumor || /[?？]\s*$/.test(text)) return say('传闻', 'rumor')
+  if (rumor || questionEnd.test(text)) return say('传闻', 'rumor')
   if (/预计|有望|可能|倘若|假如/.test(t) && /支付|付清|结清/.test(t)) return say('推测', 'context', true)
   if (
     /(?:是否|有没有|是不是|能否|求证|请问|想核实|想知道|想查|可否|到底|有无|何时|怎样|多少|多少钱|了没|了吗)/.test(

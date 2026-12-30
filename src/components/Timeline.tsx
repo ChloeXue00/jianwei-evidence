@@ -28,6 +28,7 @@ export function Player({
   go,
   play,
   latest,
+  cutoff,
 }: {
   points: Step[]
   index: number
@@ -35,6 +36,7 @@ export function Player({
   go: (n: number) => void
   play: () => void
   latest: () => void
+  cutoff?: string
 }) {
   const current = points[index]
   if (!current) return null
@@ -107,7 +109,14 @@ export function Player({
         </div>
       </div>
       <div className="asof">
-        <span>{current.type === 'expiry' ? '期限过后' : '回放至'}</span> <time>{current.at}</time>
+        <span>
+          {current.type === 'expiry'
+            ? '期限过后'
+            : cutoff && current.at !== cutoff
+              ? '最近披露'
+              : '回放至'}
+        </span>{' '}
+        <time>{current.at}</time>
       </div>
       <label className="point-picker">
         <span>

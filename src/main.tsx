@@ -1,10 +1,11 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AlertCircle, RefreshCw } from 'lucide-react'
+import './style.css'
 import App from './App'
 import type { Evidence } from './core/types'
 import { fetchSet } from './core/data'
-import './style.css'
+import './pages/navigation.css'
 declare const __CATALOG_SHA__: string
 function Boot() {
   const [attempt, retry] = useState(0)

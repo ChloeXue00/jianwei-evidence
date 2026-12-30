@@ -157,6 +157,11 @@ export function readLedger(store: Pick<Storage, 'getItem'>): Ledger {
     !l ||
     (l.revision !== undefined && (!Number.isSafeInteger(l.revision) || l.revision < 0)) ||
     !Array.isArray(l.follows) ||
+    (l.marks !== undefined &&
+      (!l.marks ||
+        typeof l.marks !== 'object' ||
+        Array.isArray(l.marks) ||
+        Object.entries(l.marks).some(([id, at]) => !l.follows.includes(id) || !parseWall(at)))) ||
     !Array.isArray(l.own) ||
     !Array.isArray(l.extras) ||
     l.extras.length > 150 ||

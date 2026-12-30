@@ -1,6 +1,9 @@
 import { readLedger, STORAGE } from './data.ts'
 import type { Evidence, Ledger } from './types.ts'
 import { stories } from '../data/stories.ts'
+import { trackedRows } from './navigation.ts'
+import { stepsFor } from './engine.ts'
+import { wall } from './time.ts'
 
 export type Edit = (fresh: Ledger) => Ledger
 
@@ -82,7 +85,33 @@ export function follow(l: Ledger, id: string, desired: boolean): Ledger {
   const follows = new Set(l.follows)
   if (desired) follows.add(id)
   else follows.delete(id)
+  if (!desired && l.marks?.[id]) {
+    const marks = { ...l.marks }
+    delete marks[id]
+    return { ...l, marks, follows: [...follows] }
+  }
   return { ...l, follows: [...follows] }
+}
+
+// Positions are explicit. A star or a visit never creates a checkpoint.
+export function setCheckpoint(
+  l: Ledger,
+  id: string,
+  at: string | null,
+  archive: Evidence[],
+  date = wall().slice(0, 10),
+): Ledger {
+  const target = requireStory(l, id)
+  if (!l.follows.includes(id)) throw Error('已在另一页面取消关注，未更改阅读位置。')
+  const marks = { ...l.marks }
+  if (at === null) delete marks[id]
+  else {
+    const rows = trackedRows(target, target.own ? l.extras : archive)
+    if (!stepsFor(rows, date).some((x) => x.at === at))
+      throw Error('该节点已不可用，请重新选择阅读位置。')
+    marks[id] = at
+  }
+  return { ...l, marks }
 }
 
 export function changeNote(l: Ledger, e: Evidence, destination?: string): Ledger {
@@ -110,9 +139,9 @@ export function changeNote(l: Ledger, e: Evidence, destination?: string): Ledger
   if (extras.some((r) => r.story === e.story) || !l.own.some((s) => s.id === e.story))
     return { ...l, extras }
   return {
+    ...follow(l, e.story, false),
     extras,
     own: l.own.filter((s) => s.id !== e.story),
-    follows: l.follows.filter((id) => id !== e.story),
   }
 }
 

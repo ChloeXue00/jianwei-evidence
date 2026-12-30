@@ -91,6 +91,7 @@ export interface Story {
 }
 export interface Ledger {
   revision?: number
+  marks?: Record<string, string>
   follows: string[]
   extras: Evidence[]
   own: Story[]

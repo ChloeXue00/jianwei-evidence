@@ -19,7 +19,7 @@ import { noteKinds } from '../core/types'
 import { reviewEvidence, askedTime } from '../core/review'
 import { visibleKey } from '../core/time'
 import { chronicle } from '../core/engine'
-import { analyze, normalize, restricted, type Analysis } from '../core/analyze'
+import { analyze, isQuestion, normalize, restricted, type Analysis } from '../core/analyze'
 import { locateDisclosure, lookupReference, type Lookup } from '../core/lookup'
 import { loadEncoder } from '../core/model'
 import { portable } from '../core/edition'
@@ -45,11 +45,6 @@ const roles: Partial<Record<Role, string>> = {
   final: '正式年报',
   transfer: '过户完成',
 }
-function isQuestion(text: string) {
-  const question = /[?？]\s*$|是否|有没有|是不是|请核实|请问|我想核实|我想查|能否|怎样|有无/.test(text)
-  const retold = /传闻|网传|转发|传言|据说|听说|消息称|群里|爆料|有人说|据传/.test(text)
-  return question && !retold
-}
 function inputLabel(a: Analysis, text: string) {
   if (a.duplicate) return '原话匹配'
   if (isQuestion(text)) return '输入 · 提问'
@@ -65,7 +60,7 @@ function inputLabel(a: Analysis, text: string) {
 interface Props {
   all: Evidence[]
   stories: Story[]
-  replay?: { story: string; at: string }
+  replay?: { story?: string; at: string }
   saved: (draft: Draft, destination: string) => Promise<void>
   open: (id: string, key: string, at?: string, origin?: boolean) => void
 }
@@ -93,7 +88,8 @@ export function Intake({ all, stories, saved, open, replay }: Props) {
   const story = stories.find((s) => s.id === dest)
   const rows = chronicle(all.filter((e) => e.story === dest))
   const [when, reviewAt] = useState('')
-  const cut = replay?.story === dest ? replay.at : ''
+  const boundaryFor = (id: string) => (replay && (!replay.story || replay.story === id) ? replay.at : '')
+  const cut = boundaryFor(dest)
   const check = reviewEvidence(result ? d.text : '', rows, when, cut)
   const { decision, lead: source, excerpt } = check
   const version = rows.filter((e) => e.local && e.checked && e.published < d.published)
@@ -149,7 +145,7 @@ export function Intake({ all, stories, saved, open, replay }: Props) {
     const key = ++generation.current
     transfer.current?.abort()
     const candidates = all.filter((e) => {
-      const boundary = until || (replay && replay.story === e.story ? replay.at : undefined)
+      const boundary = until || boundaryFor(e.story)
       return !boundary || visibleKey(e.published) <= visibleKey(boundary)
     })
     const hit =
@@ -452,7 +448,8 @@ export function Intake({ all, stories, saved, open, replay }: Props) {
               已核对原件 · {uploaded.number}
             </h3>
             <p>{uploaded.title}</p>
-            {replay?.story === uploaded.story &&
+            {replay &&
+              boundaryFor(uploaded.story) &&
               visibleKey(uploaded.published) > visibleKey(replay.at) && (
                 <p className="caution">这份文件晚于当前回放时点。打开后将切换至其披露日。</p>
               )}

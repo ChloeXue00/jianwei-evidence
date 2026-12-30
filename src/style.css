@@ -1774,7 +1774,12 @@ dialog.intake {
 .rubric dd {
   color: var(--sub);
 }
+.title-phrase {
+  display: inline-block;
+}
 .toast {
+  pointer-events: none;
+  width: max-content;
   display: flex;
   position: fixed;
   align-items: center;
@@ -3278,7 +3283,7 @@ dialog.intake {
   }
   .toast {
     white-space: normal;
-    min-width: 190px;
+    max-width: calc(100vw - 32px);
   }
 }
 @media (max-width: 389px) {

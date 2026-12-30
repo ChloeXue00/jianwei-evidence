@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
+  ArrowLeft,
+  Bookmark,
+  GitCompareArrows,
+  ListFilter,
+  BookOpenCheck,
   CircleHelp,
   Plus,
   Search,
@@ -25,11 +30,12 @@ import {
   X,
 } from 'lucide-react'
 import { stories as builtIn } from './data/stories'
-import type { Evidence } from './core/types'
+import type { Evidence, Ledger } from './core/types'
 import { empty, readLedger, STORAGE } from './core/data'
 import { addLocal, type Draft } from './core/input'
 import {
   updateLedger,
+  setCheckpoint,
   changeNote,
   follow,
   requireStory,
@@ -45,6 +51,38 @@ import { Dialog, Help } from './components/Shared'
 import { Player, Timeline, Comparisons } from './components/Timeline'
 import { Reader } from './components/Reader'
 import { Intake, AmendSource } from './components/Intake'
+import { ComparePage } from './pages/ComparePage'
+import { NoticesPage } from './pages/NoticesPage'
+import { WatchPage } from './pages/WatchPage'
+import { RecordsPage } from './pages/RecordsPage'
+import {
+  type Filters,
+  type Subpage,
+  pageFrom,
+  pageAddress,
+  titles,
+  trackedRows,
+  findRecord,
+} from './core/navigation'
+import type { RecordFilter } from './core/records'
+
+const readPage = () => {
+  const state = window.history.state
+  const removed =
+    state?.privatePage && state.localRecord && !findRecord(initial().ledger, state.localRecord)
+  return pageFrom(window.location.hash, removed ? undefined : state?.privatePage)
+}
+const workspaceParams = (page: Subpage | null) => {
+  if (!page) return new URLSearchParams(window.location.hash.slice(1))
+  // A personal question owns its cutoff. If it has been deleted in another
+  // tab, a stale history entry must not recreate the time or event.
+  if (window.history.state?.localRecord) return new URLSearchParams()
+  const under = window.history.state?.workspace
+  if (under) return new URLSearchParams(under)
+  if (page.view === 'compare')
+    return new URLSearchParams({ s: page.storyId, t: page.until ?? page.to ?? '' })
+  return new URLSearchParams()
+}
 type Panel =
   'help' | 'compare' | 'library' | 'evidence' | 'add' | 'share' | 'move' | 'personal' | 'amend' | null
 function initial() {
@@ -63,7 +101,24 @@ function App({ archive }: { archive: Evidence[] }) {
   const [ledger, setLedger] = useState(start.ledger)
   const [warn, warning] = useState(start.warning)
   const [date, updateDate] = useState(localNow)
-  const [location] = useState(() => new URLSearchParams(window.location.hash.slice(1)))
+  const [page, setPage] = useState(readPage)
+  const [returnLabel, returnTo] = useState<string>(window.history.state?.returnLabel ?? '')
+  const [noticeQuery, setNoticeQuery] = useState('')
+  // Keep search terms in memory only, keyed to a single browser entry. An
+  // opened preview and its results list can have different searches.
+  const searches = useRef(new Map<string, string>())
+  function noteSearch(value: string) {
+    const prior = window.history.state?.noticeKey
+    const key = prior ?? crypto.randomUUID()
+    if (!prior)
+      window.history.replaceState({ ...window.history.state, noticeKey: key }, '', window.location.href)
+    searches.current.set(key, value)
+    setNoticeQuery(value)
+  }
+  const [recordQuery, setRecordQuery] = useState('')
+  const [recordFilter, setRecordFilter] = useState<RecordFilter>('all')
+  const [location] = useState(() => workspaceParams(page))
+  const pageTitle = useRef<HTMLHeadingElement>(null)
   const stories = useMemo(() => [...builtIn, ...ledger.own], [ledger.own])
   const all = useMemo(() => [...archive, ...ledger.extras], [archive, ledger.extras])
   // Keep a local selection across refresh in this history entry only. Never
@@ -80,7 +135,7 @@ function App({ archive }: { archive: Evidence[] }) {
   const [editing, setEditing] = useState<Evidence>()
   const [shared, setShared] = useState(location.get('r') ?? '')
   const [panel, show] = useState<Panel>(null)
-  const [following, tab] = useState(false)
+  const [following, tab] = useState(window.history.state?.following === true)
   const [query, search] = useState('')
   const [playing, play] = useState(false)
   const [toast, tell] = useState('')
@@ -125,6 +180,11 @@ function App({ archive }: { archive: Evidence[] }) {
   const sharedItem = vis.find((e) => !e.local && e.id === shared && e.id !== lead?.id)
   const comparisons = pairsFor(story, vis)
   const record = ledger.follows.includes(story.id)
+  const comparable = useMemo(() => trackedRows(story, all), [all, story])
+  const compareSteps = useMemo(() => stepsFor(comparable, date), [comparable, date])
+  const latestReadable = compareSteps.findLast((x) => visibleKey(x.at) <= visibleKey(at))
+  const recorded = !!latestReadable && ledger.marks?.[story.id] === latestReadable.at
+  const compareStory = page?.view === 'compare' ? stories.find((s) => s.id === page.storyId) : undefined
   const latestPublic = vis.filter((e) => !e.local).at(-1)
   const localCount = vis.filter((x) => x.local).length
   const protectedClaim = lead && !lead.local && vis.some((e) => e.local && opposes(lead.role, e.role))
@@ -153,9 +213,18 @@ function App({ archive }: { archive: Evidence[] }) {
         return
       }
       if (JSON.stringify(fresh.ledger) === JSON.stringify(ledger)) return
+      if (!fresh.ledger.extras.length) {
+        setRecordQuery('')
+        setRecordFilter('all')
+      }
       clear(false)
       setLedger(fresh.ledger)
       warning('')
+      const state = window.history.state
+      if (state?.privatePage && state.localRecord && !findRecord(fresh.ledger, state.localRecord)) {
+        setPage({ view: 'invalid' })
+        show(null)
+      }
       if (story.own && !fresh.ledger.own.some((s) => s.id === story.id)) {
         setStory(builtIn[0].id)
         setTime('')
@@ -216,30 +285,179 @@ function App({ archive }: { archive: Evidence[] }) {
     if (panel) play(false)
   }, [panel])
   useEffect(() => {
-    if (invalid) return
+    if (invalid || page) return
     if (story.own || localShare || !playing) {
       const local = new URL(window.location.href)
       local.hash = story.own || localShare ? '' : currentShare.hash
       const localRecord = chosen?.local ? chosen.id : undefined
       if (local.href !== window.location.href || localRecord !== window.history.state?.localRecord)
-        window.history.replaceState(localRecord ? { localRecord } : null, '', local.href)
+        window.history.replaceState({ returnLabel, localRecord }, '', local.href)
     }
-  }, [story.id, at, chosen?.id, playing, localShare, invalid])
+  }, [story.id, at, chosen?.id, playing, localShare, invalid, page, returnLabel])
+  useEffect(() => {
+    document.title = page ? titles[page.view] + ' · 见微' : '见微 · 投资事件追踪'
+    if (page) pageTitle.current?.focus({ preventScroll: true })
+  }, [page?.view])
   useEffect(() => {
     function onHash() {
-      const q = new URLSearchParams(window.location.hash.slice(1))
+      tell('')
+      const next = readPage()
+      if (next?.view === 'notices')
+        setNoticeQuery(searches.current.get(window.history.state?.noticeKey) ?? '')
+      setPage(next)
+      returnTo(window.history.state?.returnLabel ?? '')
       play(false)
-      setStory(q.get('s') ?? builtIn[0].id)
-      setTime(q.get('t') ?? '')
-      setFocus(q.get('r') ?? '')
+      const q = workspaceParams(next)
+      const local = !q.get('s')
+        ? findRecord(initial().ledger, window.history.state?.localRecord)
+        : undefined
+      setStory(q.get('s') || local?.story || builtIn[0].id)
+      setTime(q.get('t') || local?.askedAt || '')
+      setFocus(q.get('r') || local?.id || '')
       setShared(q.get('r') ?? '')
       preferOrigins(false)
-      tab(false)
+      tab(window.history.state?.following === true)
       show(null)
+      clear(false)
     }
     window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
+    window.addEventListener('popstate', onHash)
+    return () => {
+      window.removeEventListener('hashchange', onHash)
+      window.removeEventListener('popstate', onHash)
+    }
   }, [])
+  function navigate(next: Subpage, replace = false) {
+    if (!replace && page?.view === next.view) return
+    if (!replace && next.view === 'notices') setNoticeQuery('')
+    tell('')
+    const url = new URL(window.location.href)
+    url.search = ''
+    url.hash = pageAddress(next)
+    const privatePage =
+      (next.view === 'compare' || next.view === 'notices') && next.local ? next : undefined
+    const localRecord = chosen?.local ? chosen.id : undefined
+    const workspace = localRecord || story.own ? undefined : { s: story.id, t: at, r: chosen?.id ?? '' }
+    if (replace) {
+      window.history.replaceState({ ...window.history.state, privatePage }, '', url)
+    } else {
+      if (!page) {
+        window.history.replaceState({ ...window.history.state, following }, '', window.location.href)
+      }
+      window.history.pushState(
+        {
+          parent: page ? titles[page.view] : following ? '我的关注' : '事件追踪',
+          privatePage,
+          localRecord,
+          workspace,
+          following,
+        },
+        '',
+        url,
+      )
+      window.scrollTo(0, 0)
+    }
+    setPage(next)
+    play(false)
+    dismiss()
+  }
+  function updateNotices(filter: Filters, action?: 'open' | 'close') {
+    if (page?.view !== 'notices') return
+    const next = {
+      view: 'notices',
+      ...filter,
+      local: !!(page.local && filter.until && filter.until === page.until),
+    } as const
+    const state = window.history.state
+    // On narrow screens the preview takes over most of the viewport.
+    // Allow Back to restore the result list, even after opening a sibling.
+    if (action === 'open' && !page.selected) {
+      const key = crypto.randomUUID()
+      searches.current.set(key, noticeQuery)
+      window.history.pushState(
+        { ...state, noticeKey: key, noticeBack: true, privatePage: next.local ? next : undefined },
+        '',
+        pageAddress(next),
+      )
+      setPage(next)
+    } else if (action === 'close' && state?.noticeBack) {
+      back()
+    } else {
+      if (!next.selected && state?.noticeBack)
+        window.history.replaceState({ ...state, noticeBack: false }, '', window.location.href)
+      navigate(next, true)
+    }
+  }
+  function back() {
+    tell('')
+    if (window.history.state?.parent || window.history.state?.noticeBack || returnLabel) {
+      window.history.back()
+      return
+    }
+    const id = page?.view === 'compare' && compareStory ? compareStory.id : builtIn[0].id
+    const until = page?.view === 'compare' ? page.until : undefined
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    setPage(null)
+    returnTo('')
+    setStory(id)
+    setTime(until ?? '')
+    setFocus('')
+    tab(false)
+    setShared('')
+    play(false)
+    dismiss()
+    window.scrollTo(0, 0)
+  }
+  function leavePage() {
+    tell('')
+    if (!page) return
+    const label = titles[page.view]
+    window.history.pushState({ returnLabel: label }, '', window.location.pathname)
+    setPage(null)
+    returnTo(label)
+    window.scrollTo(0, 0)
+  }
+  function openReading(id: string, until: string, r = '') {
+    change(id, r)
+    setTime(until)
+    if (r && window.innerWidth <= 1100) show('evidence')
+  }
+  function openRecord(r: Evidence) {
+    change(r.story, r.id)
+    if (window.innerWidth <= 1100) show('evidence')
+  }
+  function compare(id: string, until: string, from?: string, to?: string) {
+    const local = !builtIn.some((s) => s.id === id) || (id === story.id && localShare)
+    navigate({ view: 'compare', storyId: id, until, from, to, local })
+  }
+  async function remember(id: string, stamp: string | null) {
+    const result = await safeStore((fresh) => setCheckpoint(fresh, id, stamp, archive))
+    if (result) tell(stamp ? '已记到 ' + stamp : '已清除阅读位置')
+    return !!result
+  }
+  async function clearPersonal(expected: Ledger) {
+    const result = await safeStore((fresh) => {
+      if (JSON.stringify(fresh) !== JSON.stringify(expected))
+        throw Error('其他页面已更新记录，请重新确认清空。')
+      return { ...empty }
+    })
+    if (!result) return false
+    setRecordFilter('all')
+    setRecordQuery('')
+    if (story.own || chosen?.local || window.history.state?.localRecord) {
+      window.history.replaceState(
+        { ...window.history.state, localRecord: undefined, workspace: undefined, following: false },
+        '',
+        window.location.href,
+      )
+      tab(false)
+      setStory(builtIn[0].id)
+      setFocus('')
+      setTime('')
+    }
+    tell('已清空本机记录')
+    return true
+  }
   async function store(edit: Edit) {
     const next = await updateLedger(edit)
     setLedger(next)
@@ -267,10 +485,17 @@ function App({ archive }: { archive: Evidence[] }) {
     const has = ledger.follows.includes(id)
     const next = await saveFollow(id, !has)
     if (!next) return
-    tell(has ? '已取消关注' : '已添加到我的关注')
+    tell(
+      has
+        ? '已取消关注'
+        : id === story.id && latestReadable
+          ? '已关注，点「记到这里」保存阅读位置'
+          : '已添加到我的关注',
+    )
     if (has && following && id === story.id && next.follows.length) change(next.follows[0], '', true)
   }
   function change(id: string, r = '', keepTab = false) {
+    leavePage()
     play(false)
     const note = ledger.extras.find((e) => e.id === r && e.story === id)
     setTime(note?.askedAt ?? '')
@@ -343,11 +568,15 @@ function App({ archive }: { archive: Evidence[] }) {
     clear(false)
   }
   function switchTab(on: boolean) {
+    if (on && (page || window.matchMedia('(max-width: 800px)').matches)) {
+      navigate({ view: 'watch' })
+      return
+    }
+    if (page) leavePage()
     tab(on)
     search('')
     if (on) {
       if (favorites.length && !record) change(favorites[0].id, '', true)
-      if (window.matchMedia('(max-width: 800px)').matches) show('library')
     }
   }
   const library = (
@@ -356,6 +585,13 @@ function App({ archive }: { archive: Evidence[] }) {
         <h2>{following ? '我的关注' : '事件库'}</h2>
         <span>{navList.length}</span>
       </div>
+      {following && (
+        <button className="watch-entry" onClick={() => navigate({ view: 'watch' })}>
+          <BookOpenCheck />
+          关注变化
+          <ChevronRight />
+        </button>
+      )}
       <label className="search">
         <Search />
         <input
@@ -448,7 +684,7 @@ function App({ archive }: { archive: Evidence[] }) {
       <div className="side-end">
         <button onClick={() => show('personal')}>
           <FolderOpen />
-          本机记录{ledger.extras.length ? ' · ' + ledger.extras.length : ''}
+          最近保存{ledger.extras.length ? ' · ' + ledger.extras.length : ''}
           <ChevronRight />
         </button>
         <p>
@@ -484,7 +720,7 @@ function App({ archive }: { archive: Evidence[] }) {
           : undefined,
       }
     : undefined
-  if (invalid)
+  if (invalid && !page)
     return (
       <main className="boot">
         <section role="alert">
@@ -510,11 +746,47 @@ function App({ archive }: { archive: Evidence[] }) {
           <span>见微</span>
         </button>
         <nav aria-label="主导航">
-          <button className={!following ? 'active' : ''} onClick={() => switchTab(false)}>
+          <button
+            className={page ? (page.view === 'compare' ? 'active' : '') : !following ? 'active' : ''}
+            aria-current={(!page && !following) || page?.view === 'compare' ? 'page' : undefined}
+            onClick={() => switchTab(false)}
+          >
             事件追踪
           </button>
-          <button className={following ? 'active' : ''} onClick={() => switchTab(true)}>
+          <button
+            className={page ? (page.view === 'watch' ? 'active' : '') : following ? 'active' : ''}
+            aria-current={page?.view === 'watch' || (!page && following) ? 'page' : undefined}
+            onClick={() => switchTab(true)}
+          >
             我的关注
+          </button>
+          <button
+            className={page?.view === 'notices' ? 'active' : ''}
+            aria-current={page?.view === 'notices' ? 'page' : undefined}
+            onClick={() => {
+              if (page?.view === 'notices') return
+              const until =
+                page?.view === 'compare'
+                  ? (page.to ?? page.until)
+                  : !page && (future || question?.askedAt)
+                    ? at
+                    : undefined
+              const local = !!until && (page?.view === 'compare' ? page.local : localShare)
+              const subject = page?.view === 'compare' ? compareStory : story
+              const issuer = until && subject && !subject.own ? subject.id : undefined
+              navigate({ view: 'notices', until, local, issuer })
+            }}
+          >
+            公告库
+          </button>
+          <button
+            className={page?.view === 'records' ? 'active' : ''}
+            aria-current={page?.view === 'records' ? 'page' : undefined}
+            onClick={() => {
+              if (page?.view !== 'records') navigate({ view: 'records' })
+            }}
+          >
+            本机记录
           </button>
         </nav>
         <div className="tools">
@@ -541,169 +813,300 @@ function App({ archive }: { archive: Evidence[] }) {
           {warn}
         </div>
       )}
-      <div className="workspace">
-        <aside className="library" aria-label="事件库">
-          {library}
-        </aside>
-        <main ref={primary} className="primary-pane" key={story.id}>
-          <div className="case-heading">
-            <div className="overline">
-              <button className="mini drawer-link" onClick={() => show('library')} aria-label="切换事件">
-                <PanelLeft />
-                事件库
-                <ChevronRight />
-              </button>
-              <span className="ticker">{story.code || '自建'}</span>
-              <span className="stock-name">{story.name}</span>
-              <span className="divider" />
-              <span className="history">
-                <History />
-                {story.own ? '本机回放' : '历史回放'}
-              </span>
-              <div className="case-tools">
-                <button
-                  className={'icon mobile-star ' + (record ? 'star-on' : '')}
-                  aria-label={record ? '取消关注本事件' : '关注本事件'}
-                  aria-pressed={record}
-                  onClick={() => favorite(story.id)}
-                >
-                  <Star />
-                </button>
-                <button
-                  className="icon"
-                  aria-label="分享与导出"
-                  title="分享与导出"
-                  onClick={() => show('share')}
-                >
-                  <Share2 />
+      {page ? (
+        <main className={'page-shell page-' + page.view}>
+          <button className="page-return" onClick={back}>
+            <ArrowLeft />
+            返回
+            {window.history.state?.noticeBack
+              ? '公告列表'
+              : (window.history.state?.parent ?? '事件追踪')}
+          </button>
+          <h1 className="page-heading" ref={pageTitle} tabIndex={-1}>
+            {titles[page.view]}
+          </h1>
+          <div className="page-body">
+            {page.view === 'watch' && (
+              <WatchPage
+                stories={favorites}
+                rows={all}
+                marks={ledger.marks ?? {}}
+                current={{ storyId: story.id, at: latestReadable?.at ?? at }}
+                onOpen={openReading}
+                onMark={remember}
+                onCompare={(id, from, to) => compare(id, to, from, to)}
+                onBrowse={() => {
+                  switchTab(false)
+                  if (window.matchMedia('(max-width: 800px)').matches) show('library')
+                }}
+              />
+            )}
+            {page.view === 'compare' && compareStory && (
+              <ComparePage
+                story={compareStory}
+                rows={trackedRows(compareStory, all)}
+                until={page.until ?? page.to ?? date}
+                from={page.from}
+                to={page.to}
+                onRange={(from, to) => navigate({ ...page, from, to }, true)}
+                onOpen={openReading}
+              />
+            )}
+            {page.view === 'notices' && (
+              <NoticesPage
+                stories={builtIn}
+                rows={archive}
+                query={noticeQuery}
+                onQuery={noteSearch}
+                until={page.until}
+                local={page.local}
+                issuer={page.issuer}
+                selected={page.selected}
+                onFilter={updateNotices}
+                onOpen={openReading}
+              />
+            )}
+            {page.view === 'records' && (
+              <RecordsPage
+                ledger={ledger}
+                stories={stories}
+                filter={recordFilter}
+                query={recordQuery}
+                onQuery={setRecordQuery}
+                onFilter={setRecordFilter}
+                onOpen={openRecord}
+                onAmend={(r) => {
+                  setEditing(r)
+                  show('amend')
+                }}
+                onAdd={() => show('add')}
+                onClear={clearPersonal}
+              />
+            )}
+            {(page.view === 'invalid' || (page.view === 'compare' && !compareStory)) && (
+              <div className="page-missing">
+                <p role="alert">
+                  {window.location.hash.includes('range=local')
+                    ? '这个截止时点来自本机记录。请从保存提问的浏览器重新打开，或在公告库手动选时间。'
+                    : '链接中的事件或时点无效，未加载其他结论。'}
+                </p>
+                <button className="secondary" onClick={() => change(builtIn[0].id)}>
+                  打开事件库
                 </button>
               </div>
-            </div>
-            <h1 className={story.own ? '' : 'case-title'}>{story.question}</h1>
-            <div className="answer" aria-live="polite">
-              <h2 className={decision.tone}>
-                {waiting ? (
-                  decision.expiry ? (
-                    <CalendarClock />
-                  ) : decision.tone === 'warning' ? (
-                    <AlertTriangle />
-                  ) : (
-                    <PauseCircle />
-                  )
-                ) : (
-                  <CircleCheck className="checked" />
-                )}
-                <span>
-                  <span data-testid="status">{decision.status}</span>
-                  {lead?.id === 'se5' ? '，尾款待付' : ''}
+            )}
+          </div>
+        </main>
+      ) : (
+        <div className="workspace">
+          <aside className="library" aria-label="事件库">
+            {library}
+          </aside>
+          <main ref={primary} className="primary-pane" key={story.id}>
+            {returnLabel && (
+              <button className="event-back" onClick={back}>
+                <ArrowLeft />
+                返回{returnLabel}
+              </button>
+            )}
+            <div className="case-heading">
+              <div className="overline">
+                <button
+                  className="mini drawer-link"
+                  onClick={() => show('library')}
+                  aria-label="切换事件"
+                >
+                  <PanelLeft />
+                  事件库
+                  <ChevronRight />
+                </button>
+                <span className="ticker">{story.code || '自建'}</span>
+                <span className="stock-name">{story.name}</span>
+                <span className="divider" />
+                <span className="history">
+                  <History />
+                  {story.own ? '本机回放' : '历史回放'}
                 </span>
-              </h2>
-              <p data-testid="summary">{decision.summary}</p>
-            </div>
-            <div className="evidence-actions">
-              {lead && (
-                <button className="mini" onClick={() => view(lead)}>
-                  <FileSearch />
-                  查看依据{lead.number && <span className="proof-number"> · {lead.number}</span>}
+                <div className="case-tools">
+                  <button
+                    className={'icon mobile-star ' + (record ? 'star-on' : '')}
+                    aria-label={record ? '取消关注本事件' : '关注本事件'}
+                    aria-pressed={record}
+                    onClick={() => favorite(story.id)}
+                  >
+                    <Star />
+                  </button>
+                  <button
+                    className="icon"
+                    aria-label="分享与导出"
+                    title="分享与导出"
+                    onClick={() => show('share')}
+                  >
+                    <Share2 />
+                  </button>
+                </div>
+              </div>
+              <h1 className={story.own ? '' : 'case-title'}>
+                {!story.own && story.question.includes('，')
+                  ? story.question.split('，').map((chunk, i, parts) => (
+                      <span key={i} className="title-phrase">
+                        {chunk}
+                        {i + 1 < parts.length ? '，' : ''}
+                      </span>
+                    ))
+                  : story.question}
+              </h1>
+              <div className="answer" aria-live="polite">
+                <h2 className={decision.tone}>
+                  {waiting ? (
+                    decision.expiry ? (
+                      <CalendarClock />
+                    ) : decision.tone === 'warning' ? (
+                      <AlertTriangle />
+                    ) : (
+                      <PauseCircle />
+                    )
+                  ) : (
+                    <CircleCheck className="checked" />
+                  )}
+                  <span>
+                    <span data-testid="status">{decision.status}</span>
+                    {lead?.id === 'se5' ? '，尾款待付' : ''}
+                  </span>
+                </h2>
+                <p data-testid="summary">{decision.summary}</p>
+              </div>
+              <div className="evidence-actions">
+                {lead && (
+                  <button className="mini" onClick={() => view(lead)}>
+                    <FileSearch />
+                    查看依据{lead.number && <span className="proof-number"> · {lead.number}</span>}
+                    <ChevronRight />
+                  </button>
+                )}
+                {decision.status === '证据冲突' && decision.affected && (
+                  <button className="mini" onClick={() => view(decision.affected!)}>
+                    <ArrowLeftRight />
+                    查看另一份依据
+                  </button>
+                )}
+                {comparisons.length > 0 && (
+                  <button className="mini" onClick={() => show('compare')}>
+                    <ArrowLeftRight />
+                    说法对照 {comparisons.length}
+                  </button>
+                )}
+                {compareSteps.length >= 2 && latestReadable && (
+                  <button className="mini compare-time" onClick={() => compare(story.id, at)}>
+                    <GitCompareArrows />
+                    时点对比
+                  </button>
+                )}
+                <span className="evidence-total">
+                  {vis.length} 份材料 · {rootGroups(vis).length} 组来源
+                </span>
+                {lead?.validThrough && <span className="quiet">有效至 {lead.validThrough}</span>}
+              </div>
+              {record && (
+                <div className="mark-row">
+                  {latestReadable && (
+                    <button
+                      className="mini"
+                      aria-pressed={recorded}
+                      onClick={() => remember(story.id, recorded ? null : latestReadable.at)}
+                    >
+                      <Bookmark />
+                      {recorded ? '已记到这里' : '记到这里'}
+                    </button>
+                  )}
+                  <button className="mini" onClick={() => navigate({ view: 'watch' })}>
+                    查看关注变化
+                    <ChevronRight />
+                  </button>
+                </div>
+              )}
+              {sharedItem && (
+                <button className="mini shared-item" onClick={() => view(sharedItem)}>
+                  <Link2 />
+                  查看分享材料 · {sharedItem.published.slice(5, 10).replace('-', '.')}{' '}
+                  {sharedItem.source}
                   <ChevronRight />
                 </button>
               )}
-              {decision.status === '证据冲突' && decision.affected && (
-                <button className="mini" onClick={() => view(decision.affected!)}>
-                  <ArrowLeftRight />
-                  查看另一份依据
+              {question && (
+                <button className="mini saved-question" onClick={() => view(question)}>
+                  <History />
+                  <span>
+                    {question.askedAt ? '按提问时点回看 · ' + question.askedAt : '我的提问'}
+                    <br />
+                    {question.label}
+                  </span>
+                  <ChevronRight />
                 </button>
               )}
-              {comparisons.length > 0 && (
-                <button className="mini" onClick={() => show('compare')}>
-                  <ArrowLeftRight />
-                  说法对照 {comparisons.length}
+              {current && at !== current.at && (
+                <p className="cutoff-note">
+                  截至 {at}，{future ? '最近节点' : '档案末条'}为 {current?.at}。
+                  {!future && '此后进展未收录。'}
+                </p>
+              )}
+              {localCount > 0 && !story.own && (
+                <p className="local-note">
+                  <Info />
+                  {protectedClaim
+                    ? '存在相反的本机说法，未覆盖已核对的披露。'
+                    : '含 ' +
+                      localCount +
+                      ' 条本机线索。' +
+                      (latestPublic
+                        ? '公开材料截至 ' +
+                          latestPublic.published.slice(0, 10) +
+                          '，判断仅针对当时的事项。'
+                        : '本时点未收录公开材料。')}
+                </p>
+              )}
+              {current ? (
+                <Player
+                  cutoff={at}
+                  points={points}
+                  index={index}
+                  go={go}
+                  latest={() => go(points.length - 1)}
+                  playing={playing}
+                  play={() => {
+                    if (!playing && index === points.length - 1) go(0)
+                    play(!playing)
+                  }}
+                />
+              ) : (
+                <button className="mini" onClick={() => go(0)}>
+                  查看首条披露
+                  <ChevronRight />
                 </button>
               )}
-              <span className="evidence-total">
-                {vis.length} 份材料 · {rootGroups(vis).length} 组来源
-              </span>
-              {lead?.validThrough && <span className="quiet">有效至 {lead.validThrough}</span>}
             </div>
-            {sharedItem && (
-              <button className="mini shared-item" onClick={() => view(sharedItem)}>
-                <Link2 />
-                查看分享材料 · {sharedItem.published.slice(5, 10).replace('-', '.')} {sharedItem.source}
-                <ChevronRight />
-              </button>
-            )}
-            {question && (
-              <button className="mini saved-question" onClick={() => view(question)}>
-                <History />
-                <span>
-                  {question.askedAt ? '按提问时点回看 · ' + question.askedAt : '我的提问'}
-                  <br />
-                  {question.label}
-                </span>
-                <ChevronRight />
-              </button>
-            )}
-            {current && at !== current.at && (
-              <p className="cutoff-note">
-                截至 {at}，{future ? '最近节点' : '档案末条'}为 {current?.at}。
-                {!future && '此后进展未收录。'}
-              </p>
-            )}
-            {localCount > 0 && !story.own && (
-              <p className="local-note">
-                <Info />
-                {protectedClaim
-                  ? '存在相反的本机说法，未覆盖已核对的披露。'
-                  : '含 ' +
-                    localCount +
-                    ' 条本机线索。' +
-                    (latestPublic
-                      ? '公开材料截至 ' +
-                        latestPublic.published.slice(0, 10) +
-                        '，判断仅针对当时的事项。'
-                      : '本时点未收录公开材料。')}
-              </p>
-            )}
-            {current ? (
-              <Player
-                points={points}
-                index={index}
-                go={go}
-                latest={() => go(points.length - 1)}
-                playing={playing}
-                play={() => {
-                  if (!playing && index === points.length - 1) go(0)
-                  play(!playing)
-                }}
-              />
+            <Timeline
+              key={story.id + timing}
+              startOrigins={startOrigins}
+              rows={vis}
+              selected={chosen}
+              select={view}
+              points={points}
+              index={index}
+              jump={jump}
+              story={story}
+              openAudit={held && !future ? () => view(held) : undefined}
+            />
+          </main>
+          <aside className="reader" ref={reader} aria-label="原文核对">
+            {readerProps ? (
+              <Reader key={chosen?.id} {...readerProps} />
             ) : (
-              <button className="mini" onClick={() => go(0)}>
-                查看首条披露
-                <ChevronRight />
-              </button>
+              <div className="empty">请先选择一条有来源的材料。</div>
             )}
-          </div>
-          <Timeline
-            key={story.id + timing}
-            startOrigins={startOrigins}
-            rows={vis}
-            selected={chosen}
-            select={view}
-            points={points}
-            index={index}
-            jump={jump}
-            story={story}
-            openAudit={held && !future ? () => view(held) : undefined}
-          />
-        </main>
-        <aside className="reader" ref={reader} aria-label="原文核对">
-          {readerProps ? (
-            <Reader key={chosen?.id} {...readerProps} />
-          ) : (
-            <div className="empty">请先选择一条有来源的材料。</div>
-          )}
-        </aside>
-      </div>
+          </aside>
+        </div>
+      )}
       {toast && (
         <div className="toast" role="status">
           <Check />
@@ -720,7 +1123,17 @@ function App({ archive }: { archive: Evidence[] }) {
           <Intake
             all={all}
             stories={stories}
-            replay={future || at !== current?.at ? { story: story.id, at } : undefined}
+            replay={
+              page?.view === 'notices'
+                ? page.until
+                  ? { at: page.until }
+                  : undefined
+                : page?.view === 'compare' && (page.to || page.until)
+                  ? { story: page.storyId, at: (page.to || page.until)! }
+                  : !page && (future || at !== current?.at)
+                    ? { story: story.id, at }
+                    : undefined
+            }
             saved={saved}
             open={(id, key, until, origin) => {
               change(id, key)
@@ -813,18 +1226,16 @@ function App({ archive }: { archive: Evidence[] }) {
                 '、' + ledger.extras.filter((e) => e.kind === '提问').length + ' 条提问'}
             </h3>
             <p className="quiet">个人记录只在本机浏览器保存。选择线索可补充来源、调整归属或删除。</p>
+            <button className="mini personal-all" onClick={() => navigate({ view: 'records' })}>
+              <ListFilter />
+              管理全部记录
+              <ChevronRight />
+            </button>
             {ledger.extras
-              .slice()
+              .slice(-5)
               .reverse()
               .map((r) => (
-                <button
-                  className="log-entry"
-                  key={r.id}
-                  onClick={() => {
-                    change(r.story, r.id)
-                    if (window.innerWidth <= 1100) show('evidence')
-                  }}
-                >
+                <button className="log-entry" key={r.id} onClick={() => openRecord(r)}>
                   <span>
                     {r.kind === '提问' && (
                       <>
@@ -839,7 +1250,7 @@ function App({ archive }: { archive: Evidence[] }) {
               ))}
             <button
               className="secondary"
-              disabled={!ledger.extras.length}
+              disabled={!ledger.extras.length && !favorites.length}
               onClick={() =>
                 saveText('见微-个人记录.json', JSON.stringify(ledger, null, 2), 'application/json')
               }
@@ -851,16 +1262,9 @@ function App({ archive }: { archive: Evidence[] }) {
               <button
                 className="danger secondary"
                 onClick={async () => {
-                  if (
-                    await safeStore((fresh) => {
-                      if (JSON.stringify(fresh) !== JSON.stringify(ledger))
-                        throw Error('其他页面已更新记录，请重新确认清空。')
-                      return { ...empty }
-                    })
-                  ) {
+                  if (await clearPersonal(ledger)) {
                     dismiss()
                     change(builtIn[0].id)
-                    tell('已清空本机记录')
                   }
                 }}
               >
@@ -896,6 +1300,11 @@ function App({ archive }: { archive: Evidence[] }) {
                     editing,
                   ).ledger,
               )
+              if (page?.view === 'records') {
+                dismiss()
+                tell('来源已更新，保留首次录入时间')
+                return
+              }
               change(editing.story, editing.id)
               if (draft.kind !== '提问') setTime('')
               if (window.innerWidth <= 1100) show('evidence')

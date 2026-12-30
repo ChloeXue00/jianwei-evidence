@@ -4,7 +4,7 @@
 
 [打开见微](https://chloexue00.github.io/jianwei-evidence/)　·　[106 秒产品实录](https://chloexue00.github.io/jianwei-evidence/demo.html)　·　[AI 使用与验证记录](docs/AI.md)　·　[测试说明](docs/TESTING.md)
 
-[查看 26 份材料](docs/SOURCES.md)　·　[产品选择与取舍](PRODUCT.md)　·　[模拟走查与错误复测](docs/REVIEW.md)　·　[设计规范](DESIGN.md)　·　[单文件离线体验](https://chloexue00.github.io/jianwei-evidence/offline.html)
+[查看 26 份材料](docs/SOURCES.md)　·　[页面导图与四条体验路径](docs/PAGES.md)　·　[产品选择与取舍](PRODUCT.md)　·　[模拟走查与错误复测](docs/REVIEW.md)　·　[设计规范](DESIGN.md)　·　[单文件离线体验](https://chloexue00.github.io/jianwei-evidence/offline.html)
 
 见微面向收到自选股消息、想快速回到出处的投资者。用同一件事的不同版本回答三个问题。最早能查到哪一步？当时能确认什么？后来哪份材料改变了判断？
 
@@ -28,7 +28,9 @@
 
 还有一种更适合查公告的输入。粘贴 `601127.SH 关于重大资产购买的进展公告`，三份同名公告会按披露时间列出。可用 `赛力斯 2025-023` 直接找到其中一份。编号匹配只定位文件，附加说法仍须回到原文核对。[查看实际界面](docs/lookup.png)
 
-**试一次保存后回访。** 输入“赛力斯入股引望，2025 年 4 月 1 日上午 10 点是否已经付清全部 115 亿元？”，点「保存到此事件」，刷新后从左下角「本机记录」重开。此时应回到上午 10 点，看到 4 份材料和两笔合计 80.5 亿元的付款依据。提问单独保留，不增加来源。点「回到末条」再看后来的结局。[查看这个问题的修订过程](docs/REVIEW.md)
+**试一次保存后回访。** 输入“赛力斯入股引望，2025 年 4 月 1 日上午 10 点是否已经付清全部 115 亿元？”，点「保存到此事件」，刷新后从顶部「本机记录」搜索 601127 并重开。此时应回到上午 10 点，看到 4 份材料和两笔合计 80.5 亿元的付款依据。提问单独保留，不增加来源。点「回到末条」再看后来的结局。[查看这个问题的修订过程](docs/REVIEW.md)
+
+**想知道什么时候改变了判断？** [并排看 10 月 15 日下午与次日的依据](https://chloexue00.github.io/jianwei-evidence/#view=compare&s=sanhua-order&t=2025-10-16&from=2025-10-15+17%3A01%3A43&to=2025-10-16)。新增两份材料，只增加一组来源。也可以直接[按编号查公告](https://chloexue00.github.io/jianwei-evidence/#view=notices&issuer=seres-yinwang&doc=se4)。想跟进一个事件，点星标后再点「记到这里」，下次从[关注变化](https://chloexue00.github.io/jianwei-evidence/#view=watch)接着看。进度和[个人记录](https://chloexue00.github.io/jianwei-evidence/#view=records)只存本机。
 
 ## 再试三个容易看错的时点
 
@@ -101,7 +103,7 @@ npm run check:review
 JIANWEI_WEBKIT=1 npm run test:e2e
 ```
 
-本地生产版通过 310 项逻辑测试。提供[真实公告 PDF](docs/TESTING.md)时，36 个操作流程在 Chromium 和 WebKit 上各通过一次。另用 75 条构造输入，在浏览器核对时点、归属、引文和链接。[逐条归因与复测](docs/CASES.md)保留错例。
+本地生产版通过 409 项逻辑测试。提供[真实公告 PDF](docs/TESTING.md)时，64 个操作流程在 Chromium 和 WebKit 上各通过一次。另用 75 条构造输入，在浏览器核对时点、归属、引文和链接。[逐条归因与复测](docs/CASES.md)保留错例。
 
 首次运行的 40 条留出案例里，完整模型配合规则判对 35 条，纯规则判对 30 条。误并分别有 3 条和 2 条。两种方法的取舍及修正前后输出见 [AI 使用与验证记录](docs/AI.md)。这组样本由项目构造，不能代表真实用户准确率。
 

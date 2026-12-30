@@ -7,3 +7,4 @@
 public/evidence.json text eol=lf
 public/model/vocab.txt -text
 public/licenses/* -text
+*.xmind binary
